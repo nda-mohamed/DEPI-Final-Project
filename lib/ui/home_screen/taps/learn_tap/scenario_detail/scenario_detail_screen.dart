@@ -19,6 +19,7 @@ class ScenarioDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColor.background,
       body: Column(
         children: [
           Expanded(

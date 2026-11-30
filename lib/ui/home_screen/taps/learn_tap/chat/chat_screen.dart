@@ -6,11 +6,9 @@ import 'package:depi_final_project/data/models/scenario.dart';
 import 'package:depi_final_project/data/saved_words.dart';
 import 'package:depi_final_project/ui/home_screen/taps/learn_tap/voice_call/voice_call_screen.dart';
 import 'package:flutter/material.dart';
-
 import 'package:depi_final_project/core/app_color/app_color.dart';
 import 'package:depi_final_project/core/app_spacing/app_spacing.dart';
 import 'package:depi_final_project/core/theme/app_text_styles.dart';
-
 import 'widgets/chat_input_bar.dart';
 import 'widgets/message_bubble.dart';
 import 'widgets/word_popup.dart';
@@ -85,6 +83,7 @@ class _ChatScreenState extends State<ChatScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColor.background,
       body: SafeArea(
         child: Column(
           children: [

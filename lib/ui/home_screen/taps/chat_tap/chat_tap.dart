@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/app_color/app_color.dart';
+import '../learn_tap/chat/chat_screen.dart';
 import 'chat_card.dart';
 import 'chat_card_model.dart';
 import 'free_conversation_card.dart';
@@ -22,11 +24,11 @@ class ChatTap extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
+                  Text(
                     'Chats',
-                    style: TextStyle(
-                      fontSize: 32,
-                      fontWeight: FontWeight.w700,
+                    style: GoogleFonts.bricolageGrotesque(
+                      fontSize: 26,
+                      fontWeight: FontWeight.w800,
                       color: AppColor.primarytext,
                     ),
                   ),
@@ -49,6 +51,11 @@ class ChatTap extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               FreeConversationCard(onTap: () {
+                // Navigator.of(context).push(
+                //   MaterialPageRoute(
+                //     builder: (_) => const ChatScreen(scenario:,),
+                //   ),
+                // );
               }),
               const SizedBox(height: 24),
               const Text(

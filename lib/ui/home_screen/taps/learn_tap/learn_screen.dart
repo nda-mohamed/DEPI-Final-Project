@@ -6,10 +6,6 @@ import 'package:depi_final_project/data/models/scenario.dart';
 import 'package:depi_final_project/ui/home_screen/taps/learn_tap/chat/chat_screen.dart';
 import 'package:depi_final_project/ui/home_screen/taps/learn_tap/scenario_detail/scenario_detail_screen.dart';
 import 'package:flutter/material.dart';
-
-
-
-
 import 'widgets/daily_goal_card.dart';
 import 'widgets/scenario_card.dart';
 import 'widgets/search_field.dart';
@@ -41,6 +37,7 @@ class _LearnScreenState extends State<LearnScreen> {
     }).toList();
 
     return Scaffold(
+      backgroundColor: AppColor.background,
       body: SafeArea(
         bottom: false,
         child: ListView(

@@ -1,9 +1,7 @@
 import 'package:depi_final_project/core/widgets/primary_button.dart';
-
 import 'package:depi_final_project/data/mock/mock_data.dart';
 import 'package:depi_final_project/data/models/scenario.dart';
 import 'package:flutter/material.dart';
-
 import 'package:depi_final_project/core/app_color/app_color.dart';
 import 'package:depi_final_project/core/app_spacing/app_spacing.dart';
 import 'package:depi_final_project/core/theme/app_text_styles.dart';

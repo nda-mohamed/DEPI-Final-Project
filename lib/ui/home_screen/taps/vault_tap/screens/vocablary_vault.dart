@@ -6,6 +6,7 @@ import 'package:depi_final_project/ui/home_screen/taps/vault_tap/widgets/vault_e
 import 'package:depi_final_project/ui/home_screen/taps/vault_tap/widgets/word_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../../learn_tap/learn_screen.dart';
 
 class VocablaryVault extends StatelessWidget {
@@ -31,6 +32,16 @@ class _VaultView extends StatelessWidget {
             return ListView(
               padding: EdgeInsets.fromLTRB(20, 12, 20, 24),
               children: [
+                Expanded(
+                  child: Text(
+                    'Vocabulary Vault',
+                    style: GoogleFonts.bricolageGrotesque(
+                      fontSize: 26,
+                      fontWeight: FontWeight.w800,
+                      color: AppColor.primarytext,
+                    ),
+                  ),
+                ),
                 if (state.words.isEmpty)
                   VaultEmbtyState(
                     onStartConversation: () {

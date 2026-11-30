@@ -49,3 +49,27 @@ class ForgetPasswordFailure extends AuthState {
   final String msg;
   ForgetPasswordFailure(this.msg);
 }
+
+//////////////update profile////////////////////
+
+final class UpdateProfileLoading extends AuthState {}
+
+final class UpdateNameSuccess extends AuthState {}
+
+final class UpdateEmailVerificationSent extends AuthState {}
+
+final class UpdateProfileFailure extends AuthState {
+  final String msg;
+  UpdateProfileFailure(this.msg);
+}
+
+//////////////delete account////////////////////
+
+final class DeleteAccountLoading extends AuthState {}
+
+final class DeleteAccountSuccess extends AuthState {}
+
+final class DeleteAccountFailure extends AuthState {
+  final String msg;
+  DeleteAccountFailure(this.msg);
+}

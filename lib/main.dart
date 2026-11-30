@@ -1,5 +1,6 @@
 import 'package:depi_final_project/auth/screens/verify_screen/verify_screen.dart';
 import 'package:depi_final_project/ui/home_screen/home_navigator.dart';
+import 'package:depi_final_project/ui/home_screen/taps/profile_tap/profile_tap.dart';
 import 'package:depi_final_project/ui/onboarding_screen/onboarding_screen.dart';
 import 'package:depi_final_project/ui/splash_screen/splash_screen.dart';
 import 'package:firebase_core/firebase_core.dart';

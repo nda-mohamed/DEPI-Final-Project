@@ -13,6 +13,7 @@ class AuthCubit extends Cubit<AuthState> {
   TextEditingController nameSignUpController = TextEditingController();
   TextEditingController emailSignUpController = TextEditingController();
   TextEditingController passwordSignUpController = TextEditingController();
+  TextEditingController confirmPasswordLogInController = TextEditingController();
 
   Future<void> signUp() async {
     emit(SignUpLoading());
@@ -31,6 +32,9 @@ class AuthCubit extends Cubit<AuthState> {
         emit(SignUpFailure('FireAuth Exception'));
         return;
       }
+
+      await user.updateDisplayName(nameSignUpController.text.trim());
+      await user.reload();
 
       await user?.sendEmailVerification();
 
@@ -52,7 +56,6 @@ class AuthCubit extends Cubit<AuthState> {
 
   TextEditingController emailLogInController = TextEditingController();
   TextEditingController passwordLogInController = TextEditingController();
-  TextEditingController confirmPasswordLogInController = TextEditingController();
 
   Future<void> logIn() async {
     emit(LogInLoading());
@@ -79,7 +82,6 @@ class AuthCubit extends Cubit<AuthState> {
       } else {
         emit(EmailNotVerified());
       }
-
     } on FirebaseAuthException catch (e) {
       if (e.code == 'user-not-found') {
         emit(LogInFailure('No user found for that email.'));
@@ -96,6 +98,8 @@ class AuthCubit extends Cubit<AuthState> {
   }
 
   //////////////mail////////////////////////
+
+  TextEditingController emailController = TextEditingController();
 
   Future<void> verifyEmail() async {
     emit(EmailLoadingVerification());
@@ -132,10 +136,9 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
-//////////////forget pass////////////////////////
+  //////////////forget pass////////////////////
 
   TextEditingController emailForgetController = TextEditingController();
-
 
   Future<void> forgetPassword() async {
     emit(ForgetPasswordLoading());
@@ -151,6 +154,86 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
+ //////////////update profile////////////////////
 
+  Future<void> updateName(String newName) async {
+    emit(UpdateProfileLoading());
+    try {
+      final user = fireAuth.currentUser;
+      if (user == null) {
+        emit(UpdateProfileFailure('No User Found'));
+        return;
+      }
+
+      await user.updateDisplayName(newName.trim());
+      await user.reload();
+      emit(UpdateNameSuccess());
+    } on FirebaseAuthException catch (e) {
+      emit(UpdateProfileFailure(e.message ?? 'Failed to update name'));
+    } catch (e) {
+      emit(UpdateProfileFailure(e.toString()));
+    }
+  }
+
+  Future<void> updateEmail(String newEmail) async {
+    emit(UpdateProfileLoading());
+    try {
+      final user = fireAuth.currentUser;
+      if (user == null) {
+        emit(UpdateProfileFailure('No User Found'));
+        return;
+      }
+
+      await user.verifyBeforeUpdateEmail(newEmail.trim());
+      emit(UpdateEmailVerificationSent());
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'requires-recent-login') {
+        emit(
+          UpdateProfileFailure(
+              'Please log in again before changing your email.'),
+        );
+      } else {
+        emit(UpdateProfileFailure(e.message ?? 'Failed to update email'));
+      }
+    } catch (e) {
+      emit(UpdateProfileFailure(e.toString()));
+    }
+  }
+
+  //////////////delete account////////////////////
+
+  Future<void> deleteAccount({required String password}) async {
+    emit(DeleteAccountLoading());
+    try {
+      final user = fireAuth.currentUser;
+      if (user == null || user.email == null) {
+        emit(DeleteAccountFailure('No User Found'));
+        return;
+      }
+
+      final credential = EmailAuthProvider.credential(
+        email: user.email!,
+        password: password.trim(),
+      );
+
+      await user.reauthenticateWithCredential(credential);
+      await user.delete();
+
+      emit(DeleteAccountSuccess());
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'wrong-password' || e.code == 'invalid-credential') {
+        emit(DeleteAccountFailure('Incorrect password.'));
+      } else if (e.code == 'requires-recent-login') {
+        emit(
+          DeleteAccountFailure('Please log in again before deleting your account.'),
+        );
+      } else {
+        emit(DeleteAccountFailure(e.message ?? 'Failed to delete account'));
+      }
+    } catch (e) {
+      emit(DeleteAccountFailure(e.toString()));
+    }
+
+  }
 
 }
