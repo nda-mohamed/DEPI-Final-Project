@@ -1,0 +1,19 @@
+[
+  {
+    "type": "tutor",
+    "text": "¡Hola! Bienvenida al Café Sol. ¿Qué te gustaría tomar hoy?",
+    "highlight": "gustaría"
+  },
+  {
+    "type": "user",
+    "text": "Quisiera un café con leche, por favor."
+  },
+  {
+    "type": "correction",
+    "text": "Nice! Quisiera sounds more polite than quiero."
+  },
+  {
+    "type": "tutor",
+    "text": "¡Perfecto! ¿Lo quieres grande o pequeño? También hay pan."
+  }
+]

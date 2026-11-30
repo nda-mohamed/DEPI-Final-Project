@@ -1,0 +1,19 @@
+[
+  {
+    "type": "tutor",
+    "text": "Bonjour! Bienvenue au Café Soleil. Vous voudriez boire quoi aujourd'hui?",
+    "highlight": "voudriez"
+  },
+  {
+    "type": "user",
+    "text": "Je voudrais un café au lait, s'il vous plaît."
+  },
+  {
+    "type": "correction",
+    "text": "Nice! Je voudrais sounds more polite than je veux."
+  },
+  {
+    "type": "tutor",
+    "text": "Parfait! Vous le voulez grand ou petit? Il y a aussi du pain."
+  }
+]

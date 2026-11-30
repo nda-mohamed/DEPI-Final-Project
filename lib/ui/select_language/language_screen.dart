@@ -97,7 +97,11 @@ class _LanguageScreenState extends State<LanguageScreen> {
                         : () {
                       Navigator.pushReplacement(
                         context,
-                        MaterialPageRoute(builder: (_) => HomeNavigator()),
+                        MaterialPageRoute(
+                          builder: (_) => HomeNavigator(
+                            languageCode: _selected!.code.toLowerCase(),
+                          ),
+                        ),
                       );
                     },
                     style: ElevatedButton.styleFrom(

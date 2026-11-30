@@ -1,0 +1,48 @@
+[
+  {
+    "name": "Chloé",
+    "role": "Barista",
+    "lastMessage": "À bientôt! Bonne journée.",
+    "time": "9:12",
+    "icon": "local_cafe",
+    "iconBg": "primarySoft",
+    "iconColor": "primary"
+  },
+  {
+    "name": "Julien",
+    "role": "Receptionist",
+    "lastMessage": "Votre chambre est au troisième étage.",
+    "time": "Yesterday",
+    "icon": "bed",
+    "iconBg": "mint",
+    "iconColor": "mintDark",
+    "unread": 2
+  },
+  {
+    "name": "Free talk",
+    "role": "",
+    "lastMessage": "Parle un peu de ton weekend…",
+    "time": "Mon",
+    "icon": "star",
+    "iconBg": "yellow",
+    "iconColor": "yellowDark"
+  },
+  {
+    "name": "Camille",
+    "role": "Recruiter",
+    "lastMessage": "Pourquoi vous voulez ce travail?",
+    "time": "Sun",
+    "icon": "work",
+    "iconBg": "slate",
+    "iconColor": "slateDark"
+  },
+  {
+    "name": "Dr Martin",
+    "role": "Pharmacist",
+    "lastMessage": "Prenez un comprimé toutes les huit heures.",
+    "time": "Sat",
+    "icon": "medication",
+    "iconBg": "rose",
+    "iconColor": "roseDark"
+  }
+]
