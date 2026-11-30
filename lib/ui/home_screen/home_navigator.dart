@@ -16,12 +16,11 @@ class HomeNavigator extends StatefulWidget {
 }
 
 class _HomeNavigatorState extends State<HomeNavigator> {
+  int currentIndex = 0;
   late final Scenario scenario;
   late final List<Widget> screens;
   final PageController _pageController = PageController(initialPage: 0);
   final NotchBottomBarController _controller = NotchBottomBarController(index: 0);
-
-  int currentIndex = 0;
 
   @override
   void initState() {
@@ -37,10 +36,10 @@ class _HomeNavigatorState extends State<HomeNavigator> {
     );
 
     screens = [
-      const LearnScreen(),
-      ChatTap(scenario: scenario),
-      const VocablaryVault(),
-      const ProfileTap(),
+      LearnScreen(),
+      ChatTap(scenario: scenario, languageCode: widget.languageCode),
+      VocablaryVault(),
+      ProfileTap(),
     ];
   }
 

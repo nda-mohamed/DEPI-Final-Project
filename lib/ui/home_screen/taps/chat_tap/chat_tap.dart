@@ -6,11 +6,41 @@ import '../learn_tap/chat/chat_screen.dart';
 import 'chat_card.dart';
 import 'chat_card_model.dart';
 import 'free_conversation_card.dart';
+import 'dart:convert';
+import 'package:flutter/services.dart';
+class ChatTap extends StatefulWidget {
+  final String languageCode;
 
-class ChatTap extends StatelessWidget {
-  const ChatTap({super.key, required this.scenario});
+  const ChatTap({
+    super.key,
+    required this.languageCode,
+  });
 
-  final Scenario scenario;
+  @override
+  State<ChatTap> createState() => _ChatTapState();
+}
+
+class _ChatTapState extends State<ChatTap> {
+
+  late Future<List<ChatItem>> _chatsFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _chatsFuture = _loadChats();
+  }
+
+  Future<List<ChatItem>> _loadChats() async {
+    final response = await rootBundle.loadString(
+      'assets/data/${widget.languageCode}/conversations.json',
+    );
+
+    final List<dynamic> data = jsonDecode(response);
+
+    return data
+        .map((item) => ChatItem.fromJson(item))
+        .toList();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,8 +60,8 @@ class ChatTap extends StatelessWidget {
                   Text(
                     'Chats',
                     style: GoogleFonts.bricolageGrotesque(
-                      fontSize: 26,
-                      fontWeight: FontWeight.w800,
+                      fontSize: 32,
+                      fontWeight: FontWeight.w700,
                       color: AppColor.primarytext,
                     ),
                   ),
@@ -72,19 +102,47 @@ class ChatTap extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Expanded(
-                child: ListView.separated(
-                  padding: EdgeInsets.zero,
-                  itemCount: mockChats.length,
-                  separatorBuilder: (_, __) => const Padding(
-                    padding: EdgeInsets.only(left: 68),
-                    child: Divider(height: 1, color: AppColor.secondary2),
-                  ),
-                  itemBuilder: (context, i) => ChatTile(
-                    chat: mockChats[i],
-                    onTap: () {
+                child: FutureBuilder<List<ChatItem>>(
+                  future: _chatsFuture,
+                  builder: (context, snapshot) {
 
-                    },
-                  ),
+
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return const Center(
+                        child: CircularProgressIndicator(),
+                      );
+                    }
+
+                    // Handle errors
+                    if (snapshot.hasError) {
+                      debugPrint('Chats error: ${snapshot.error}');
+
+                      return const Center(
+                        child: Text('Could not load chats'),
+                      );
+                    }
+
+
+                    final chats = snapshot.data ?? [];
+
+                    return ListView.separated(
+                      padding: EdgeInsets.zero,
+                      itemCount: chats.length,
+
+                      separatorBuilder: (_, __) => const Padding(
+                        padding: EdgeInsets.only(left: 68),
+                        child: Divider(
+                          height: 1,
+                          color: AppColor.secondary2,
+                        ),
+                      ),
+
+                      itemBuilder: (context, i) => ChatTile(
+                        chat: chats[i],
+                        onTap: () {},
+                      ),
+                    );
+                  },
                 ),
               ),
             ],
