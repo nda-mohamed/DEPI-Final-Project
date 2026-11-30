@@ -72,6 +72,10 @@ flutter:
     - assets/images/onboarding/
     - assets/images/splash_native/
     - assets/images/auth/
+    - assets/data/
+    - assets/data/en/
+    - assets/data/es/
+    - assets/data/fr/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

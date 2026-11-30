@@ -1,0 +1,136 @@
+[
+  {
+    "title": "Ordering at a café",
+    "city": "Paris",
+    "minutes": 5,
+    "level": "a1",
+    "icon": "local_cafe",
+    "iconBg": "primarySoft",
+    "iconColor": "primary",
+    "progress": 0.55,
+    "xp": 40,
+    "category": "Food",
+    "mission": [
+      "Greet the barista",
+      "Order a drink and a snack",
+      "Ask for the bill"
+    ],
+    "keyPhrases": [
+      "Je voudrais...",
+      "café au lait",
+      "C'est combien?",
+      "à emporter"
+    ]
+  },
+  {
+    "title": "Checking into a hotel",
+    "city": "Lyon",
+    "minutes": 7,
+    "level": "a2",
+    "icon": "bed",
+    "iconBg": "mint",
+    "iconColor": "mintDark",
+    "progress": 0.25,
+    "xp": 50,
+    "category": "Travel",
+    "mission": [
+      "Greet the receptionist",
+      "Give your name and booking",
+      "Ask about breakfast and your room key"
+    ],
+    "keyPhrases": [
+      "J'ai une réservation",
+      "À quelle heure est le petit déjeuner?",
+      "la clé de la chambre",
+      "Il y a un ascenseur?"
+    ]
+  },
+  {
+    "title": "Asking for directions",
+    "city": "Bordeaux",
+    "minutes": 6,
+    "level": "a2",
+    "icon": "person_pin_circle",
+    "iconBg": "yellowlight",
+    "iconColor": "yellowDark",
+    "xp": 45,
+    "category": "Travel",
+    "mission": [
+      "Politely stop a passer-by",
+      "Ask where the station is",
+      "Repeat the directions back"
+    ],
+    "keyPhrases": [
+      "Pardon...",
+      "Où est...?",
+      "à droite",
+      "tout droit"
+    ]
+  },
+  {
+    "title": "Job interview",
+    "city": "Montréal",
+    "minutes": 12,
+    "level": "b1",
+    "icon": "work",
+    "iconBg": "slate",
+    "iconColor": "slateDark",
+    "xp": 70,
+    "category": "Work",
+    "mission": [
+      "Introduce yourself",
+      "Talk about your experience",
+      "Ask a question about the team"
+    ],
+    "keyPhrases": [
+      "J'ai de l'expérience en...",
+      "J'aimerais travailler ici",
+      "l'équipe",
+      "le salaire"
+    ]
+  },
+  {
+    "title": "At the pharmacy",
+    "city": "Bruxelles",
+    "minutes": 8,
+    "level": "b1",
+    "icon": "medication",
+    "iconBg": "rose",
+    "iconColor": "roseDark",
+    "xp": 60,
+    "category": "Health",
+    "mission": [
+      "Explain your symptom",
+      "Ask for the right medicine",
+      "Understand how often to take it"
+    ],
+    "keyPhrases": [
+      "J'ai mal à la tête",
+      "Vous avez quelque chose pour la toux?",
+      "toutes les huit heures",
+      "sur ordonnance"
+    ]
+  },
+  {
+    "title": "Shopping for clothes",
+    "city": "Nice",
+    "minutes": 8,
+    "level": "a2",
+    "icon": "shopping_bag",
+    "iconBg": "mint",
+    "iconColor": "mintDark",
+    "xp": 50,
+    "category": "Shopping",
+    "mission": [
+      "Ask for an item and its size",
+      "Try it on",
+      "Ask the price and pay"
+    ],
+    "keyPhrases": [
+      "Je peux essayer ça?",
+      "C'est quelle taille?",
+      "Ça coûte combien?",
+      "c'est trop cher"
+    ]
+  }
+]

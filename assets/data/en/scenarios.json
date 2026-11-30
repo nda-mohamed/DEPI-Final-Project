@@ -1,0 +1,136 @@
+[
+  {
+    "title": "طلب مشروب في مقهى",
+    "city": "London",
+    "minutes": 5,
+    "level": "a1",
+    "icon": "local_cafe",
+    "iconBg": "primarySoft",
+    "iconColor": "primary",
+    "progress": 0.55,
+    "xp": 40,
+    "category": "Food",
+    "mission": [
+      "حيِّ الباريستا",
+      "اطلب مشروبًا ووجبة خفيفة",
+      "اطلب الفاتورة"
+    ],
+    "keyPhrases": [
+      "I'd like...",
+      "coffee with milk",
+      "How much is it?",
+      "to go"
+    ]
+  },
+  {
+    "title": "تسجيل الوصول في فندق",
+    "city": "New York",
+    "minutes": 7,
+    "level": "a2",
+    "icon": "bed",
+    "iconBg": "mint",
+    "iconColor": "mintDark",
+    "progress": 0.25,
+    "xp": 50,
+    "category": "Travel",
+    "mission": [
+      "حيِّ موظف الاستقبال",
+      "اذكر اسمك وحجزك",
+      "اسأل عن الإفطار ومفتاح الغرفة"
+    ],
+    "keyPhrases": [
+      "I have a reservation",
+      "What time is breakfast?",
+      "the room key",
+      "Is there an elevator?"
+    ]
+  },
+  {
+    "title": "السؤال عن الاتجاهات",
+    "city": "Edinburgh",
+    "minutes": 6,
+    "level": "a2",
+    "icon": "person_pin_circle",
+    "iconBg": "yellowlight",
+    "iconColor": "yellowDark",
+    "xp": 45,
+    "category": "Travel",
+    "mission": [
+      "أوقف أحد المارة بأدب",
+      "اسأل عن مكان المحطة",
+      "كرِّر الاتجاهات للتأكد"
+    ],
+    "keyPhrases": [
+      "Excuse me...",
+      "Where is...?",
+      "on the right",
+      "straight ahead"
+    ]
+  },
+  {
+    "title": "مقابلة عمل",
+    "city": "Toronto",
+    "minutes": 12,
+    "level": "b1",
+    "icon": "work",
+    "iconBg": "slate",
+    "iconColor": "slateDark",
+    "xp": 70,
+    "category": "Work",
+    "mission": [
+      "قدِّم نفسك",
+      "تحدَّث عن خبرتك",
+      "اسأل سؤالًا عن الفريق"
+    ],
+    "keyPhrases": [
+      "I have experience in...",
+      "I'd like to work here",
+      "the team",
+      "the salary"
+    ]
+  },
+  {
+    "title": "في الصيدلية",
+    "city": "Sydney",
+    "minutes": 8,
+    "level": "b1",
+    "icon": "medication",
+    "iconBg": "rose",
+    "iconColor": "roseDark",
+    "xp": 60,
+    "category": "Health",
+    "mission": [
+      "اشرح الأعراض",
+      "اطلب الدواء المناسب",
+      "افهم عدد مرات تناوله"
+    ],
+    "keyPhrases": [
+      "I have a headache",
+      "Do you have something for a cough?",
+      "every eight hours",
+      "with a prescription"
+    ]
+  },
+  {
+    "title": "شراء ملابس",
+    "city": "Dublin",
+    "minutes": 8,
+    "level": "a2",
+    "icon": "shopping_bag",
+    "iconBg": "mint",
+    "iconColor": "mintDark",
+    "xp": 50,
+    "category": "Shopping",
+    "mission": [
+      "اطلب قطعة ومقاسها",
+      "جرِّبها",
+      "اسأل عن السعر وادفع"
+    ],
+    "keyPhrases": [
+      "Can I try this on?",
+      "What size is it?",
+      "How much does it cost?",
+      "It's too expensive"
+    ]
+  }
+]
