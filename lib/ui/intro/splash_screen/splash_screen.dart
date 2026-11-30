@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../core/app_color/app_color.dart';
+import '../../../core/app_color/app_color.dart';
 import 'floating_greeting.dart';
 import 'loading_dots.dart';
 import '../onboarding_screen/onboarding_screen.dart';

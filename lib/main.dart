@@ -1,8 +1,9 @@
 import 'package:depi_final_project/auth/screens/verify_screen/verify_screen.dart';
 import 'package:depi_final_project/ui/home_screen/home_navigator.dart';
 import 'package:depi_final_project/ui/home_screen/taps/profile_tap/profile_tap.dart';
-import 'package:depi_final_project/ui/onboarding_screen/onboarding_screen.dart';
-import 'package:depi_final_project/ui/splash_screen/splash_screen.dart';
+import 'package:depi_final_project/ui/intro/onboarding_screen/onboarding_screen.dart';
+import 'package:depi_final_project/ui/intro/select_language/language_screen.dart';
+import 'package:depi_final_project/ui/intro/splash_screen/splash_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,8 +15,8 @@ import 'core/routes/app_routes.dart';
 import 'firebase_options.dart';
 
 void main() async {
-
   WidgetsFlutterBinding.ensureInitialized();
+
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
@@ -42,6 +43,7 @@ class MyApp extends StatelessWidget {
           //   AppRoutes.SignupScreen.name: (context) =>  SignupScreen(),
           //   AppRoutes.ForgetPasswordScreen.name: (context) =>  ForgetPasswordScreen(),
           //   AppRoutes.VerifyScreen.name: (context) =>  VerifyScreen(),
+          //   AppRoutes.VerifyScreen.name: (context) =>  LanguageScreen(),
           //   AppRoutes.HomeNavigator.name: (context) =>  HomeNavigator(),
           // }
       ),

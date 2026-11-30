@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import '../../core/app_color/app_color.dart';
-import '../home_screen/home_navigator.dart';
+import 'package:google_fonts/google_fonts.dart';
+import '../../../core/app_color/app_color.dart';
+import '../../../data/models/scenario.dart';
+import '../../home_screen/home_navigator.dart';
 import 'language_model.dart';
 import 'language_options.dart';
-
-
 
 class LanguageScreen extends StatefulWidget {
   final Language? initialSelected;
@@ -15,6 +15,7 @@ class LanguageScreen extends StatefulWidget {
 }
 
 class _LanguageScreenState extends State<LanguageScreen> {
+  late final Scenario scenario;
   Language? _selected;
 
   @override
@@ -50,9 +51,9 @@ class _LanguageScreenState extends State<LanguageScreen> {
                 ),
               ),
               const SizedBox(height: 20),
-              const Text(
-                'I want to learn',
-                style: TextStyle(
+              Text(
+                'I Want to learn ✨ : ',
+                style: GoogleFonts.bricolageGrotesque(
                   fontSize: 30,
                   fontWeight: FontWeight.w800,
                   color: AppColor.primarytext,

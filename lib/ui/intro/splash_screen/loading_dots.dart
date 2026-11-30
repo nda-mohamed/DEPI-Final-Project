@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import '../../core/app_color/app_color.dart';
+import '../../../core/app_color/app_color.dart';
 
 class LoadingDots extends StatelessWidget {
   const LoadingDots({super.key, required this.controller});

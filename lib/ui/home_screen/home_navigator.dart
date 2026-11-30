@@ -5,6 +5,7 @@ import 'package:depi_final_project/ui/home_screen/taps/profile_tap/profile_tap.d
 import 'package:depi_final_project/ui/home_screen/taps/vault_tap/screens/vocablary_vault.dart';
 import 'package:flutter/material.dart';
 import '../../core/app_color/app_color.dart';
+import '../../data/models/scenario.dart';
 
 class HomeNavigator extends StatefulWidget {
   final String languageCode;
@@ -15,17 +16,33 @@ class HomeNavigator extends StatefulWidget {
 }
 
 class _HomeNavigatorState extends State<HomeNavigator> {
+  late final Scenario scenario;
+  late final List<Widget> screens;
   final PageController _pageController = PageController(initialPage: 0);
   final NotchBottomBarController _controller = NotchBottomBarController(index: 0);
 
   int currentIndex = 0;
 
-  final List<Widget> screens = [
-    const LearnScreen(),
-    const ChatTap(),
-    const VocablaryVault(),
-    const ProfileTap(),
-  ];
+  @override
+  void initState() {
+    super.initState();
+    scenario = const Scenario(
+      title: 'Free Conversation',
+      city: 'Madrid',
+      minutes: 10,
+      level: CefrLevel.b1,
+      icon: Icons.chat_bubble_outline_rounded,
+      iconBg: Scenario.defaultBg,
+      iconColor: AppColor.primary,
+    );
+
+    screens = [
+      const LearnScreen(),
+      ChatTap(scenario: scenario),
+      const VocablaryVault(),
+      const ProfileTap(),
+    ];
+  }
 
   @override
   void dispose() {

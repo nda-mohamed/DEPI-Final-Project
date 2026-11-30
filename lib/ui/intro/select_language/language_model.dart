@@ -17,13 +17,8 @@ const allLanguages = <Language>[
   Language(code: 'AR', name: 'Arabic'),
   Language(code: 'RU', name: 'Russian'),
   Language(code: 'TR', name: 'Turkish'),
-  Language(code: 'HI', name: 'Hindi'),
   Language(code: 'NL', name: 'Dutch'),
   Language(code: 'SV', name: 'Swedish'),
   Language(code: 'PL', name: 'Polish'),
   Language(code: 'EL', name: 'Greek'),
-  Language(code: 'HE', name: 'Hebrew'),
-  Language(code: 'TH', name: 'Thai'),
-  Language(code: 'VI', name: 'Vietnamese'),
-  Language(code: 'ID', name: 'Indonesian'),
 ];

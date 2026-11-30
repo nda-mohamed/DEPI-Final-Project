@@ -1,8 +1,6 @@
 import 'package:depi_final_project/core/app_color/app_color.dart';
 import 'package:flutter/material.dart';
 
-
-
 enum CefrLevel { a1, a2, b1, b2 }
 
 extension CefrLevelX on CefrLevel {

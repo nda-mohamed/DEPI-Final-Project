@@ -5,6 +5,7 @@ enum AppRoutes {
   SignupScreen(),
   ForgetPasswordScreen(),
   VerifyScreen(),
+  LanguageScreen(),
   HomeNavigator(),
   ;
 }

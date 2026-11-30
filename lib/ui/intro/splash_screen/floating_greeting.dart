@@ -1,7 +1,8 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../core/app_color/app_color.dart';
+
+import '../../../core/app_color/app_color.dart';
 
 class Greeting {
   final String text;

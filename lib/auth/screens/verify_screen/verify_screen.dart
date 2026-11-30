@@ -6,6 +6,7 @@ import '../../../core/app_images/app_images.dart';
 import '../../../core/widgets/custom_button.dart';
 import '../../../core/widgets/header_auth.dart';
 import '../../../ui/home_screen/home_navigator.dart';
+import '../../../ui/intro/select_language/language_screen.dart';
 import '../../auth_cubit/auth_cubit.dart';
 import '../../auth_cubit/auth_state.dart';
 
@@ -40,7 +41,7 @@ class VerifyScreen extends StatelessWidget {
         listener: (BuildContext context, state) {
           if (state is EmailSuccessVerification) {
             Navigator.of(context).pushReplacement(
-              MaterialPageRoute(builder: (context) => HomeNavigator()),
+              MaterialPageRoute(builder: (context) => LanguageScreen()),
             );
           }
           if (state is ResendEmailSuccessVerification) {

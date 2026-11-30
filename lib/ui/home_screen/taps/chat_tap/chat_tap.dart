@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/app_color/app_color.dart';
+import '../../../../data/models/scenario.dart';
 import '../learn_tap/chat/chat_screen.dart';
 import 'chat_card.dart';
 import 'chat_card_model.dart';
 import 'free_conversation_card.dart';
 
 class ChatTap extends StatelessWidget {
-  const ChatTap({super.key});
+  const ChatTap({super.key, required this.scenario});
+
+  final Scenario scenario;
 
   @override
   Widget build(BuildContext context) {
@@ -51,11 +54,11 @@ class ChatTap extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               FreeConversationCard(onTap: () {
-                // Navigator.of(context).push(
-                //   MaterialPageRoute(
-                //     builder: (_) => const ChatScreen(scenario:,),
-                //   ),
-                // );
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => ChatScreen(scenario: scenario),
+                  ),
+                );
               }),
               const SizedBox(height: 24),
               const Text(

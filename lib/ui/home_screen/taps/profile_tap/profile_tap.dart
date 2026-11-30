@@ -46,9 +46,9 @@ class ProfileTap extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 18),
-              const ProfileHeader(name: 'Lucía Romero'),
+              ProfileHeader(name: 'Lucía Romero'),
               const SizedBox(height: 18),
-              const Row(
+              Row(
                 children: [
                   Expanded(
                     child: ProfileStatCard(
@@ -79,9 +79,9 @@ class ProfileTap extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 16),
-              const ProfileProgressCard(),
+              ProfileProgressCard(),
               const SizedBox(height: 20),
-              const Text(
+              Text(
                 'Achievements',
                 style: TextStyle(
                   fontSize: 15,
@@ -90,7 +90,7 @@ class ProfileTap extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
-              const Row(
+              Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   AchievementBadge(
