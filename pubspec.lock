@@ -73,14 +73,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.1"
-  circle_bottom_navigation:
-    dependency: "direct main"
-    description:
-      name: circle_bottom_navigation
-      sha256: "091b7f6194d663c8a93b316c4d0202ce478dff16df6e85471e0c9624ab41135a"
-      url: "https://pub.dev"
-    source: hosted
-    version: "2.0.0"
   clock:
     dependency: transitive
     description:
@@ -822,7 +814,7 @@ packages:
     dependency: transitive
     description:
       name: vector_math
-      sha256: fa49e1674cb84acb900141714e6c6e1f9ae099827c24d141430ff6819db4e1bc
+      sha256: d530bd74fea330e6e364cda7a85019c434070188383e1cd8d9777ee586914c5b
       url: "https://pub.dev"
     source: hosted
     version: "2.4.4"
