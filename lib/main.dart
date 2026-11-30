@@ -34,7 +34,7 @@ class MyApp extends StatelessWidget {
       child: MaterialApp(
         title: 'AI_Longo',
           debugShowCheckedModeBanner: false,
-          home: HomeNavigator(),
+          home: LanguageScreen(),
           // initialRoute: AppRoutes.SplashScreen.name,
           // routes: {
           //   AppRoutes.SplashScreen.name: (context) =>  SplashScreen(),

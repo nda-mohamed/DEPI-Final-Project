@@ -36,10 +36,10 @@ class _HomeNavigatorState extends State<HomeNavigator> {
     );
 
     screens = [
-      LearnScreen(),
+      const LearnScreen(),
       ChatTap(scenario: scenario, languageCode: widget.languageCode),
-      VocablaryVault(),
-      ProfileTap(),
+      const VocablaryVault(),
+      const ProfileTap(),
     ];
   }
 

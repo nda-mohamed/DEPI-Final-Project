@@ -1,4 +1,6 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/app_color/app_color.dart';
 import '../../../../data/models/scenario.dart';
@@ -6,14 +8,15 @@ import '../learn_tap/chat/chat_screen.dart';
 import 'chat_card.dart';
 import 'chat_card_model.dart';
 import 'free_conversation_card.dart';
-import 'dart:convert';
-import 'package:flutter/services.dart';
+
 class ChatTap extends StatefulWidget {
   final String languageCode;
+  final Scenario scenario;
 
   const ChatTap({
     super.key,
     required this.languageCode,
+    required this.scenario,
   });
 
   @override
@@ -21,7 +24,6 @@ class ChatTap extends StatefulWidget {
 }
 
 class _ChatTapState extends State<ChatTap> {
-
   late Future<List<ChatItem>> _chatsFuture;
 
   @override
@@ -37,9 +39,7 @@ class _ChatTapState extends State<ChatTap> {
 
     final List<dynamic> data = jsonDecode(response);
 
-    return data
-        .map((item) => ChatItem.fromJson(item))
-        .toList();
+    return data.map((item) => ChatItem.fromJson(item)).toList();
   }
 
   @override
@@ -76,20 +76,25 @@ class _ChatTapState extends State<ChatTap> {
                         shape: BoxShape.circle,
                         border: Border.all(color: AppColor.secondary2),
                       ),
-                      child: const Icon(Icons.search,
-                          size: 22, color: AppColor.primarytext),
+                      child: const Icon(
+                        Icons.search,
+                        size: 22,
+                        color: AppColor.primarytext,
+                      ),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 20),
-              FreeConversationCard(onTap: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => ChatScreen(scenario: scenario),
-                  ),
-                );
-              }),
+              FreeConversationCard(
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => ChatScreen(scenario: widget.scenario),
+                    ),
+                  );
+                },
+              ),
               const SizedBox(height: 24),
               const Text(
                 'RECENT',
@@ -105,30 +110,24 @@ class _ChatTapState extends State<ChatTap> {
                 child: FutureBuilder<List<ChatItem>>(
                   future: _chatsFuture,
                   builder: (context, snapshot) {
-
-
                     if (snapshot.connectionState == ConnectionState.waiting) {
                       return const Center(
                         child: CircularProgressIndicator(),
                       );
                     }
 
-                    // Handle errors
                     if (snapshot.hasError) {
                       debugPrint('Chats error: ${snapshot.error}');
-
                       return const Center(
                         child: Text('Could not load chats'),
                       );
                     }
-
 
                     final chats = snapshot.data ?? [];
 
                     return ListView.separated(
                       padding: EdgeInsets.zero,
                       itemCount: chats.length,
-
                       separatorBuilder: (_, __) => const Padding(
                         padding: EdgeInsets.only(left: 68),
                         child: Divider(
@@ -136,7 +135,6 @@ class _ChatTapState extends State<ChatTap> {
                           color: AppColor.secondary2,
                         ),
                       ),
-
                       itemBuilder: (context, i) => ChatTile(
                         chat: chats[i],
                         onTap: () {},

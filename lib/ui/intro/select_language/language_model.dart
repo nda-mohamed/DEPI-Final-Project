@@ -20,6 +20,5 @@ const allLanguages = <Language>[
   Language(code: 'TR', name: 'Turkish'),
   Language(code: 'NL', name: 'Dutch'),
   Language(code: 'SV', name: 'Swedish'),
-  Language(code: 'PL', name: 'Polish'),
   Language(code: 'EL', name: 'Greek'),
 ];
