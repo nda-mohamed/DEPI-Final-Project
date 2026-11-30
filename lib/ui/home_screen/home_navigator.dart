@@ -15,13 +15,19 @@ class HomeNavigator extends StatefulWidget {
 
 class _HomeNavigatorState extends State<HomeNavigator> {
   int currentIndex = 0;
+  late final List<Widget> screens;
 
-  List<Widget> screens = [
-    LearnTap(),
-    ChatTap(),
-    VaultTap(),
-    ProfileTap(),
-  ];
+  @override
+  void initState() {
+    super.initState();
+
+    screens = [
+      LearnTap(),
+      ChatTap(languageCode: widget.languageCode),
+      VaultTap(),
+      ProfileTap(),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {

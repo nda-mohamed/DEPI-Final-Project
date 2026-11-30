@@ -7,6 +7,7 @@ class Language {
 
 const allLanguages = <Language>[
   Language(code: 'ES', name: 'Spanish'),
+  Language(code: 'EN', name: 'English'),
   Language(code: 'FR', name: 'French'),
   Language(code: 'JP', name: 'Japanese'),
   Language(code: 'DE', name: 'German'),
