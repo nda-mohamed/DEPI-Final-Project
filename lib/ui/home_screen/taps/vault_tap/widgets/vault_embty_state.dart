@@ -1,8 +1,5 @@
-
-
 import 'package:depi_final_project/core/app_color/app_color.dart';
 import 'package:flutter/material.dart';
-
 
 class VaultEmbtyState extends StatelessWidget {
   final VoidCallback onStartConversation;
@@ -21,17 +18,21 @@ class VaultEmbtyState extends StatelessWidget {
               color: AppColor.primary.withValues(alpha: 0.12),
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.bookmark_border,
-                size: 36, color: AppColor.primary),
+            child: const Icon(
+              Icons.bookmark_border,
+              size: 36,
+              color: AppColor.primary,
+            ),
           ),
           const SizedBox(height: 20),
-          const Text('Your vault is empty',
-              style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
-                  color: AppColor.dark
-                  )
-                  ),
+          const Text(
+            'Your vault is empty',
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w800,
+              color: AppColor.dark,
+            ),
+          ),
           const SizedBox(height: 8),
           const Text(
             'Tap any word during a conversation and save it here to review later.',
@@ -47,10 +48,13 @@ class VaultEmbtyState extends StatelessWidget {
               elevation: 0,
               padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
               shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(30)),
+                borderRadius: BorderRadius.circular(30),
+              ),
             ),
-            child: const Text('Start a conversation',
-                style: TextStyle(fontWeight: FontWeight.w700)),
+            child: const Text(
+              'Start a conversation',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
           ),
         ],
       ),

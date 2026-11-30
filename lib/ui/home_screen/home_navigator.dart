@@ -1,9 +1,8 @@
-import 'package:circle_bottom_navigation/circle_bottom_navigation.dart';
-import 'package:circle_bottom_navigation/widgets/tab_data.dart';
+import 'package:animated_notch_bottom_bar/animated_notch_bottom_bar/animated_notch_bottom_bar.dart';
 import 'package:depi_final_project/ui/home_screen/taps/chat_tap/chat_tap.dart';
-import 'package:depi_final_project/ui/home_screen/taps/profile_tap/profile_tap.dart';
 import 'package:depi_final_project/ui/home_screen/taps/learn_tap/learn_screen.dart';
-import 'package:depi_final_project/ui/home_screen/taps/vault_tap/vault_tap.dart';
+import 'package:depi_final_project/ui/home_screen/taps/profile_tap/profile_tap.dart';
+import 'package:depi_final_project/ui/home_screen/taps/vault_tap/screens/vocablary_vault.dart';
 import 'package:flutter/material.dart';
 import '../../core/app_color/app_color.dart';
 
@@ -15,58 +14,96 @@ class HomeNavigator extends StatefulWidget {
 }
 
 class _HomeNavigatorState extends State<HomeNavigator> {
+  final PageController _pageController = PageController(initialPage: 0);
+  final NotchBottomBarController _controller = NotchBottomBarController(index: 0);
+
   int currentIndex = 0;
 
   final List<Widget> screens = [
     const LearnScreen(),
     const ChatTap(),
-    const VaultTap(),
+    const VocablaryVault(),
     const ProfileTap(),
   ];
 
   @override
+  void dispose() {
+    _pageController.dispose();
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: screens[currentIndex],
-      bottomNavigationBar: CircleBottomNavigation(
-        barHeight: 75,
-        initialSelection: currentIndex,
-        barBackgroundColor: AppColor.white,
-        circleColor: AppColor.primary,
-        inactiveIconColor: AppColor.gray1,
-        textColor: AppColor.primary,
-        hasElevationShadows: true,
-        tabs: [
-          TabData(
-            icon: Icons.explore_outlined,
-            iconSize: 26,
-            title: 'Learn',
-            fontWeight: FontWeight.bold,
+      body: PageView(
+        controller: _pageController,
+        physics: const NeverScrollableScrollPhysics(),
+        children: screens,
+      ),
+      extendBody: true,
+      bottomNavigationBar: AnimatedNotchBottomBar(
+        notchBottomBarController: _controller,
+        color: AppColor.white,
+        notchColor: AppColor.primary,
+        showLabel: true,
+        itemLabelStyle: const TextStyle(
+          color: AppColor.primary,
+          fontSize: 12,
+          fontWeight: FontWeight.bold,
+        ),
+        elevation: 2.0,
+        durationInMilliSeconds: 300,
+        bottomBarItems: const [
+          BottomBarItem(
+            inActiveItem: Icon(
+              Icons.explore_outlined,
+              color: AppColor.gray1,
+            ),
+            activeItem: Icon(
+              Icons.explore_outlined,
+              color: AppColor.white,
+            ),
           ),
-          TabData(
-            icon: Icons.chat_bubble_outline_rounded,
-            iconSize: 26,
-            title: 'Chat',
-            fontWeight: FontWeight.bold,
+          BottomBarItem(
+            inActiveItem: Icon(
+              Icons.chat_bubble_outline_rounded,
+              color: AppColor.gray1,
+            ),
+            activeItem: Icon(
+              Icons.chat_bubble_outline_rounded,
+              color: AppColor.white,
+            ),
           ),
-          TabData(
-            icon: Icons.menu_book_outlined,
-            iconSize: 26,
-            title: 'Vault',
-            fontWeight: FontWeight.bold,
+          BottomBarItem(
+            inActiveItem: Icon(
+              Icons.menu_book_outlined,
+              color: AppColor.gray1,
+            ),
+            activeItem: Icon(
+              Icons.menu_book_outlined,
+              color: AppColor.white,
+            ),
           ),
-          TabData(
-            icon: Icons.person_outline_rounded,
-            iconSize: 26,
-            title: 'Profile',
-            fontWeight: FontWeight.bold,
+          BottomBarItem(
+            inActiveItem: Icon(
+              Icons.person_outline_rounded,
+              color: AppColor.gray1,
+            ),
+            activeItem: Icon(
+              Icons.person_outline_rounded,
+              color: AppColor.white,
+            ),
           ),
         ],
-        onTabChangedListener: (index) {
+        onTap: (index) {
           setState(() {
             currentIndex = index;
           });
+          _pageController.jumpToPage(index);
         },
+        kIconSize: 24.0,
+        kBottomRadius: 28.0,
       ),
     );
   }

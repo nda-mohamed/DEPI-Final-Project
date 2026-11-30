@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import 'package:depi_final_project/core/app_color/app_color.dart';
 import '../models/chat_message.dart';
 import '../models/conversation.dart';
@@ -61,7 +60,7 @@ abstract final class MockData {
       iconBg: AppColor.rose,
       iconColor: AppColor.roseDark,
     ),
-        Scenario(
+    Scenario(
       title: 'Shopping for clothes',
       city: 'Madrid',
       minutes: 8,
