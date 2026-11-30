@@ -1,0 +1,746 @@
+[
+  {
+    "word": "hello",
+    "pronunciation": "/heh-LOH/",
+    "translation": "مرحبًا",
+    "partOfSpeech": "interjection"
+  },
+  {
+    "word": "welcome",
+    "pronunciation": "/WEL-kum/",
+    "translation": "أهلًا بك",
+    "partOfSpeech": "adjective"
+  },
+  {
+    "word": "to",
+    "pronunciation": "/too/",
+    "translation": "إلى، لـ",
+    "partOfSpeech": "preposition"
+  },
+  {
+    "word": "sun",
+    "pronunciation": "/sun/",
+    "translation": "شمس",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "café",
+    "pronunciation": "/kaf-AY/",
+    "translation": "مقهى",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "what",
+    "pronunciation": "/wot/",
+    "translation": "ماذا، ما",
+    "partOfSpeech": "pronoun"
+  },
+  {
+    "word": "would",
+    "pronunciation": "/wood/",
+    "translation": "كنتَ تودّ (للطلب بلباقة)",
+    "partOfSpeech": "modal verb"
+  },
+  {
+    "word": "you",
+    "pronunciation": "/yoo/",
+    "translation": "أنتَ، أنتِ، أنتم",
+    "partOfSpeech": "pronoun"
+  },
+  {
+    "word": "like",
+    "pronunciation": "/lyk/",
+    "translation": "يحب، يرغب في",
+    "partOfSpeech": "verb"
+  },
+  {
+    "word": "drink",
+    "pronunciation": "/drink/",
+    "translation": "يشرب، مشروب",
+    "partOfSpeech": "verb · noun"
+  },
+  {
+    "word": "today",
+    "pronunciation": "/tuh-DAY/",
+    "translation": "اليوم",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "i'd",
+    "pronunciation": "/yd/",
+    "translation": "أودّ (اختصار I would)",
+    "partOfSpeech": "contraction"
+  },
+  {
+    "word": "i",
+    "pronunciation": "/eye/",
+    "translation": "أنا",
+    "partOfSpeech": "pronoun"
+  },
+  {
+    "word": "a",
+    "pronunciation": "/uh/",
+    "translation": "واحد (أداة نكرة)",
+    "partOfSpeech": "article"
+  },
+  {
+    "word": "an",
+    "pronunciation": "/an/",
+    "translation": "واحد (أداة نكرة قبل حرف متحرك)",
+    "partOfSpeech": "article"
+  },
+  {
+    "word": "coffee",
+    "pronunciation": "/KOF-ee/",
+    "translation": "قهوة",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "with",
+    "pronunciation": "/with/",
+    "translation": "مع",
+    "partOfSpeech": "preposition"
+  },
+  {
+    "word": "milk",
+    "pronunciation": "/milk/",
+    "translation": "حليب",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "please",
+    "pronunciation": "/pleez/",
+    "translation": "من فضلك",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "perfect",
+    "pronunciation": "/PUR-fekt/",
+    "translation": "ممتاز، مثالي",
+    "partOfSpeech": "adjective"
+  },
+  {
+    "word": "it",
+    "pronunciation": "/it/",
+    "translation": "هو، هي (لغير العاقل)",
+    "partOfSpeech": "pronoun"
+  },
+  {
+    "word": "it's",
+    "pronunciation": "/its/",
+    "translation": "هو (اختصار it is)",
+    "partOfSpeech": "contraction"
+  },
+  {
+    "word": "large",
+    "pronunciation": "/larj/",
+    "translation": "كبير",
+    "partOfSpeech": "adjective"
+  },
+  {
+    "word": "small",
+    "pronunciation": "/smawl/",
+    "translation": "صغير",
+    "partOfSpeech": "adjective"
+  },
+  {
+    "word": "or",
+    "pronunciation": "/or/",
+    "translation": "أو",
+    "partOfSpeech": "conjunction"
+  },
+  {
+    "word": "and",
+    "pronunciation": "/and/",
+    "translation": "و",
+    "partOfSpeech": "conjunction"
+  },
+  {
+    "word": "we",
+    "pronunciation": "/wee/",
+    "translation": "نحن",
+    "partOfSpeech": "pronoun"
+  },
+  {
+    "word": "also",
+    "pronunciation": "/AWL-soh/",
+    "translation": "أيضًا",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "have",
+    "pronunciation": "/hav/",
+    "translation": "يملك، لديه",
+    "partOfSpeech": "verb"
+  },
+  {
+    "word": "bread",
+    "pronunciation": "/bred/",
+    "translation": "خبز",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "see",
+    "pronunciation": "/see/",
+    "translation": "يرى، يقابل",
+    "partOfSpeech": "verb"
+  },
+  {
+    "word": "later",
+    "pronunciation": "/LAY-ter/",
+    "translation": "لاحقًا",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "great",
+    "pronunciation": "/grayt/",
+    "translation": "رائع",
+    "partOfSpeech": "adjective"
+  },
+  {
+    "word": "day",
+    "pronunciation": "/day/",
+    "translation": "يوم",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "your",
+    "pronunciation": "/yor/",
+    "translation": "ـك، خاصتك",
+    "partOfSpeech": "possessive"
+  },
+  {
+    "word": "room",
+    "pronunciation": "/room/",
+    "translation": "غرفة",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "is",
+    "pronunciation": "/iz/",
+    "translation": "يكون (للمفرد الغائب)",
+    "partOfSpeech": "verb"
+  },
+  {
+    "word": "on",
+    "pronunciation": "/on/",
+    "translation": "على",
+    "partOfSpeech": "preposition"
+  },
+  {
+    "word": "the",
+    "pronunciation": "/thuh/",
+    "translation": "أداة التعريف",
+    "partOfSpeech": "article"
+  },
+  {
+    "word": "third",
+    "pronunciation": "/thurd/",
+    "translation": "ثالث",
+    "partOfSpeech": "adjective"
+  },
+  {
+    "word": "floor",
+    "pronunciation": "/flor/",
+    "translation": "طابق",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "tell",
+    "pronunciation": "/tel/",
+    "translation": "يخبر، يحكي",
+    "partOfSpeech": "verb"
+  },
+  {
+    "word": "me",
+    "pronunciation": "/mee/",
+    "translation": "لي، إياي",
+    "partOfSpeech": "pronoun"
+  },
+  {
+    "word": "about",
+    "pronunciation": "/uh-BOWT/",
+    "translation": "عن، حول",
+    "partOfSpeech": "preposition"
+  },
+  {
+    "word": "weekend",
+    "pronunciation": "/WEEK-end/",
+    "translation": "عطلة نهاية الأسبوع",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "why",
+    "pronunciation": "/wy/",
+    "translation": "لماذا",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "do",
+    "pronunciation": "/doo/",
+    "translation": "فعل مساعد للسؤال",
+    "partOfSpeech": "verb"
+  },
+  {
+    "word": "does",
+    "pronunciation": "/duz/",
+    "translation": "فعل مساعد للسؤال (للمفرد الغائب)",
+    "partOfSpeech": "verb"
+  },
+  {
+    "word": "want",
+    "pronunciation": "/wont/",
+    "translation": "يريد",
+    "partOfSpeech": "verb"
+  },
+  {
+    "word": "this",
+    "pronunciation": "/this/",
+    "translation": "هذا، هذه",
+    "partOfSpeech": "pronoun"
+  },
+  {
+    "word": "job",
+    "pronunciation": "/job/",
+    "translation": "وظيفة",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "take",
+    "pronunciation": "/tayk/",
+    "translation": "يأخذ، يتناول",
+    "partOfSpeech": "verb"
+  },
+  {
+    "word": "one",
+    "pronunciation": "/wun/",
+    "translation": "واحد",
+    "partOfSpeech": "number"
+  },
+  {
+    "word": "pill",
+    "pronunciation": "/pil/",
+    "translation": "حبة دواء",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "every",
+    "pronunciation": "/EV-ree/",
+    "translation": "كل",
+    "partOfSpeech": "adjective"
+  },
+  {
+    "word": "eight",
+    "pronunciation": "/ayt/",
+    "translation": "ثمانية",
+    "partOfSpeech": "number"
+  },
+  {
+    "word": "hours",
+    "pronunciation": "/OW-erz/",
+    "translation": "ساعات",
+    "partOfSpeech": "noun · plural"
+  },
+  {
+    "word": "how",
+    "pronunciation": "/how/",
+    "translation": "كيف، كم",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "much",
+    "pronunciation": "/much/",
+    "translation": "كثير (how much = كم السعر)",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "go",
+    "pronunciation": "/goh/",
+    "translation": "يذهب (to go = للأخذ)",
+    "partOfSpeech": "verb"
+  },
+  {
+    "word": "reservation",
+    "pronunciation": "/rez-er-VAY-shun/",
+    "translation": "حجز",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "time",
+    "pronunciation": "/tym/",
+    "translation": "وقت، ساعة",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "breakfast",
+    "pronunciation": "/BREK-fust/",
+    "translation": "إفطار",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "key",
+    "pronunciation": "/kee/",
+    "translation": "مفتاح",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "there",
+    "pronunciation": "/thair/",
+    "translation": "هناك (is there = هل يوجد)",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "elevator",
+    "pronunciation": "/EL-uh-vay-ter/",
+    "translation": "مصعد",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "excuse",
+    "pronunciation": "/ek-SKYOOZ/",
+    "translation": "يعذر (excuse me = عذرًا)",
+    "partOfSpeech": "verb"
+  },
+  {
+    "word": "where",
+    "pronunciation": "/wair/",
+    "translation": "أين",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "right",
+    "pronunciation": "/ryt/",
+    "translation": "يمين",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "straight",
+    "pronunciation": "/strayt/",
+    "translation": "مستقيم",
+    "partOfSpeech": "adjective"
+  },
+  {
+    "word": "ahead",
+    "pronunciation": "/uh-HED/",
+    "translation": "إلى الأمام",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "experience",
+    "pronunciation": "/ek-SPEER-ee-ens/",
+    "translation": "خبرة",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "in",
+    "pronunciation": "/in/",
+    "translation": "في",
+    "partOfSpeech": "preposition"
+  },
+  {
+    "word": "work",
+    "pronunciation": "/wurk/",
+    "translation": "يعمل، عمل",
+    "partOfSpeech": "verb · noun"
+  },
+  {
+    "word": "here",
+    "pronunciation": "/heer/",
+    "translation": "هنا",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "team",
+    "pronunciation": "/teem/",
+    "translation": "فريق",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "salary",
+    "pronunciation": "/SAL-uh-ree/",
+    "translation": "راتب",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "headache",
+    "pronunciation": "/HED-ayk/",
+    "translation": "صداع",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "something",
+    "pronunciation": "/SUM-thing/",
+    "translation": "شيء ما",
+    "partOfSpeech": "pronoun"
+  },
+  {
+    "word": "for",
+    "pronunciation": "/for/",
+    "translation": "لـ، من أجل",
+    "partOfSpeech": "preposition"
+  },
+  {
+    "word": "cough",
+    "pronunciation": "/kof/",
+    "translation": "سعال",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "prescription",
+    "pronunciation": "/prih-SKRIP-shun/",
+    "translation": "وصفة طبية",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "can",
+    "pronunciation": "/kan/",
+    "translation": "يستطيع",
+    "partOfSpeech": "modal verb"
+  },
+  {
+    "word": "try",
+    "pronunciation": "/try/",
+    "translation": "يجرّب (try on = يقيس ملابس)",
+    "partOfSpeech": "verb"
+  },
+  {
+    "word": "size",
+    "pronunciation": "/syz/",
+    "translation": "مقاس",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "cost",
+    "pronunciation": "/kost/",
+    "translation": "يكلّف",
+    "partOfSpeech": "verb"
+  },
+  {
+    "word": "too",
+    "pronunciation": "/too/",
+    "translation": "أكثر من اللازم، أيضًا",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "expensive",
+    "pronunciation": "/ek-SPEN-siv/",
+    "translation": "غالٍ",
+    "partOfSpeech": "adjective"
+  },
+  {
+    "word": "water",
+    "pronunciation": "/WAW-ter/",
+    "translation": "ماء",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "tea",
+    "pronunciation": "/tee/",
+    "translation": "شاي",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "sugar",
+    "pronunciation": "/SHUG-er/",
+    "translation": "سكر",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "table",
+    "pronunciation": "/TAY-bul/",
+    "translation": "طاولة",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "thank",
+    "pronunciation": "/thank/",
+    "translation": "يشكر (thank you = شكرًا)",
+    "partOfSpeech": "verb"
+  },
+  {
+    "word": "thanks",
+    "pronunciation": "/thanks/",
+    "translation": "شكرًا",
+    "partOfSpeech": "interjection"
+  },
+  {
+    "word": "yes",
+    "pronunciation": "/yes/",
+    "translation": "نعم",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "no",
+    "pronunciation": "/noh/",
+    "translation": "لا",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "street",
+    "pronunciation": "/street/",
+    "translation": "شارع",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "left",
+    "pronunciation": "/left/",
+    "translation": "يسار",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "near",
+    "pronunciation": "/neer/",
+    "translation": "قريب",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "far",
+    "pronunciation": "/far/",
+    "translation": "بعيد",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "corner",
+    "pronunciation": "/KOR-ner/",
+    "translation": "ناصية، زاوية",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "station",
+    "pronunciation": "/STAY-shun/",
+    "translation": "محطة",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "bathroom",
+    "pronunciation": "/BATH-room/",
+    "translation": "حمّام",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "company",
+    "pronunciation": "/KUM-puh-nee/",
+    "translation": "شركة",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "interview",
+    "pronunciation": "/IN-ter-vyoo/",
+    "translation": "مقابلة",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "pharmacy",
+    "pronunciation": "/FAR-muh-see/",
+    "translation": "صيدلية",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "medicine",
+    "pronunciation": "/MED-ih-sin/",
+    "translation": "دواء",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "fever",
+    "pronunciation": "/FEE-ver/",
+    "translation": "حمّى",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "pain",
+    "pronunciation": "/payn/",
+    "translation": "ألم",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "clothes",
+    "pronunciation": "/klohz/",
+    "translation": "ملابس",
+    "partOfSpeech": "noun · plural"
+  },
+  {
+    "word": "shoes",
+    "pronunciation": "/shooz/",
+    "translation": "أحذية",
+    "partOfSpeech": "noun · plural"
+  },
+  {
+    "word": "price",
+    "pronunciation": "/pryss/",
+    "translation": "سعر",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "shop",
+    "pronunciation": "/shop/",
+    "translation": "متجر",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "buy",
+    "pronunciation": "/by/",
+    "translation": "يشتري",
+    "partOfSpeech": "verb"
+  },
+  {
+    "word": "color",
+    "pronunciation": "/KUL-er/",
+    "translation": "لون",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "night",
+    "pronunciation": "/nyt/",
+    "translation": "ليل",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "morning",
+    "pronunciation": "/MOR-ning/",
+    "translation": "صباح",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "week",
+    "pronunciation": "/week/",
+    "translation": "أسبوع",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "passport",
+    "pronunciation": "/PASS-port/",
+    "translation": "جواز سفر",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "name",
+    "pronunciation": "/naym/",
+    "translation": "اسم",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "luggage",
+    "pronunciation": "/LUG-ij/",
+    "translation": "أمتعة",
+    "partOfSpeech": "noun"
+  },
+  {
+    "word": "cheap",
+    "pronunciation": "/cheep/",
+    "translation": "رخيص",
+    "partOfSpeech": "adjective"
+  },
+  {
+    "word": "hot",
+    "pronunciation": "/hot/",
+    "translation": "ساخن",
+    "partOfSpeech": "adjective"
+  },
+  {
+    "word": "cold",
+    "pronunciation": "/kohld/",
+    "translation": "بارد",
+    "partOfSpeech": "adjective"
+  }
+]

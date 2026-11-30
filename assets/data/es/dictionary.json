@@ -1,0 +1,920 @@
+[
+  {
+    "word": "hola",
+    "pronunciation": "/OH-lah/",
+    "translation": "hello",
+    "partOfSpeech": "interjection"
+  },
+  {
+    "word": "bienvenida",
+    "pronunciation": "/byen-veh-NEE-dah/",
+    "translation": "welcome",
+    "partOfSpeech": "adjective · feminine"
+  },
+  {
+    "word": "al",
+    "pronunciation": "/al/",
+    "translation": "to the, at the",
+    "partOfSpeech": "contraction"
+  },
+  {
+    "word": "a",
+    "pronunciation": "/ah/",
+    "translation": "to, at",
+    "partOfSpeech": "preposition"
+  },
+  {
+    "word": "café",
+    "pronunciation": "/kah-FEH/",
+    "translation": "coffee, café",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "sol",
+    "pronunciation": "/sol/",
+    "translation": "sun",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "qué",
+    "pronunciation": "/keh/",
+    "translation": "what",
+    "partOfSpeech": "pronoun"
+  },
+  {
+    "word": "que",
+    "pronunciation": "/keh/",
+    "translation": "that, which",
+    "partOfSpeech": "conjunction"
+  },
+  {
+    "word": "te",
+    "pronunciation": "/teh/",
+    "translation": "you, to you",
+    "partOfSpeech": "pronoun"
+  },
+  {
+    "word": "té",
+    "pronunciation": "/teh/",
+    "translation": "tea",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "gustaría",
+    "pronunciation": "/goos-tah-REE-ah/",
+    "translation": "would like",
+    "partOfSpeech": "verb · conditional"
+  },
+  {
+    "word": "tomar",
+    "pronunciation": "/toh-MAR/",
+    "translation": "to take, to drink",
+    "partOfSpeech": "verb · infinitive"
+  },
+  {
+    "word": "hoy",
+    "pronunciation": "/oy/",
+    "translation": "today",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "quisiera",
+    "pronunciation": "/kee-SYEH-rah/",
+    "translation": "I would like",
+    "partOfSpeech": "verb · subjunctive"
+  },
+  {
+    "word": "un",
+    "pronunciation": "/oon/",
+    "translation": "a, an",
+    "partOfSpeech": "article · masculine"
+  },
+  {
+    "word": "una",
+    "pronunciation": "/OO-nah/",
+    "translation": "a, an",
+    "partOfSpeech": "article · feminine"
+  },
+  {
+    "word": "con",
+    "pronunciation": "/kon/",
+    "translation": "with",
+    "partOfSpeech": "preposition"
+  },
+  {
+    "word": "leche",
+    "pronunciation": "/LEH-cheh/",
+    "translation": "milk",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "por",
+    "pronunciation": "/por/",
+    "translation": "for, by",
+    "partOfSpeech": "preposition"
+  },
+  {
+    "word": "favor",
+    "pronunciation": "/fah-VOR/",
+    "translation": "favor",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "perfecto",
+    "pronunciation": "/per-FEK-toh/",
+    "translation": "perfect",
+    "partOfSpeech": "adjective"
+  },
+  {
+    "word": "lo",
+    "pronunciation": "/loh/",
+    "translation": "it, him",
+    "partOfSpeech": "pronoun"
+  },
+  {
+    "word": "quieres",
+    "pronunciation": "/KYEH-res/",
+    "translation": "you want",
+    "partOfSpeech": "verb · present"
+  },
+  {
+    "word": "quiero",
+    "pronunciation": "/KYEH-roh/",
+    "translation": "I want",
+    "partOfSpeech": "verb · present"
+  },
+  {
+    "word": "grande",
+    "pronunciation": "/GRAN-deh/",
+    "translation": "large",
+    "partOfSpeech": "adjective"
+  },
+  {
+    "word": "pequeño",
+    "pronunciation": "/peh-KEH-nyo/",
+    "translation": "small",
+    "partOfSpeech": "adjective · masculine"
+  },
+  {
+    "word": "también",
+    "pronunciation": "/tam-BYEN/",
+    "translation": "also, too",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "hay",
+    "pronunciation": "/eye/",
+    "translation": "there is, there are",
+    "partOfSpeech": "verb · present"
+  },
+  {
+    "word": "o",
+    "pronunciation": "/oh/",
+    "translation": "or",
+    "partOfSpeech": "conjunction"
+  },
+  {
+    "word": "y",
+    "pronunciation": "/ee/",
+    "translation": "and",
+    "partOfSpeech": "conjunction"
+  },
+  {
+    "word": "el",
+    "pronunciation": "/el/",
+    "translation": "the",
+    "partOfSpeech": "article · masculine"
+  },
+  {
+    "word": "la",
+    "pronunciation": "/lah/",
+    "translation": "the",
+    "partOfSpeech": "article · feminine"
+  },
+  {
+    "word": "los",
+    "pronunciation": "/lohs/",
+    "translation": "the",
+    "partOfSpeech": "article · masculine plural"
+  },
+  {
+    "word": "las",
+    "pronunciation": "/lahs/",
+    "translation": "the",
+    "partOfSpeech": "article · feminine plural"
+  },
+  {
+    "word": "de",
+    "pronunciation": "/deh/",
+    "translation": "of, from",
+    "partOfSpeech": "preposition"
+  },
+  {
+    "word": "en",
+    "pronunciation": "/en/",
+    "translation": "in, on",
+    "partOfSpeech": "preposition"
+  },
+  {
+    "word": "es",
+    "pronunciation": "/es/",
+    "translation": "is",
+    "partOfSpeech": "verb · present"
+  },
+  {
+    "word": "está",
+    "pronunciation": "/es-TAH/",
+    "translation": "is (located)",
+    "partOfSpeech": "verb · present"
+  },
+  {
+    "word": "no",
+    "pronunciation": "/noh/",
+    "translation": "no, not",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "sí",
+    "pronunciation": "/see/",
+    "translation": "yes",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "me",
+    "pronunciation": "/meh/",
+    "translation": "me, to me",
+    "partOfSpeech": "pronoun"
+  },
+  {
+    "word": "mi",
+    "pronunciation": "/mee/",
+    "translation": "my",
+    "partOfSpeech": "possessive"
+  },
+  {
+    "word": "mis",
+    "pronunciation": "/mees/",
+    "translation": "my",
+    "partOfSpeech": "possessive · plural"
+  },
+  {
+    "word": "tu",
+    "pronunciation": "/too/",
+    "translation": "your",
+    "partOfSpeech": "possessive"
+  },
+  {
+    "word": "su",
+    "pronunciation": "/soo/",
+    "translation": "his, her, your (formal)",
+    "partOfSpeech": "possessive"
+  },
+  {
+    "word": "este",
+    "pronunciation": "/ES-teh/",
+    "translation": "this",
+    "partOfSpeech": "pronoun · masculine"
+  },
+  {
+    "word": "esto",
+    "pronunciation": "/ES-toh/",
+    "translation": "this",
+    "partOfSpeech": "pronoun"
+  },
+  {
+    "word": "para",
+    "pronunciation": "/PAH-rah/",
+    "translation": "for, in order to",
+    "partOfSpeech": "preposition"
+  },
+  {
+    "word": "llevar",
+    "pronunciation": "/yeh-VAR/",
+    "translation": "to carry, to take away",
+    "partOfSpeech": "verb · infinitive"
+  },
+  {
+    "word": "cuánto",
+    "pronunciation": "/KWAN-toh/",
+    "translation": "how much",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "cuesta",
+    "pronunciation": "/KWES-tah/",
+    "translation": "it costs",
+    "partOfSpeech": "verb · present"
+  },
+  {
+    "word": "cuenta",
+    "pronunciation": "/KWEN-tah/",
+    "translation": "bill, account",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "pedir",
+    "pronunciation": "/peh-DEER/",
+    "translation": "to ask for, to order",
+    "partOfSpeech": "verb · infinitive"
+  },
+  {
+    "word": "agua",
+    "pronunciation": "/AH-gwah/",
+    "translation": "water",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "pan",
+    "pronunciation": "/pan/",
+    "translation": "bread",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "azúcar",
+    "pronunciation": "/ah-SOO-kar/",
+    "translation": "sugar",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "mesa",
+    "pronunciation": "/MEH-sah/",
+    "translation": "table",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "reservar",
+    "pronunciation": "/reh-ser-VAR/",
+    "translation": "to reserve, to book",
+    "partOfSpeech": "verb · infinitive"
+  },
+  {
+    "word": "desayuno",
+    "pronunciation": "/deh-sah-YOO-noh/",
+    "translation": "breakfast",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "bebida",
+    "pronunciation": "/beh-BEE-dah/",
+    "translation": "drink",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "caliente",
+    "pronunciation": "/kah-LYEN-teh/",
+    "translation": "hot",
+    "partOfSpeech": "adjective"
+  },
+  {
+    "word": "frío",
+    "pronunciation": "/FREE-oh/",
+    "translation": "cold",
+    "partOfSpeech": "adjective · masculine"
+  },
+  {
+    "word": "recién",
+    "pronunciation": "/reh-SYEN/",
+    "translation": "freshly, just",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "gracias",
+    "pronunciation": "/GRAH-syahs/",
+    "translation": "thank you",
+    "partOfSpeech": "interjection"
+  },
+  {
+    "word": "muchas",
+    "pronunciation": "/MOO-chahs/",
+    "translation": "many, a lot of",
+    "partOfSpeech": "adjective · feminine plural"
+  },
+  {
+    "word": "nada",
+    "pronunciation": "/NAH-dah/",
+    "translation": "nothing",
+    "partOfSpeech": "pronoun"
+  },
+  {
+    "word": "muy",
+    "pronunciation": "/mwee/",
+    "translation": "very",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "bien",
+    "pronunciation": "/byen/",
+    "translation": "well, good",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "puedes",
+    "pronunciation": "/PWEH-des/",
+    "translation": "you can",
+    "partOfSpeech": "verb · present"
+  },
+  {
+    "word": "puedo",
+    "pronunciation": "/PWEH-doh/",
+    "translation": "I can",
+    "partOfSpeech": "verb · present"
+  },
+  {
+    "word": "contarme",
+    "pronunciation": "/kon-TAR-meh/",
+    "translation": "to tell me",
+    "partOfSpeech": "verb · infinitive"
+  },
+  {
+    "word": "cuéntame",
+    "pronunciation": "/KWEN-tah-meh/",
+    "translation": "tell me",
+    "partOfSpeech": "verb · imperative"
+  },
+  {
+    "word": "poco",
+    "pronunciation": "/POH-koh/",
+    "translation": "little, a bit",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "más",
+    "pronunciation": "/mas/",
+    "translation": "more",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "alegra",
+    "pronunciation": "/ah-LEH-grah/",
+    "translation": "makes happy",
+    "partOfSpeech": "verb · present"
+  },
+  {
+    "word": "practicar",
+    "pronunciation": "/prak-tee-KAR/",
+    "translation": "to practice",
+    "partOfSpeech": "verb · infinitive"
+  },
+  {
+    "word": "contigo",
+    "pronunciation": "/kon-TEE-goh/",
+    "translation": "with you",
+    "partOfSpeech": "pronoun"
+  },
+  {
+    "word": "hacer",
+    "pronunciation": "/ah-SER/",
+    "translation": "to do, to make",
+    "partOfSpeech": "verb · infinitive"
+  },
+  {
+    "word": "hasta",
+    "pronunciation": "/AS-tah/",
+    "translation": "until",
+    "partOfSpeech": "preposition"
+  },
+  {
+    "word": "luego",
+    "pronunciation": "/LWEH-goh/",
+    "translation": "later",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "tengas",
+    "pronunciation": "/TEN-gahs/",
+    "translation": "you have",
+    "partOfSpeech": "verb · subjunctive"
+  },
+  {
+    "word": "tengo",
+    "pronunciation": "/TEN-goh/",
+    "translation": "I have",
+    "partOfSpeech": "verb · present"
+  },
+  {
+    "word": "tiene",
+    "pronunciation": "/TYEH-neh/",
+    "translation": "you have, he has",
+    "partOfSpeech": "verb · present"
+  },
+  {
+    "word": "buen",
+    "pronunciation": "/bwen/",
+    "translation": "good",
+    "partOfSpeech": "adjective · short form"
+  },
+  {
+    "word": "buenos",
+    "pronunciation": "/BWEH-nohs/",
+    "translation": "good",
+    "partOfSpeech": "adjective · masculine plural"
+  },
+  {
+    "word": "buenas",
+    "pronunciation": "/BWEH-nahs/",
+    "translation": "good",
+    "partOfSpeech": "adjective · feminine plural"
+  },
+  {
+    "word": "día",
+    "pronunciation": "/DEE-ah/",
+    "translation": "day",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "días",
+    "pronunciation": "/DEE-ahs/",
+    "translation": "days",
+    "partOfSpeech": "noun · masculine plural"
+  },
+  {
+    "word": "tardes",
+    "pronunciation": "/TAR-des/",
+    "translation": "afternoon",
+    "partOfSpeech": "noun · feminine plural"
+  },
+  {
+    "word": "noche",
+    "pronunciation": "/NOH-cheh/",
+    "translation": "night",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "noches",
+    "pronunciation": "/NOH-ches/",
+    "translation": "nights",
+    "partOfSpeech": "noun · feminine plural"
+  },
+  {
+    "word": "sobre",
+    "pronunciation": "/SOH-breh/",
+    "translation": "about, on",
+    "partOfSpeech": "preposition"
+  },
+  {
+    "word": "fin",
+    "pronunciation": "/feen/",
+    "translation": "end",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "semana",
+    "pronunciation": "/seh-MAH-nah/",
+    "translation": "week",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "aquí",
+    "pronunciation": "/ah-KEE/",
+    "translation": "here",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "algo",
+    "pronunciation": "/AL-goh/",
+    "translation": "something",
+    "partOfSpeech": "pronoun"
+  },
+  {
+    "word": "habitación",
+    "pronunciation": "/ah-bee-tah-SYON/",
+    "translation": "room",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "llave",
+    "pronunciation": "/YAH-veh/",
+    "translation": "key",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "reserva",
+    "pronunciation": "/reh-SER-vah/",
+    "translation": "reservation",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "nombre",
+    "pronunciation": "/NOM-breh/",
+    "translation": "name",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "pasaporte",
+    "pronunciation": "/pah-sah-POR-teh/",
+    "translation": "passport",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "piso",
+    "pronunciation": "/PEE-soh/",
+    "translation": "floor",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "tercer",
+    "pronunciation": "/ter-SER/",
+    "translation": "third",
+    "partOfSpeech": "adjective"
+  },
+  {
+    "word": "ascensor",
+    "pronunciation": "/ah-sen-SOR/",
+    "translation": "elevator",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "equipaje",
+    "pronunciation": "/eh-kee-PAH-heh/",
+    "translation": "luggage",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "hora",
+    "pronunciation": "/OH-rah/",
+    "translation": "hour, time",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "horas",
+    "pronunciation": "/OH-rahs/",
+    "translation": "hours",
+    "partOfSpeech": "noun · feminine plural"
+  },
+  {
+    "word": "dónde",
+    "pronunciation": "/DON-deh/",
+    "translation": "where",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "calle",
+    "pronunciation": "/KAH-yeh/",
+    "translation": "street",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "derecha",
+    "pronunciation": "/deh-REH-chah/",
+    "translation": "right",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "izquierda",
+    "pronunciation": "/ees-KYER-dah/",
+    "translation": "left",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "recto",
+    "pronunciation": "/REK-toh/",
+    "translation": "straight",
+    "partOfSpeech": "adjective"
+  },
+  {
+    "word": "todo",
+    "pronunciation": "/TOH-doh/",
+    "translation": "all, everything",
+    "partOfSpeech": "pronoun"
+  },
+  {
+    "word": "cerca",
+    "pronunciation": "/SER-kah/",
+    "translation": "near",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "lejos",
+    "pronunciation": "/LEH-hohs/",
+    "translation": "far",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "esquina",
+    "pronunciation": "/es-KEE-nah/",
+    "translation": "corner",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "girar",
+    "pronunciation": "/hee-RAR/",
+    "translation": "to turn",
+    "partOfSpeech": "verb · infinitive"
+  },
+  {
+    "word": "estación",
+    "pronunciation": "/es-tah-SYON/",
+    "translation": "station",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "plaza",
+    "pronunciation": "/PLAH-sah/",
+    "translation": "square",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "perdone",
+    "pronunciation": "/per-DOH-neh/",
+    "translation": "excuse me",
+    "partOfSpeech": "verb · imperative"
+  },
+  {
+    "word": "baño",
+    "pronunciation": "/BAH-nyoh/",
+    "translation": "bathroom",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "trabajo",
+    "pronunciation": "/trah-BAH-hoh/",
+    "translation": "job, work",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "trabajar",
+    "pronunciation": "/trah-bah-HAR/",
+    "translation": "to work",
+    "partOfSpeech": "verb · infinitive"
+  },
+  {
+    "word": "experiencia",
+    "pronunciation": "/ek-speh-RYEN-syah/",
+    "translation": "experience",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "empresa",
+    "pronunciation": "/em-PREH-sah/",
+    "translation": "company",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "entrevista",
+    "pronunciation": "/en-treh-VEES-tah/",
+    "translation": "interview",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "equipo",
+    "pronunciation": "/eh-KEE-poh/",
+    "translation": "team",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "sueldo",
+    "pronunciation": "/SWEL-doh/",
+    "translation": "salary",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "porque",
+    "pronunciation": "/POR-keh/",
+    "translation": "because",
+    "partOfSpeech": "conjunction"
+  },
+  {
+    "word": "farmacia",
+    "pronunciation": "/far-MAH-syah/",
+    "translation": "pharmacy",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "medicina",
+    "pronunciation": "/meh-dee-SEE-nah/",
+    "translation": "medicine",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "pastilla",
+    "pronunciation": "/pas-TEE-yah/",
+    "translation": "pill",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "dolor",
+    "pronunciation": "/doh-LOR/",
+    "translation": "pain",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "duele",
+    "pronunciation": "/DWEH-leh/",
+    "translation": "it hurts",
+    "partOfSpeech": "verb · present"
+  },
+  {
+    "word": "cabeza",
+    "pronunciation": "/kah-BEH-sah/",
+    "translation": "head",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "receta",
+    "pronunciation": "/reh-SEH-tah/",
+    "translation": "prescription",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "cada",
+    "pronunciation": "/KAH-dah/",
+    "translation": "each, every",
+    "partOfSpeech": "adjective"
+  },
+  {
+    "word": "ocho",
+    "pronunciation": "/OH-choh/",
+    "translation": "eight",
+    "partOfSpeech": "number"
+  },
+  {
+    "word": "tome",
+    "pronunciation": "/TOH-meh/",
+    "translation": "take",
+    "partOfSpeech": "verb · imperative"
+  },
+  {
+    "word": "fiebre",
+    "pronunciation": "/FYEH-breh/",
+    "translation": "fever",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "tos",
+    "pronunciation": "/tos/",
+    "translation": "cough",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "ropa",
+    "pronunciation": "/ROH-pah/",
+    "translation": "clothes",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "camiseta",
+    "pronunciation": "/kah-mee-SEH-tah/",
+    "translation": "t-shirt",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "pantalones",
+    "pronunciation": "/pan-tah-LOH-nes/",
+    "translation": "trousers",
+    "partOfSpeech": "noun · masculine plural"
+  },
+  {
+    "word": "talla",
+    "pronunciation": "/TAH-yah/",
+    "translation": "size",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "probarme",
+    "pronunciation": "/proh-BAR-meh/",
+    "translation": "to try on",
+    "partOfSpeech": "verb · infinitive"
+  },
+  {
+    "word": "barato",
+    "pronunciation": "/bah-RAH-toh/",
+    "translation": "cheap",
+    "partOfSpeech": "adjective · masculine"
+  },
+  {
+    "word": "caro",
+    "pronunciation": "/KAH-roh/",
+    "translation": "expensive",
+    "partOfSpeech": "adjective · masculine"
+  },
+  {
+    "word": "precio",
+    "pronunciation": "/PREH-syoh/",
+    "translation": "price",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "tienda",
+    "pronunciation": "/TYEN-dah/",
+    "translation": "shop",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "comprar",
+    "pronunciation": "/kom-PRAR/",
+    "translation": "to buy",
+    "partOfSpeech": "verb · infinitive"
+  },
+  {
+    "word": "zapatos",
+    "pronunciation": "/sah-PAH-tohs/",
+    "translation": "shoes",
+    "partOfSpeech": "noun · masculine plural"
+  },
+  {
+    "word": "color",
+    "pronunciation": "/koh-LOR/",
+    "translation": "color",
+    "partOfSpeech": "noun · masculine"
+  }
+]

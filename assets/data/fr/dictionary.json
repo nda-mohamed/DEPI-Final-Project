@@ -1,0 +1,800 @@
+[
+  {
+    "word": "bonjour",
+    "pronunciation": "/bohn-ZHOOR/",
+    "translation": "hello, good morning",
+    "partOfSpeech": "interjection"
+  },
+  {
+    "word": "bonsoir",
+    "pronunciation": "/bohn-SWAHR/",
+    "translation": "good evening",
+    "partOfSpeech": "interjection"
+  },
+  {
+    "word": "salut",
+    "pronunciation": "/sah-LOO/",
+    "translation": "hi, bye",
+    "partOfSpeech": "interjection"
+  },
+  {
+    "word": "merci",
+    "pronunciation": "/mehr-SEE/",
+    "translation": "thank you",
+    "partOfSpeech": "interjection"
+  },
+  {
+    "word": "beaucoup",
+    "pronunciation": "/boh-KOO/",
+    "translation": "a lot, many",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "bienvenue",
+    "pronunciation": "/byan-vuh-NOO/",
+    "translation": "welcome",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "au",
+    "pronunciation": "/oh/",
+    "translation": "to the, at the",
+    "partOfSpeech": "contraction"
+  },
+  {
+    "word": "à",
+    "pronunciation": "/ah/",
+    "translation": "to, at",
+    "partOfSpeech": "preposition"
+  },
+  {
+    "word": "café",
+    "pronunciation": "/kah-FAY/",
+    "translation": "coffee, café",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "soleil",
+    "pronunciation": "/soh-LAY/",
+    "translation": "sun",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "vous",
+    "pronunciation": "/voo/",
+    "translation": "you (formal or plural)",
+    "partOfSpeech": "pronoun"
+  },
+  {
+    "word": "voudriez",
+    "pronunciation": "/voo-dree-AY/",
+    "translation": "you would like",
+    "partOfSpeech": "verb · conditional"
+  },
+  {
+    "word": "voudrais",
+    "pronunciation": "/voo-DREH/",
+    "translation": "I would like",
+    "partOfSpeech": "verb · conditional"
+  },
+  {
+    "word": "voulez",
+    "pronunciation": "/voo-LAY/",
+    "translation": "you want",
+    "partOfSpeech": "verb · present"
+  },
+  {
+    "word": "veux",
+    "pronunciation": "/vuh/",
+    "translation": "I want",
+    "partOfSpeech": "verb · present"
+  },
+  {
+    "word": "boire",
+    "pronunciation": "/bwahr/",
+    "translation": "to drink",
+    "partOfSpeech": "verb · infinitive"
+  },
+  {
+    "word": "quoi",
+    "pronunciation": "/kwah/",
+    "translation": "what",
+    "partOfSpeech": "pronoun"
+  },
+  {
+    "word": "aujourd'hui",
+    "pronunciation": "/oh-zhoor-DWEE/",
+    "translation": "today",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "je",
+    "pronunciation": "/zhuh/",
+    "translation": "I",
+    "partOfSpeech": "pronoun"
+  },
+  {
+    "word": "un",
+    "pronunciation": "/uhn/",
+    "translation": "a, an",
+    "partOfSpeech": "article · masculine"
+  },
+  {
+    "word": "une",
+    "pronunciation": "/oon/",
+    "translation": "a, an",
+    "partOfSpeech": "article · feminine"
+  },
+  {
+    "word": "lait",
+    "pronunciation": "/leh/",
+    "translation": "milk",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "s'il",
+    "pronunciation": "/seel/",
+    "translation": "if it (s'il vous plaît = please)",
+    "partOfSpeech": "contraction"
+  },
+  {
+    "word": "plaît",
+    "pronunciation": "/pleh/",
+    "translation": "pleases (s'il vous plaît = please)",
+    "partOfSpeech": "verb · present"
+  },
+  {
+    "word": "parfait",
+    "pronunciation": "/par-FEH/",
+    "translation": "perfect",
+    "partOfSpeech": "adjective · masculine"
+  },
+  {
+    "word": "le",
+    "pronunciation": "/luh/",
+    "translation": "the, it",
+    "partOfSpeech": "article · masculine"
+  },
+  {
+    "word": "la",
+    "pronunciation": "/lah/",
+    "translation": "the",
+    "partOfSpeech": "article · feminine"
+  },
+  {
+    "word": "les",
+    "pronunciation": "/lay/",
+    "translation": "the",
+    "partOfSpeech": "article · plural"
+  },
+  {
+    "word": "grand",
+    "pronunciation": "/grahn/",
+    "translation": "large, tall",
+    "partOfSpeech": "adjective · masculine"
+  },
+  {
+    "word": "petit",
+    "pronunciation": "/puh-TEE/",
+    "translation": "small (petit déjeuner = breakfast)",
+    "partOfSpeech": "adjective · masculine"
+  },
+  {
+    "word": "ou",
+    "pronunciation": "/oo/",
+    "translation": "or",
+    "partOfSpeech": "conjunction"
+  },
+  {
+    "word": "et",
+    "pronunciation": "/ay/",
+    "translation": "and",
+    "partOfSpeech": "conjunction"
+  },
+  {
+    "word": "il",
+    "pronunciation": "/eel/",
+    "translation": "he, it",
+    "partOfSpeech": "pronoun"
+  },
+  {
+    "word": "y",
+    "pronunciation": "/ee/",
+    "translation": "there (il y a = there is)",
+    "partOfSpeech": "pronoun"
+  },
+  {
+    "word": "a",
+    "pronunciation": "/ah/",
+    "translation": "has (il y a = there is)",
+    "partOfSpeech": "verb · present"
+  },
+  {
+    "word": "aussi",
+    "pronunciation": "/oh-SEE/",
+    "translation": "also, too",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "du",
+    "pronunciation": "/doo/",
+    "translation": "some, of the",
+    "partOfSpeech": "article · partitive"
+  },
+  {
+    "word": "pain",
+    "pronunciation": "/pan/",
+    "translation": "bread",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "j'ai",
+    "pronunciation": "/zhay/",
+    "translation": "I have",
+    "partOfSpeech": "verb · present"
+  },
+  {
+    "word": "avez",
+    "pronunciation": "/ah-VAY/",
+    "translation": "you have",
+    "partOfSpeech": "verb · present"
+  },
+  {
+    "word": "réservation",
+    "pronunciation": "/ray-zehr-vah-SYOHN/",
+    "translation": "reservation",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "quelle",
+    "pronunciation": "/kel/",
+    "translation": "which, what",
+    "partOfSpeech": "adjective · feminine"
+  },
+  {
+    "word": "heure",
+    "pronunciation": "/uhr/",
+    "translation": "hour, time",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "heures",
+    "pronunciation": "/uhr/",
+    "translation": "hours",
+    "partOfSpeech": "noun · feminine plural"
+  },
+  {
+    "word": "est",
+    "pronunciation": "/eh/",
+    "translation": "is",
+    "partOfSpeech": "verb · present"
+  },
+  {
+    "word": "déjeuner",
+    "pronunciation": "/day-zhuh-NAY/",
+    "translation": "lunch (petit déjeuner = breakfast)",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "clé",
+    "pronunciation": "/clay/",
+    "translation": "key",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "de",
+    "pronunciation": "/duh/",
+    "translation": "of, from",
+    "partOfSpeech": "preposition"
+  },
+  {
+    "word": "chambre",
+    "pronunciation": "/SHAHM-bruh/",
+    "translation": "room, bedroom",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "ascenseur",
+    "pronunciation": "/ah-sahn-SUHR/",
+    "translation": "elevator",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "pardon",
+    "pronunciation": "/par-DOHN/",
+    "translation": "excuse me, sorry",
+    "partOfSpeech": "interjection"
+  },
+  {
+    "word": "où",
+    "pronunciation": "/oo/",
+    "translation": "where",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "droite",
+    "pronunciation": "/drwaht/",
+    "translation": "right",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "gauche",
+    "pronunciation": "/gohsh/",
+    "translation": "left",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "tout",
+    "pronunciation": "/too/",
+    "translation": "all, everything",
+    "partOfSpeech": "pronoun"
+  },
+  {
+    "word": "droit",
+    "pronunciation": "/drwah/",
+    "translation": "straight (tout droit = straight ahead)",
+    "partOfSpeech": "adjective · masculine"
+  },
+  {
+    "word": "rue",
+    "pronunciation": "/roo/",
+    "translation": "street",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "coin",
+    "pronunciation": "/kwan/",
+    "translation": "corner",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "près",
+    "pronunciation": "/preh/",
+    "translation": "near",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "loin",
+    "pronunciation": "/lwan/",
+    "translation": "far",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "gare",
+    "pronunciation": "/gar/",
+    "translation": "station",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "place",
+    "pronunciation": "/plahs/",
+    "translation": "square, place",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "tourner",
+    "pronunciation": "/toor-NAY/",
+    "translation": "to turn",
+    "partOfSpeech": "verb · infinitive"
+  },
+  {
+    "word": "toilettes",
+    "pronunciation": "/twah-LET/",
+    "translation": "restroom",
+    "partOfSpeech": "noun · feminine plural"
+  },
+  {
+    "word": "j'aimerais",
+    "pronunciation": "/zheh-muh-REH/",
+    "translation": "I would like",
+    "partOfSpeech": "verb · conditional"
+  },
+  {
+    "word": "travailler",
+    "pronunciation": "/trah-vah-YAY/",
+    "translation": "to work",
+    "partOfSpeech": "verb · infinitive"
+  },
+  {
+    "word": "travail",
+    "pronunciation": "/trah-VAHY/",
+    "translation": "job, work",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "ici",
+    "pronunciation": "/ee-SEE/",
+    "translation": "here",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "l'équipe",
+    "pronunciation": "/lay-KEEP/",
+    "translation": "the team",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "l'expérience",
+    "pronunciation": "/lek-spay-ree-AHNS/",
+    "translation": "the experience",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "salaire",
+    "pronunciation": "/sah-LEHR/",
+    "translation": "salary",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "entretien",
+    "pronunciation": "/ahn-truh-TYAN/",
+    "translation": "interview",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "entreprise",
+    "pronunciation": "/ahn-truh-PREEZ/",
+    "translation": "company",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "en",
+    "pronunciation": "/ahn/",
+    "translation": "in, of",
+    "partOfSpeech": "preposition"
+  },
+  {
+    "word": "mal",
+    "pronunciation": "/mal/",
+    "translation": "pain, ache (j'ai mal à = my ... hurts)",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "tête",
+    "pronunciation": "/tet/",
+    "translation": "head",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "quelque",
+    "pronunciation": "/KEL-kuh/",
+    "translation": "some",
+    "partOfSpeech": "adjective"
+  },
+  {
+    "word": "chose",
+    "pronunciation": "/shohz/",
+    "translation": "thing",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "pour",
+    "pronunciation": "/poor/",
+    "translation": "for",
+    "partOfSpeech": "preposition"
+  },
+  {
+    "word": "toux",
+    "pronunciation": "/too/",
+    "translation": "cough",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "toutes",
+    "pronunciation": "/toot/",
+    "translation": "all, every",
+    "partOfSpeech": "adjective · feminine plural"
+  },
+  {
+    "word": "huit",
+    "pronunciation": "/weet/",
+    "translation": "eight",
+    "partOfSpeech": "number"
+  },
+  {
+    "word": "sur",
+    "pronunciation": "/soor/",
+    "translation": "on",
+    "partOfSpeech": "preposition"
+  },
+  {
+    "word": "ordonnance",
+    "pronunciation": "/or-doh-NAHNS/",
+    "translation": "prescription",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "pharmacie",
+    "pronunciation": "/far-mah-SEE/",
+    "translation": "pharmacy",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "médicament",
+    "pronunciation": "/may-dee-kah-MAHN/",
+    "translation": "medicine",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "comprimé",
+    "pronunciation": "/kohn-pree-MAY/",
+    "translation": "pill, tablet",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "fièvre",
+    "pronunciation": "/FYEH-vruh/",
+    "translation": "fever",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "douleur",
+    "pronunciation": "/doo-LUHR/",
+    "translation": "pain",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "prenez",
+    "pronunciation": "/pruh-NAY/",
+    "translation": "take",
+    "partOfSpeech": "verb · imperative"
+  },
+  {
+    "word": "votre",
+    "pronunciation": "/VOH-truh/",
+    "translation": "your (formal)",
+    "partOfSpeech": "possessive"
+  },
+  {
+    "word": "troisième",
+    "pronunciation": "/trwah-ZYEM/",
+    "translation": "third",
+    "partOfSpeech": "adjective"
+  },
+  {
+    "word": "étage",
+    "pronunciation": "/ay-TAHZH/",
+    "translation": "floor",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "bientôt",
+    "pronunciation": "/byan-TOH/",
+    "translation": "soon (à bientôt = see you soon)",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "bonne",
+    "pronunciation": "/bun/",
+    "translation": "good",
+    "partOfSpeech": "adjective · feminine"
+  },
+  {
+    "word": "journée",
+    "pronunciation": "/zhoor-NAY/",
+    "translation": "day",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "parle",
+    "pronunciation": "/parl/",
+    "translation": "speak, talk",
+    "partOfSpeech": "verb · imperative"
+  },
+  {
+    "word": "peu",
+    "pronunciation": "/puh/",
+    "translation": "little, a bit",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "ton",
+    "pronunciation": "/tohn/",
+    "translation": "your",
+    "partOfSpeech": "possessive"
+  },
+  {
+    "word": "weekend",
+    "pronunciation": "/wee-KEND/",
+    "translation": "weekend",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "pourquoi",
+    "pronunciation": "/poor-KWAH/",
+    "translation": "why",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "ce",
+    "pronunciation": "/suh/",
+    "translation": "this",
+    "partOfSpeech": "pronoun · masculine"
+  },
+  {
+    "word": "cher",
+    "pronunciation": "/shehr/",
+    "translation": "expensive",
+    "partOfSpeech": "adjective · masculine"
+  },
+  {
+    "word": "trop",
+    "pronunciation": "/troh/",
+    "translation": "too, too much",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "coûte",
+    "pronunciation": "/koot/",
+    "translation": "it costs",
+    "partOfSpeech": "verb · present"
+  },
+  {
+    "word": "combien",
+    "pronunciation": "/kohn-BYAN/",
+    "translation": "how much",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "c'est",
+    "pronunciation": "/seh/",
+    "translation": "it is",
+    "partOfSpeech": "verb · present"
+  },
+  {
+    "word": "emporter",
+    "pronunciation": "/ahn-por-TAY/",
+    "translation": "to take away",
+    "partOfSpeech": "verb · infinitive"
+  },
+  {
+    "word": "ça",
+    "pronunciation": "/sah/",
+    "translation": "that, it",
+    "partOfSpeech": "pronoun"
+  },
+  {
+    "word": "essayer",
+    "pronunciation": "/eh-say-YAY/",
+    "translation": "to try, to try on",
+    "partOfSpeech": "verb · infinitive"
+  },
+  {
+    "word": "peux",
+    "pronunciation": "/puh/",
+    "translation": "I can",
+    "partOfSpeech": "verb · present"
+  },
+  {
+    "word": "taille",
+    "pronunciation": "/tahy/",
+    "translation": "size",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "chaud",
+    "pronunciation": "/shoh/",
+    "translation": "hot",
+    "partOfSpeech": "adjective · masculine"
+  },
+  {
+    "word": "froid",
+    "pronunciation": "/frwah/",
+    "translation": "cold",
+    "partOfSpeech": "adjective · masculine"
+  },
+  {
+    "word": "eau",
+    "pronunciation": "/oh/",
+    "translation": "water",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "sucre",
+    "pronunciation": "/SOO-kruh/",
+    "translation": "sugar",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "table",
+    "pronunciation": "/TAH-bluh/",
+    "translation": "table",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "boisson",
+    "pronunciation": "/bwah-SOHN/",
+    "translation": "drink",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "oui",
+    "pronunciation": "/wee/",
+    "translation": "yes",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "non",
+    "pronunciation": "/nohn/",
+    "translation": "no",
+    "partOfSpeech": "adverb"
+  },
+  {
+    "word": "nom",
+    "pronunciation": "/nohn/",
+    "translation": "name",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "passeport",
+    "pronunciation": "/pas-POR/",
+    "translation": "passport",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "bagages",
+    "pronunciation": "/bah-GAHZH/",
+    "translation": "luggage",
+    "partOfSpeech": "noun · masculine plural"
+  },
+  {
+    "word": "vêtements",
+    "pronunciation": "/vet-MAHN/",
+    "translation": "clothes",
+    "partOfSpeech": "noun · masculine plural"
+  },
+  {
+    "word": "pantalon",
+    "pronunciation": "/pahn-tah-LOHN/",
+    "translation": "trousers",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "chaussures",
+    "pronunciation": "/shoh-SOOR/",
+    "translation": "shoes",
+    "partOfSpeech": "noun · feminine plural"
+  },
+  {
+    "word": "prix",
+    "pronunciation": "/pree/",
+    "translation": "price",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "magasin",
+    "pronunciation": "/mah-gah-ZAN/",
+    "translation": "shop",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "acheter",
+    "pronunciation": "/ahsh-TAY/",
+    "translation": "to buy",
+    "partOfSpeech": "verb · infinitive"
+  },
+  {
+    "word": "couleur",
+    "pronunciation": "/koo-LUHR/",
+    "translation": "color",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "jour",
+    "pronunciation": "/zhoor/",
+    "translation": "day",
+    "partOfSpeech": "noun · masculine"
+  },
+  {
+    "word": "nuit",
+    "pronunciation": "/nwee/",
+    "translation": "night",
+    "partOfSpeech": "noun · feminine"
+  },
+  {
+    "word": "semaine",
+    "pronunciation": "/suh-MEN/",
+    "translation": "week",
+    "partOfSpeech": "noun · feminine"
+  }
+]

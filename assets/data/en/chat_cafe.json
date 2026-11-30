@@ -1,0 +1,19 @@
+[
+  {
+    "type": "tutor",
+    "text": "Hello! Welcome to Sun Café. What would you like to drink today?",
+    "highlight": "would"
+  },
+  {
+    "type": "user",
+    "text": "I'd like a coffee with milk, please."
+  },
+  {
+    "type": "correction",
+    "text": "أحسنت! عبارة I'd like أكثر لباقة من I want."
+  },
+  {
+    "type": "tutor",
+    "text": "Perfect! Would you like it large or small? We also have bread."
+  }
+]

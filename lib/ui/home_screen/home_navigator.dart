@@ -7,7 +7,8 @@ import 'package:flutter/material.dart';
 import '../../core/app_color/app_color.dart';
 
 class HomeNavigator extends StatefulWidget {
-  const HomeNavigator({super.key});
+  final String languageCode;
+  const HomeNavigator({super.key, this.languageCode = 'es'});
 
   @override
   State<HomeNavigator> createState() => _HomeNavigatorState();

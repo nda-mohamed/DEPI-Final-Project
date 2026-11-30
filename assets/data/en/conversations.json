@@ -1,0 +1,48 @@
+[
+  {
+    "name": "Emma",
+    "role": "باريستا",
+    "lastMessage": "See you later! Have a great day.",
+    "time": "9:12",
+    "icon": "local_cafe",
+    "iconBg": "primarySoft",
+    "iconColor": "primary"
+  },
+  {
+    "name": "Oliver",
+    "role": "موظف استقبال",
+    "lastMessage": "Your room is on the third floor.",
+    "time": "أمس",
+    "icon": "bed",
+    "iconBg": "mint",
+    "iconColor": "mintDark",
+    "unread": 2
+  },
+  {
+    "name": "محادثة حرة",
+    "role": "",
+    "lastMessage": "Tell me about your weekend…",
+    "time": "الإثنين",
+    "icon": "star",
+    "iconBg": "yellow",
+    "iconColor": "yellowDark"
+  },
+  {
+    "name": "Grace",
+    "role": "مسؤولة توظيف",
+    "lastMessage": "Why do you want this job?",
+    "time": "الأحد",
+    "icon": "work",
+    "iconBg": "slate",
+    "iconColor": "slateDark"
+  },
+  {
+    "name": "Dr. Smith",
+    "role": "صيدلي",
+    "lastMessage": "Take one pill every eight hours.",
+    "time": "السبت",
+    "icon": "medication",
+    "iconBg": "rose",
+    "iconColor": "roseDark"
+  }
+]
