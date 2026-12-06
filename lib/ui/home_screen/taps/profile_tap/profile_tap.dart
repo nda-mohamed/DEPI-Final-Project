@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/app_color/app_color.dart';
@@ -5,6 +6,7 @@ import 'edit_profile_screen.dart';
 import 'widgets/profile_header.dart';
 import 'widgets/profile_progress_card.dart';
 import 'widgets/profile_stat_card.dart';
+import 'widgets/language_toggle_card.dart';
 
 class ProfileTap extends StatelessWidget {
   const ProfileTap({super.key});
@@ -23,7 +25,7 @@ class ProfileTap extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Profile',
+                    'profileTitle'.tr(),
                     style: GoogleFonts.bricolageGrotesque(
                       fontSize: 26,
                       fontWeight: FontWeight.w800,
@@ -31,7 +33,7 @@ class ProfileTap extends StatelessWidget {
                     ),
                   ),
                   IconButton(
-                    tooltip: 'Edit profile',
+                    tooltip: 'profileEditProfile'.tr(),
                     onPressed: () => Navigator.of(context).push(
                       MaterialPageRoute(
                         builder: (_) => const EditProfileScreen(),
@@ -55,7 +57,7 @@ class ProfileTap extends StatelessWidget {
                       icon: Icons.local_fire_department_outlined,
                       iconColor: AppColor.primary,
                       value: '14d',
-                      label: 'Streak',
+                      label: 'profileStreak'.tr(),
                     ),
                   ),
                   SizedBox(width: 10),
@@ -64,7 +66,7 @@ class ProfileTap extends StatelessWidget {
                       icon: Icons.bolt_outlined,
                       iconColor: AppColor.yellow,
                       value: '3,420',
-                      label: 'XP',
+                      label: 'profileXp'.tr(),
                     ),
                   ),
                   SizedBox(width: 10),
@@ -73,7 +75,7 @@ class ProfileTap extends StatelessWidget {
                       icon: Icons.emoji_events_outlined,
                       iconColor: AppColor.green2,
                       value: 'Gold',
-                      label: 'League',
+                      label: 'profileLeague'.tr(),
                     ),
                   ),
                 ],
@@ -82,7 +84,7 @@ class ProfileTap extends StatelessWidget {
               ProfileProgressCard(),
               const SizedBox(height: 20),
               Text(
-                'Achievements',
+                'profileAchievements'.tr(),
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w800,

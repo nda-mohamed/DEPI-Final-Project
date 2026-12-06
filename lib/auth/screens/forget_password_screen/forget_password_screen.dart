@@ -1,4 +1,5 @@
 import 'package:depi_final_project/core/app_images/app_images.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/app_color/app_color.dart';
@@ -23,9 +24,9 @@ class ForgetPasswordScreen extends StatelessWidget {
           listener: (context, state) {
             if (state is ForgetPasswordSuccess) {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
+                SnackBar(
                   backgroundColor: Colors.green,
-                  content: Text('Password reset link sent successfully! Check your email.'),
+                  content: Text('authResetLinkSent'.tr()),
                 ),
               );
               Navigator.of(context).pushReplacement(
@@ -59,18 +60,18 @@ class ForgetPasswordScreen extends StatelessWidget {
                 children: [
                   HeaderAuth(
                     image: AppImages.forgetPass,
-                    title: 'Forgot password?',
-                    subTitle: 'Enter the email linked to your account and we will send you a reset link.',
+                    title: 'authForgotPassword'.tr(),
+                    subTitle: 'authForgotSubtitle'.tr(),
                   ),
 
                   CustomField(
                     controller: cubit.emailForgetController,
-                    hintText: 'Email',
+                    hintText: 'authEmail'.tr(),
                     icon: Icons.email_outlined,
                   ),
 
                   CustomButton(
-                    text: loadingState ? 'Sending...' : 'Send Reset Link',
+                    text: loadingState ? 'authSending'.tr() : 'authSendResetLink'.tr(),
                     onPressed: () {
                       cubit.forgetPassword();
                     },
@@ -82,7 +83,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        'Remembered it?',
+                        'authRememberedIt'.tr(),
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w500,
@@ -97,7 +98,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                           );
                         },
                         child: Text(
-                          'Back to Login',
+                          'authBackToLogin'.tr(),
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,

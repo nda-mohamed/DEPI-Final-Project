@@ -4,6 +4,7 @@ import 'package:depi_final_project/ui/home_screen/taps/profile_tap/profile_tap.d
 import 'package:depi_final_project/ui/intro/onboarding_screen/onboarding_screen.dart';
 import 'package:depi_final_project/ui/intro/select_language/language_screen.dart';
 import 'package:depi_final_project/ui/intro/splash_screen/splash_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -16,12 +17,18 @@ import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await EasyLocalization.ensureInitialized();
 
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
+  runApp(
+    EasyLocalization(
+      supportedLocales: [Locale('en'), Locale('ar')],
+      path: 'assets/translations',
+      fallbackLocale: Locale('en'),
+      startLocale: Locale('en'),
+      child: MyApp(),
+    ),
   );
-
-  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -33,19 +40,22 @@ class MyApp extends StatelessWidget {
       create: (context) => AuthCubit(),
       child: MaterialApp(
         title: 'AI_Longo',
-          debugShowCheckedModeBanner: false,
-          home: LanguageScreen(),
-          // initialRoute: AppRoutes.SplashScreen.name,
-          // routes: {
-          //   AppRoutes.SplashScreen.name: (context) =>  SplashScreen(),
-          //   AppRoutes.OnBoardingScreen.name: (context) =>  OnBoardingScreen(),
-          //   AppRoutes.LoginScreen.name: (context) =>  LoginScreen(),
-          //   AppRoutes.SignupScreen.name: (context) =>  SignupScreen(),
-          //   AppRoutes.ForgetPasswordScreen.name: (context) =>  ForgetPasswordScreen(),
-          //   AppRoutes.VerifyScreen.name: (context) =>  VerifyScreen(),
-          //   AppRoutes.VerifyScreen.name: (context) =>  LanguageScreen(),
-          //   AppRoutes.HomeNavigator.name: (context) =>  HomeNavigator(),
-          // }
+        localizationsDelegates: context.localizationDelegates,
+        supportedLocales: context.supportedLocales,
+        locale: context.locale,
+        debugShowCheckedModeBanner: false,
+        home: HomeNavigator(),
+        // initialRoute: AppRoutes.SplashScreen.name,
+        // routes: {
+        //   AppRoutes.SplashScreen.name: (context) =>  SplashScreen(),
+        //   AppRoutes.OnBoardingScreen.name: (context) =>  OnBoardingScreen(),
+        //   AppRoutes.LoginScreen.name: (context) =>  LoginScreen(),
+        //   AppRoutes.SignupScreen.name: (context) =>  SignupScreen(),
+        //   AppRoutes.ForgetPasswordScreen.name: (context) =>  ForgetPasswordScreen(),
+        //   AppRoutes.VerifyScreen.name: (context) =>  VerifyScreen(),
+        //   AppRoutes.VerifyScreen.name: (context) =>  LanguageScreen(),
+        //   AppRoutes.HomeNavigator.name: (context) =>  HomeNavigator(),
+        // }
       ),
     );
   }

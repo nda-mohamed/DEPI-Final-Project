@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import 'package:depi_final_project/core/app_color/app_color.dart';
@@ -22,7 +23,7 @@ class MissionCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('YOUR MISSION', style: AppTextStyles.overline),
+          Text('scenarioYourMission'.tr(), style: AppTextStyles.overline),
           const SizedBox(height: AppSpacing.md),
           for (var i = 0; i < steps.length; i++)
             Padding(

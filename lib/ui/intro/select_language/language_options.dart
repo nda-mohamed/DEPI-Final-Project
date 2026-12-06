@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import '../../../core/app_color/app_color.dart';
 import 'language_model.dart';
@@ -42,7 +43,7 @@ class LanguageOption extends StatelessWidget {
             ),
             const SizedBox(height: 2),
             Text(
-              language.name,
+              'language${language.name}'.tr(),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(

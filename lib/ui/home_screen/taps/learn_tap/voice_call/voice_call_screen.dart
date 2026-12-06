@@ -1,4 +1,5 @@
 import 'package:depi_final_project/ui/home_screen/taps/learn_tap/results/results_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
@@ -73,9 +74,9 @@ class _VoiceCallScreenState extends State<VoiceCallScreen> {
     if (!_available) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
               content:
-                  Text('Speech recognition is unavailable on this device.')),
+                  Text('chatSpeechUnavailable'.tr())),
         );
       }
       return;
@@ -99,18 +100,18 @@ class _VoiceCallScreenState extends State<VoiceCallScreen> {
     final text = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Type a reply'),
+        title: Text('chatTypeReply'.tr()),
         content: TextField(
             controller: controller,
             autofocus: true,
-            decoration: const InputDecoration(hintText: 'Write in Spanish')),
+            decoration: InputDecoration(hintText: 'chatWriteIn'.tr(namedArgs:{'language': 'languageSpanish'.tr()}))),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel')),
+              child: Text('commonCancel'.tr())),
           TextButton(
               onPressed: () => Navigator.pop(context, controller.text.trim()),
-              child: const Text('Send')),
+              child: Text('commonSend'.tr())),
         ],
       ),
     );
@@ -153,7 +154,7 @@ class _VoiceCallScreenState extends State<VoiceCallScreen> {
                 children: [
                   Expanded(
                     child: Text(
-                      '${widget.scenario.title} · Voice practice',
+                      'scenarioVoicePractice'.tr(namedArgs: {'scenario': widget.scenario.title}),
                       style: AppTextStyles.bodyMuted
                           .copyWith(color: AppColor.textOnDarkMuted),
                     ),
@@ -189,12 +190,9 @@ class _VoiceCallScreenState extends State<VoiceCallScreen> {
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(
-                _transcript.isEmpty
-                    ? 'Tap the microphone and speak in Spanish'
-                    : 'You: $_transcript',
+                _transcript.isEmpty ? 'chatTapMic'.tr(namedArgs: {'language': 'languageSpanish'.tr()}) : _transcript,
                 textAlign: TextAlign.center,
-                style: AppTextStyles.bodyMuted
-                    .copyWith(color: AppColor.textOnDarkMuted),
+                style: AppTextStyles.bodyMuted.copyWith(color: AppColor.textOnDarkMuted),
               ),
               const Spacer(flex: 3),
               Row(

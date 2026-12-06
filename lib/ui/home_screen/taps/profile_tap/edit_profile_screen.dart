@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/app_color/app_color.dart';
@@ -28,7 +29,7 @@ class EditProfileScreen extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    'Edit profile',
+                    'profileEditProfile'.tr(),
                     style: GoogleFonts.bricolageGrotesque(
                       fontSize: 19,
                       fontWeight: FontWeight.w800,
@@ -38,8 +39,8 @@ class EditProfileScreen extends StatelessWidget {
                 ),
                 TextButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  child: const Text(
-                    'Save',
+                  child: Text(
+                    'commonSave'.tr(),
                     style: TextStyle(
                       color: AppColor.primary,
                       fontWeight: FontWeight.w700,

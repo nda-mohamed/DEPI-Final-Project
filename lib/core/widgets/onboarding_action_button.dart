@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/app_color/app_color.dart';
@@ -36,7 +37,7 @@ class OnBoardingActionButton extends StatelessWidget {
               child: Row(
                 children: [
                   Text(
-                    'Get Started',
+                    'commonGetStarted'.tr(),
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,

@@ -1,4 +1,5 @@
 import 'package:depi_final_project/core/app_color/app_color.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class VaultStateCard extends StatelessWidget {
@@ -32,7 +33,7 @@ class VaultStateCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Words saved',
+                      'vaultStartConversation'.tr(),
                       style: TextStyle(
                         fontSize: 12,
                         color: AppColor.textOnDarkMuted,
@@ -50,13 +51,13 @@ class VaultStateCard extends StatelessWidget {
                 ),
               ),
               _MiniStat(
-                label: 'Mastered',
+                label: 'vaultMastered'.tr(),
                 value: '$mastered',
                 color: AppColor.textOnDarkMuted,
               ),
               SizedBox(width: 16),
               _MiniStat(
-                label: 'Due today',
+                label: 'vaultDueToday'.tr(),
                 value: '$due',
                 color: AppColor.yellow,
               ),
@@ -71,8 +72,8 @@ class VaultStateCard extends StatelessWidget {
             child: ElevatedButton.icon(
               onPressed: onStartReview,
               icon: const Icon(Icons.psychology_outlined, size: 20),
-              label: const Text(
-                'Start smart review',
+              label: Text(
+                'vaultStartReview'.tr(),
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
               style: ElevatedButton.styleFrom(

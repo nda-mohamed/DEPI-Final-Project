@@ -3,6 +3,7 @@ import 'package:depi_final_project/ui/home_screen/taps/chat_tap/chat_tap.dart';
 import 'package:depi_final_project/ui/home_screen/taps/learn_tap/learn_screen.dart';
 import 'package:depi_final_project/ui/home_screen/taps/profile_tap/profile_tap.dart';
 import 'package:depi_final_project/ui/home_screen/taps/vault_tap/screens/vocablary_vault.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import '../../core/app_color/app_color.dart';
 import '../../data/models/scenario.dart';
@@ -25,8 +26,8 @@ class _HomeNavigatorState extends State<HomeNavigator> {
   @override
   void initState() {
     super.initState();
-    scenario = const Scenario(
-      title: 'Free Conversation',
+    scenario = Scenario(
+      title: 'chatsFreeConversation'.tr(),
       city: 'Madrid',
       minutes: 10,
       level: CefrLevel.b1,

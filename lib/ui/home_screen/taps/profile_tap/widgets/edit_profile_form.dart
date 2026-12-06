@@ -1,5 +1,7 @@
 import 'package:depi_final_project/auth/screens/login_screen/login_screen.dart';
+import 'package:depi_final_project/ui/home_screen/taps/profile_tap/widgets/language_toggle_card.dart';
 import 'package:depi_final_project/ui/home_screen/taps/profile_tap/widgets/profile_field.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -105,13 +107,13 @@ class _EditProfileFormState extends State<EditProfileForm> {
           if (state is UpdateNameSuccess) {
             _showSnack(
               context,
-              'Full name updated successfully',
+              'profileNameUpdated'.tr(),
               color: Colors.green,
             );
           } else if (state is UpdateEmailVerificationSent) {
             _showSnack(
               context,
-              'Verification link sent to the new email. Confirm it to complete the update.',
+              'profileEmailVerificationSent'.tr(),
               color: Colors.blue,
             );
           } else if (state is UpdateProfileFailure) {
@@ -119,7 +121,7 @@ class _EditProfileFormState extends State<EditProfileForm> {
           } else if (state is DeleteAccountSuccess) {
             _showSnack(
               context,
-              'Account deleted successfully',
+              'profileAccountDeleted'.tr(),
               color: Colors.green,
             );
             Navigator.of(context).pushAndRemoveUntil(
@@ -163,12 +165,12 @@ class _EditProfileFormState extends State<EditProfileForm> {
                   ],
                   ProfileField(
                     icon: Icons.person_outline,
-                    label: 'Full name',
+                    label: 'profileFullName'.tr(),
                     value: displayName,
                     selected: true,
                     onTap: () => _handleEdit(
                       context: context,
-                      title: 'Full name',
+                      title: 'profileFullName'.tr(),
                       currentValue: displayName,
                       keyboardType: TextInputType.name,
                       onSave: cubit.updateName,
@@ -177,11 +179,11 @@ class _EditProfileFormState extends State<EditProfileForm> {
                   const SizedBox(height: 10),
                   ProfileField(
                     icon: Icons.mail_outline,
-                    label: 'Email',
+                    label: 'profileEmail'.tr(),
                     value: displayEmail,
                     onTap: () => _handleEdit(
                       context: context,
-                      title: 'Email',
+                      title: 'profileEmail'.tr(),
                       currentValue: displayEmail,
                       keyboardType: TextInputType.emailAddress,
                       onSave: cubit.updateEmail,
@@ -191,11 +193,11 @@ class _EditProfileFormState extends State<EditProfileForm> {
                   ////////////////////////////////////////////////
                   ProfileField(
                     icon: Icons.language,
-                    label: 'Native language',
+                    label: 'profileNativeLanguage'.tr(),
                     value: _nativeLanguage,
                     hasArrow: true,
                     onTap: () => _pickLanguage(
-                      title: 'Native language',
+                      title: 'profileNativeLanguage'.tr(),
                       currentValue: _nativeLanguage,
                       options: _nativeLanguages,
                       onSelected: (val) => _nativeLanguage = val,
@@ -206,20 +208,22 @@ class _EditProfileFormState extends State<EditProfileForm> {
                   ////////////////////////////////////////////////
                   ProfileField(
                     icon: Icons.translate,
-                    label: 'Learning',
+                    label: 'profileLearning'.tr(),
                     value: _learningLanguage,
                     hasArrow: true,
                     onTap: () => _pickLanguage(
-                      title: 'Learning',
+                      title: 'profileLearning'.tr(),
                       currentValue: _learningLanguage,
                       options: _learningLanguages,
                       onSelected: (val) => _learningLanguage = val,
                     ),
                   ),
+                  const SizedBox(height: 10),
+                  LanguageToggleCard(),
                   ////////////////////////////////////////////////
                   const SizedBox(height: 24),
-                  const Text(
-                    'SECURITY',
+                  Text(
+                    'profileSecurity'.tr(),
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
@@ -238,10 +242,10 @@ class _EditProfileFormState extends State<EditProfileForm> {
                       );
                     },
                     ///////////////////////////////////////////////////////////
-                    child: const ProfileField(
+                    child: ProfileField(
                       icon: Icons.lock_outline,
                       label: '',
-                      value: 'Change password',
+                      value: 'profileChangePassword'.tr(),
                       hasArrow: true,
                       compact: true,
                     ),
@@ -255,8 +259,8 @@ class _EditProfileFormState extends State<EditProfileForm> {
                         if (!context.mounted || password == null || password.isEmpty) return;
                         await cubit.deleteAccount(password: password);
                       },
-                      child: const Text(
-                        'Delete account',
+                      child: Text(
+                        'profileDeleteAccount'.tr(),
                         style: TextStyle(
                           color: AppColor.red,
                           fontWeight: FontWeight.w700,

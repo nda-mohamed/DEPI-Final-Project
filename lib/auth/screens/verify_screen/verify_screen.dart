@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -5,7 +6,6 @@ import '../../../core/app_color/app_color.dart';
 import '../../../core/app_images/app_images.dart';
 import '../../../core/widgets/custom_button.dart';
 import '../../../core/widgets/header_auth.dart';
-import '../../../ui/home_screen/home_navigator.dart';
 import '../../../ui/intro/select_language/language_screen.dart';
 import '../../auth_cubit/auth_cubit.dart';
 import '../../auth_cubit/auth_state.dart';
@@ -14,7 +14,7 @@ class VerifyScreen extends StatelessWidget {
   VerifyScreen({super.key});
 
   final String userEmail =
-      FirebaseAuth.instance.currentUser?.email ?? 'your email';
+      FirebaseAuth.instance.currentUser?.email ?? 'authYourEmail'.tr();
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +48,7 @@ class VerifyScreen extends StatelessWidget {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 backgroundColor: Colors.green,
-                content: Text('Code Resend Successfully, Check Your Email'),
+                content: Text('authVerificationResent'.tr()),
               ),
             );
           }
@@ -71,8 +71,8 @@ class VerifyScreen extends StatelessWidget {
               children: [
                 HeaderAuth(
                   image: AppImages.check,
-                  title: 'Check your inbox',
-                  subTitle: 'We send code to : ',
+                  title: 'authCheckInbox'.tr(),
+                  subTitle: 'authCodeSentTo'.tr(),
                 ),
 
                 Text(
@@ -88,22 +88,16 @@ class VerifyScreen extends StatelessWidget {
                 SizedBox(height: 20),
 
                 CustomButton(
-                  text: loadingState
-                      ? 'Checking...'
-                      : 'I have verified, Continue',
+                  text: loadingState ? 'authChecking'.tr() : 'authVerifiedContinue'.tr(),
                   onPressed: () {
                     cubit.verifyEmail();
                   },
                 ),
 
                 TextButton(
-                  onPressed: loadingState
-                      ? null
-                      : () {
-                          cubit.verifyEmail();
-                        },
-                  child: const Text(
-                    'Resend Verification Email',
+                  onPressed: loadingState ? null : () {cubit.verifyEmail();},
+                  child: Text(
+                    'authResendVerification'.tr(),
                     style: TextStyle(
                       color: AppColor.primary,
                       fontWeight: FontWeight.bold,

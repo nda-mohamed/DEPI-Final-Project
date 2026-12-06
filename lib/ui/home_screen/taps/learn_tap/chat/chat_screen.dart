@@ -5,6 +5,7 @@ import 'package:depi_final_project/data/models/chat_message.dart';
 import 'package:depi_final_project/data/models/scenario.dart';
 import 'package:depi_final_project/data/saved_words.dart';
 import 'package:depi_final_project/ui/home_screen/taps/learn_tap/voice_call/voice_call_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:depi_final_project/core/app_color/app_color.dart';
 import 'package:depi_final_project/core/app_spacing/app_spacing.dart';
@@ -74,7 +75,7 @@ class _ChatScreenState extends State<ChatScreen> {
           WordDefinition(
             word: key,
             pronunciation: '',
-            translation: 'No translation yet',
+            translation: 'chatNoTranslation'.tr(),
             partOfSpeech: 'word',
           );
     });
@@ -104,9 +105,9 @@ class _ChatScreenState extends State<ChatScreen> {
                         AppSpacing.xxl,
                       ),
                       children: [
-                        const Center(
+                        Center(
                           child: TagChip(
-                            label: 'Tap any word to translate it',
+                            label: 'chatTapToTranslate'.tr(),
                             background: AppColor.surfaceMuted,
                             foreground: AppColor.textSecondary,
                           ),
@@ -131,8 +132,8 @@ class _ChatScreenState extends State<ChatScreen> {
                           SavedWords.save(_selected!);
                           setState(() => _selected = null);
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                                content: Text('Saved to your Vault')),
+                            SnackBar(
+                                content: Text('chatSavedToVault'.tr())),
                           );
                         },
                       ),
@@ -141,7 +142,7 @@ class _ChatScreenState extends State<ChatScreen> {
               ),
             ),
             ChatInputBar(
-              hint: 'Responde en español.',
+              hint: 'chatReplyIn'.tr(namedArgs: {'language': 'languageSpanish'.tr()}),
               onMic: () => Navigator.of(context).push(
                 MaterialPageRoute(
                   builder: (_) => VoiceCallScreen(scenario: widget.scenario),

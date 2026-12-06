@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../../core/app_color/app_color.dart';
@@ -91,7 +92,7 @@ class _EditProfileDialogState extends State<EditProfileDialog> {
           decoration: InputDecoration(
             filled: true,
             fillColor: AppColor.white,
-            hintText: 'Enter ${widget.title}',
+            hintText: 'profileEnterField'.tr(namedArgs: {'field': widget.title}),
             hintStyle: const TextStyle(color: AppColor.gray1),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(20),
@@ -110,8 +111,8 @@ class _EditProfileDialogState extends State<EditProfileDialog> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text(
-              'Cancel',
+            child: Text(
+              'commonCancel'.tr(),
               style: TextStyle(
                 color: AppColor.gray1,
                 fontWeight: FontWeight.w600,
@@ -127,7 +128,7 @@ class _EditProfileDialogState extends State<EditProfileDialog> {
               ),
             ),
             onPressed: () => Navigator.of(context).pop(_controller.text.trim()),
-            child: const Text('Save'),
+            child: Text('commonSave'.tr()),
           ),
         ],
       ),

@@ -1,5 +1,6 @@
 import 'package:depi_final_project/core/app_color/app_color.dart';
 import 'package:depi_final_project/ui/home_screen/taps/vault_tap/cubits/vault_state.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class FilterTabs extends StatelessWidget {
@@ -11,10 +12,10 @@ class FilterTabs extends StatelessWidget {
     required this.onChanged,
   });
 
-  static const _labels = {
-    VaultFilter.all: 'All',
-    VaultFilter.learning: 'Learning',
-    VaultFilter.mastered: 'Mastered',
+  static final _labels = {
+    VaultFilter.all: 'commonAll'.tr(),
+    VaultFilter.learning: 'vaultFilterLearning'.tr(),
+    VaultFilter.mastered: 'vaultMastered'.tr(),
   };
 
   @override

@@ -1,4 +1,5 @@
 import 'package:depi_final_project/core/widgets/onboarding_page_widget.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import '../../../auth/screens/signup_screen/signup_screen.dart';
 import '../../../core/app_color/app_color.dart';
@@ -15,24 +16,21 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
   final PageController pageController = PageController();
   int currentIndex = 0;
 
-  final List<OnBoardingPageWidget> pages = const [
+  final List<OnBoardingPageWidget> pages =  [
     OnBoardingPageWidget(
       image: 'assets/images/onboarding/onboarding1.png',
-      title: 'Real conversations\nnot flashcards',
-      description:
-          'Role-play everyday moments with an AI\npartner that adapts to your level and\ncorrects you gently.',
+      title: 'onboarding1Title'.tr(),
+      description: 'onboarding1Body'.tr(),
     ),
     OnBoardingPageWidget(
       image: 'assets/images/onboarding/onboarding2.png',
-      title: 'Speak out loud\nget feedback instantly',
-      description:
-          'Pronunciation scoring, grammar tips and\nnatural phrasing suggestions after every\nreply.',
+      title: 'onboarding2Title'.tr(),
+      description: 'onboarding2Body'.tr(),
     ),
     OnBoardingPageWidget(
       image: 'assets/images/onboarding/onboarding3.png',
-      title: 'Watch your fluency\ngrow every day',
-      description:
-          'Streaks, XP and a smart vocabulary vault\nkeep you coming back and\nremembering more.',
+      title: 'onboarding3Title'.tr(),
+      description: 'onboarding3Body'.tr(),
     ),
   ];
 

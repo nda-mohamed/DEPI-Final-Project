@@ -1,6 +1,7 @@
 import 'package:depi_final_project/core/widgets/primary_button.dart';
 import 'package:depi_final_project/core/widgets/tag_chip.dart';
 import 'package:depi_final_project/data/models/chat_message.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
@@ -102,7 +103,7 @@ class _WordPopupState extends State<WordPopup> {
           ),
           const SizedBox(height: AppSpacing.lg),
           PrimaryButton(
-            label: 'Save to Vault',
+            label: 'chatSaveToVault'.tr(),
             icon: Icons.bookmark_add_outlined,
             style: AppButtonStyle.dark,
             height: 54,

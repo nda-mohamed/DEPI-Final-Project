@@ -1,5 +1,6 @@
 import 'package:depi_final_project/core/app_images/app_images.dart';
 import 'package:depi_final_project/core/widgets/custom_field.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -7,7 +8,6 @@ import '../../../core/app_color/app_color.dart';
 import '../../../core/widgets/custom_button.dart';
 import '../../../core/widgets/header_auth.dart';
 import '../../../core/widgets/password_field.dart';
-import '../../../ui/home_screen/home_navigator.dart';
 import '../../auth_cubit/auth_cubit.dart';
 import '../../auth_cubit/auth_state.dart';
 import '../forget_password_screen/forget_password_screen.dart';
@@ -37,7 +37,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   backgroundColor: Colors.green,
-                  content: Text('LogIn Success'),
+                  content: Text('authLoginSuccess'.tr()),
                 ),
               );
             }
@@ -53,7 +53,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   backgroundColor: Colors.blue,
-                  content: Text('Your Email Not Verified Yet'),
+                  content: Text('authEmailNotVerified'.tr()),
                 ),
               );
               Duration(seconds: 3);
@@ -81,18 +81,18 @@ class _LoginScreenState extends State<LoginScreen> {
                   children: [
                     HeaderAuth(
                       image: AppImages.logo,
-                      title: 'Welcome back',
-                      subTitle: 'Your 14-day streak is waiting for you',
+                      title: 'authWelcomeBack'.tr(),
+                      subTitle: 'authStreakWaiting'.tr(namedArgs: {'days': '14'}),
                     ),
               
                     CustomField(
                       controller: cubit.emailLogInController,
-                      hintText: 'Email',
+                      hintText: 'authEmail'.tr(),
                       icon: Icons.email_outlined,
                     ),
               
                     PasswordField(
-                      hintText: 'Password',
+                      hintText: 'authPassword'.tr(),
                       controller: cubit.passwordLogInController,
                     ),
               
@@ -125,7 +125,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 const SizedBox(width: 8),
 
                                 Text(
-                                  'Remember me',
+                                  'authRememberMe'.tr(),
                                   style: GoogleFonts.bricolageGrotesque(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w500,
@@ -146,7 +146,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             );
                           },
                           child: Text(
-                            'Forget password?',
+                            'authForgotPassword'.tr(),
                             style: GoogleFonts.bricolageGrotesque(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
@@ -158,7 +158,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
               
                     CustomButton(
-                      text: 'LogIn',
+                      text: 'authLogin'.tr(),
                       onPressed: () {
                         cubit.logIn();
                       },
@@ -170,7 +170,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'New to AI-lingo?',
+                          'authNewToApp'.tr(),
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w500,
@@ -187,7 +187,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             );
                           },
                           child: Text(
-                            'Create account',
+                            'authCreateAccount'.tr(),
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,

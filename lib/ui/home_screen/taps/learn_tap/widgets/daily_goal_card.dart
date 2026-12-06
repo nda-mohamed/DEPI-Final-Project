@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 
@@ -41,7 +42,7 @@ class DailyGoalCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Daily goal',
+                  'learnDailyGoal'.tr(),
                   style: AppTextStyles.title.copyWith(color: Colors.white),
                 ),
                 const SizedBox(height: 2),

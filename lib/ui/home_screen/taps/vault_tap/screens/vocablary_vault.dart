@@ -4,6 +4,7 @@ import 'package:depi_final_project/ui/home_screen/taps/vault_tap/cubits/vault_st
 import 'package:depi_final_project/ui/home_screen/taps/vault_tap/widgets/filter_tabs.dart';
 import 'package:depi_final_project/ui/home_screen/taps/vault_tap/widgets/vault_embty_state.dart';
 import 'package:depi_final_project/ui/home_screen/taps/vault_tap/widgets/word_tile.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -34,7 +35,7 @@ class _VaultView extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    'Vocabulary Vault',
+                    'vaultTitle'.tr(),
                     style: GoogleFonts.bricolageGrotesque(
                       fontSize: 26,
                       fontWeight: FontWeight.w800,

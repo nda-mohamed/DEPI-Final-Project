@@ -1,4 +1,5 @@
 import 'package:depi_final_project/core/app_color/app_color.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class VaultEmbtyState extends StatelessWidget {
@@ -25,8 +26,8 @@ class VaultEmbtyState extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 20),
-          const Text(
-            'Your vault is empty',
+          Text(
+            'vaultEmptyTitle'.tr(),
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w800,
@@ -34,8 +35,8 @@ class VaultEmbtyState extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          const Text(
-            'Tap any word during a conversation and save it here to review later.',
+          Text(
+            'vaultEmptyBody'.tr(),
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 13, color: AppColor.gray1, height: 1.4),
           ),
@@ -51,8 +52,8 @@ class VaultEmbtyState extends StatelessWidget {
                 borderRadius: BorderRadius.circular(30),
               ),
             ),
-            child: const Text(
-              'Start a conversation',
+            child:  Text(
+              'vaultStartConversation'.tr(),
               style: TextStyle(fontWeight: FontWeight.w700),
             ),
           ),

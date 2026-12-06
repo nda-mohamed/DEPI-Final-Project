@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import '../../../../../core/app_color/app_color.dart';
 
@@ -15,18 +16,18 @@ class ProfileProgressCard extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Row(
+        Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'This week',
+              'profileThisWeek'.tr(),
               style: TextStyle(
                 fontWeight: FontWeight.w800,
                 color: AppColor.primarytext,
               ),
             ),
             Text(
-              '3h 12m speaking',
+              'profileSpeakingTime'.tr(namedArgs: {'hours': '3','minutes': '12'}),
               style: TextStyle(fontSize: 11, color: AppColor.gray1),
             ),
           ],

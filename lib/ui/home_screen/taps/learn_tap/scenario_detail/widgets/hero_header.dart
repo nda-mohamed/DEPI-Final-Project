@@ -1,10 +1,10 @@
 import 'package:depi_final_project/core/widgets/tag_chip.dart';
 import 'package:depi_final_project/data/models/scenario.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:depi_final_project/core/app_color/app_color.dart';
 import 'package:depi_final_project/core/app_spacing/app_spacing.dart';
-
 import 'package:depi_final_project/core/widgets/circle_icon_button.dart';
 
 /// Top illustration area of the scenario screen.
@@ -47,8 +47,7 @@ class HeroHeader extends StatelessWidget {
             child: CircleIconButton(
               icon: Icons.share_outlined,
               onTap: () => SharePlus.instance.share(ShareParams(
-                text:
-                    'Practice Spanish with me: ${scenario.title} in ${scenario.city}.',
+                text: 'scenarioShare'.tr(namedArgs: {'language': 'languageSpanish'.tr(), 'scenario': scenario.title, 'city': scenario.city}),
                 subject: scenario.title,
               )),
               background: Colors.black.withValues(alpha: 0.35),

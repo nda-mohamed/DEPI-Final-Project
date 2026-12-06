@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -58,7 +59,7 @@ class _ChatTapState extends State<ChatTap> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Chats',
+                    'chatsTitle'.tr(),
                     style: GoogleFonts.bricolageGrotesque(
                       fontSize: 32,
                       fontWeight: FontWeight.w700,
@@ -96,8 +97,8 @@ class _ChatTapState extends State<ChatTap> {
                 },
               ),
               const SizedBox(height: 24),
-              const Text(
-                'RECENT',
+              Text(
+                'chatsRecent'.tr(),
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -118,8 +119,8 @@ class _ChatTapState extends State<ChatTap> {
 
                     if (snapshot.hasError) {
                       debugPrint('Chats error: ${snapshot.error}');
-                      return const Center(
-                        child: Text('Could not load chats'),
+                      return Center(
+                        child: Text('chatsCouldNotLoad'.tr()),
                       );
                     }
 

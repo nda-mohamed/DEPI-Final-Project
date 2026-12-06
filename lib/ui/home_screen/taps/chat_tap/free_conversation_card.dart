@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:depi_final_project/core/app_color/app_color.dart';
 
@@ -35,12 +36,12 @@ class FreeConversationCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 14),
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Free conversation',
+                      'chatsFreeConversation'.tr(),
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
@@ -49,7 +50,7 @@ class FreeConversationCard extends StatelessWidget {
                     ),
                     SizedBox(height: 2),
                     Text(
-                      'Talk about anything with Sofía',
+                      'chatsTalkAboutAnything'.tr(namedArgs: {'tutor': 'Sofía'}),
                       style: TextStyle(
                         fontSize: 13,
                         height: 1.3,

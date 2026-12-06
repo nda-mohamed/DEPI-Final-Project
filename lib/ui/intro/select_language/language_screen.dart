@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../core/app_color/app_color.dart';
@@ -52,7 +53,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
               ),
               const SizedBox(height: 20),
               Text(
-                'I Want to learn ✨ : ',
+                'languageScreenTitle'.tr(),
                 style: GoogleFonts.bricolageGrotesque(
                   fontSize: 30,
                   fontWeight: FontWeight.w800,
@@ -60,8 +61,8 @@ class _LanguageScreenState extends State<LanguageScreen> {
                 ),
               ),
               const SizedBox(height: 6),
-              const Text(
-                'Pick the language you want to practice.',
+              Text(
+                'languageScreenSubtitle'.tr(),
                 style: TextStyle(fontSize: 15, height: 1.4, color: AppColor.gray1),
               ),
               const SizedBox(height: 20),
@@ -115,7 +116,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
                       textStyle: const TextStyle(
                           fontSize: 16, fontWeight: FontWeight.w700),
                     ),
-                    child: const Text('Continue'),
+                    child: Text('commonContinue'.tr()),
                   ),
                 ),
               ),

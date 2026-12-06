@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -29,7 +30,7 @@ class AuthCubit extends Cubit<AuthState> {
       final user = data.user;
 
       if (user == null) {
-        emit(SignUpFailure('FireAuth Exception'));
+        emit(SignUpFailure('errAuthGeneric'.tr()));
         return;
       }
 
@@ -40,12 +41,12 @@ class AuthCubit extends Cubit<AuthState> {
 
       emit(SignUpSuccess());
     } on FirebaseAuthException catch (e) {
-      if (e.code == 'weak-password') {
+      if (e.code == 'errWeakPassword'.tr()) {
         emit(SignUpFailure('The password provided is too weak.'));
-      } else if (e.code == 'email-already-in-use') {
+      } else if (e.code == 'errEmailInUse'.tr()) {
         emit(SignUpFailure('The account already exists for that email.'));
       } else {
-        emit(SignUpFailure('FireAuth Exception'));
+        emit(SignUpFailure('errAuthGeneric'.tr()));
       }
     } catch (E) {
       emit(SignUpFailure(E.toString()));
@@ -69,7 +70,7 @@ class AuthCubit extends Cubit<AuthState> {
       final user = data.user;
 
       if (user == null) {
-        emit(LogInFailure('FireAuth Exception'));
+        emit(LogInFailure('errAuthGeneric'.tr()));
         return;
       }
 
@@ -84,13 +85,13 @@ class AuthCubit extends Cubit<AuthState> {
       }
     } on FirebaseAuthException catch (e) {
       if (e.code == 'user-not-found') {
-        emit(LogInFailure('No user found for that email.'));
+        emit(LogInFailure('errUserNotFound'.tr()));
       } else if (e.code == 'wrong-password') {
-        emit(LogInFailure('Wrong password provided for that user.'));
+        emit(LogInFailure('errWrongPassword'.tr()));
       } else if (e.code == 'invalid-email') {
-        emit(LogInFailure('password or mail is incorrect.'));
+        emit(LogInFailure('errInvalidCredentials'.tr()));
       } else {
-        emit(LogInFailure('FireAuth Exception'));
+        emit(LogInFailure('errAuthGeneric'.tr()));
       }
     } catch (E) {
       emit(LogInFailure(E.toString()));
@@ -108,7 +109,7 @@ class AuthCubit extends Cubit<AuthState> {
       final user = fireAuth.currentUser;
 
       if (user == null) {
-        emit(EmailFailureVerification('Pleasa SignIn to Continue'));
+        emit(EmailFailureVerification('errSignInRequired'.tr()));
         return;
       }
 
@@ -117,7 +118,7 @@ class AuthCubit extends Cubit<AuthState> {
       final updatedUser = fireAuth.currentUser;
 
       if (updatedUser == null) {
-        emit(EmailFailureVerification('No User Found'));
+        emit(EmailFailureVerification('errNoUserFound'.tr()));
         return;
       }
 
@@ -161,7 +162,7 @@ class AuthCubit extends Cubit<AuthState> {
     try {
       final user = fireAuth.currentUser;
       if (user == null) {
-        emit(UpdateProfileFailure('No User Found'));
+        emit(UpdateProfileFailure('errNoUserFound'.tr()));
         return;
       }
 
@@ -169,7 +170,7 @@ class AuthCubit extends Cubit<AuthState> {
       await user.reload();
       emit(UpdateNameSuccess());
     } on FirebaseAuthException catch (e) {
-      emit(UpdateProfileFailure(e.message ?? 'Failed to update name'));
+      emit(UpdateProfileFailure(e.message ?? 'errUpdateNameFailed'.tr()));
     } catch (e) {
       emit(UpdateProfileFailure(e.toString()));
     }
@@ -180,7 +181,7 @@ class AuthCubit extends Cubit<AuthState> {
     try {
       final user = fireAuth.currentUser;
       if (user == null) {
-        emit(UpdateProfileFailure('No User Found'));
+        emit(UpdateProfileFailure('errNoUserFound'.tr()));
         return;
       }
 
@@ -189,11 +190,10 @@ class AuthCubit extends Cubit<AuthState> {
     } on FirebaseAuthException catch (e) {
       if (e.code == 'requires-recent-login') {
         emit(
-          UpdateProfileFailure(
-              'Please log in again before changing your email.'),
+          UpdateProfileFailure('errRecentLoginEmail'.tr()),
         );
       } else {
-        emit(UpdateProfileFailure(e.message ?? 'Failed to update email'));
+        emit(UpdateProfileFailure(e.message ?? 'errUpdateEmailFailed'.tr()));
       }
     } catch (e) {
       emit(UpdateProfileFailure(e.toString()));
@@ -207,7 +207,7 @@ class AuthCubit extends Cubit<AuthState> {
     try {
       final user = fireAuth.currentUser;
       if (user == null || user.email == null) {
-        emit(DeleteAccountFailure('No User Found'));
+        emit(DeleteAccountFailure('errNoUserFound'.tr()));
         return;
       }
 
@@ -222,13 +222,13 @@ class AuthCubit extends Cubit<AuthState> {
       emit(DeleteAccountSuccess());
     } on FirebaseAuthException catch (e) {
       if (e.code == 'wrong-password' || e.code == 'invalid-credential') {
-        emit(DeleteAccountFailure('Incorrect password.'));
+        emit(DeleteAccountFailure('errIncorrectPassword'.tr()));
       } else if (e.code == 'requires-recent-login') {
         emit(
-          DeleteAccountFailure('Please log in again before deleting your account.'),
+          DeleteAccountFailure('errRecentLoginDelete'.tr()),
         );
       } else {
-        emit(DeleteAccountFailure(e.message ?? 'Failed to delete account'));
+        emit(DeleteAccountFailure(e.message ?? 'errDeleteAccountFailed'.tr()));
       }
     } catch (e) {
       emit(DeleteAccountFailure(e.toString()));

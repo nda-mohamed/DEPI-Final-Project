@@ -1,6 +1,6 @@
 [
   {
-    "title": "طلب مشروب في مقهى",
+    "title": "Ordering a Drink at a Café",
     "city": "London",
     "minutes": 5,
     "level": "a1",
@@ -11,9 +11,9 @@
     "xp": 40,
     "category": "Food",
     "mission": [
-      "حيِّ الباريستا",
-      "اطلب مشروبًا ووجبة خفيفة",
-      "اطلب الفاتورة"
+      "Greet the barista",
+      "Order a drink and a snack",
+      "Ask for the bill"
     ],
     "keyPhrases": [
       "I'd like...",
@@ -23,7 +23,7 @@
     ]
   },
   {
-    "title": "تسجيل الوصول في فندق",
+    "title": "Checking In at a Hotel",
     "city": "New York",
     "minutes": 7,
     "level": "a2",
@@ -34,9 +34,9 @@
     "xp": 50,
     "category": "Travel",
     "mission": [
-      "حيِّ موظف الاستقبال",
-      "اذكر اسمك وحجزك",
-      "اسأل عن الإفطار ومفتاح الغرفة"
+      "Greet the receptionist",
+      "Give your name and reservation details",
+      "Ask about breakfast and the room key"
     ],
     "keyPhrases": [
       "I have a reservation",
@@ -46,7 +46,7 @@
     ]
   },
   {
-    "title": "السؤال عن الاتجاهات",
+    "title": "Asking for Directions",
     "city": "Edinburgh",
     "minutes": 6,
     "level": "a2",
@@ -56,9 +56,9 @@
     "xp": 45,
     "category": "Travel",
     "mission": [
-      "أوقف أحد المارة بأدب",
-      "اسأل عن مكان المحطة",
-      "كرِّر الاتجاهات للتأكد"
+      "Politely stop a passerby",
+      "Ask where the station is",
+      "Repeat the directions to make sure you understand"
     ],
     "keyPhrases": [
       "Excuse me...",
@@ -68,7 +68,7 @@
     ]
   },
   {
-    "title": "مقابلة عمل",
+    "title": "Job Interview",
     "city": "Toronto",
     "minutes": 12,
     "level": "b1",
@@ -78,9 +78,9 @@
     "xp": 70,
     "category": "Work",
     "mission": [
-      "قدِّم نفسك",
-      "تحدَّث عن خبرتك",
-      "اسأل سؤالًا عن الفريق"
+      "Introduce yourself",
+      "Talk about your experience",
+      "Ask a question about the team"
     ],
     "keyPhrases": [
       "I have experience in...",
@@ -90,7 +90,7 @@
     ]
   },
   {
-    "title": "في الصيدلية",
+    "title": "At the Pharmacy",
     "city": "Sydney",
     "minutes": 8,
     "level": "b1",
@@ -100,9 +100,9 @@
     "xp": 60,
     "category": "Health",
     "mission": [
-      "اشرح الأعراض",
-      "اطلب الدواء المناسب",
-      "افهم عدد مرات تناوله"
+      "Describe your symptoms",
+      "Ask for the appropriate medicine",
+      "Understand how often to take it"
     ],
     "keyPhrases": [
       "I have a headache",
@@ -112,7 +112,7 @@
     ]
   },
   {
-    "title": "شراء ملابس",
+    "title": "Shopping for Clothes",
     "city": "Dublin",
     "minutes": 8,
     "level": "a2",
@@ -122,9 +122,9 @@
     "xp": 50,
     "category": "Shopping",
     "mission": [
-      "اطلب قطعة ومقاسها",
-      "جرِّبها",
-      "اسأل عن السعر وادفع"
+      "Ask for an item and its size",
+      "Try it on",
+      "Ask about the price and pay"
     ],
     "keyPhrases": [
       "Can I try this on?",

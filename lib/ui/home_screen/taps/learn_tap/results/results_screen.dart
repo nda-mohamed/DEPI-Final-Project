@@ -1,6 +1,7 @@
 import 'package:depi_final_project/core/widgets/primary_button.dart';
 import 'package:depi_final_project/data/mock/mock_data.dart';
 import 'package:depi_final_project/data/models/scenario.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:depi_final_project/core/app_color/app_color.dart';
 import 'package:depi_final_project/core/app_spacing/app_spacing.dart';
@@ -56,7 +57,7 @@ class ResultsScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   Text(
-                    'You completed ${scenario.title}',
+                    'resultsCompleted'.tr(namedArgs: {'scenario': scenario.title}),
                     textAlign: TextAlign.center,
                     style: AppTextStyles.bodyMuted.copyWith(fontSize: 16),
                   ),
@@ -67,42 +68,42 @@ class ResultsScreen extends StatelessWidget {
                         child: StatTile(
                           icon: Icons.bolt_rounded,
                           value: '+${scenario.xp}',
-                          label: 'XP',
+                          label: 'resultsXp'.tr(),
                         ),
                       ),
                       const SizedBox(width: AppSpacing.md),
-                      const Expanded(
+                      Expanded(
                         child: StatTile(
                           icon: Icons.schedule_rounded,
                           value: '4:52',
-                          label: 'Minutes',
+                          label: 'resultsMinutes'.tr(),
                         ),
                       ),
                       const SizedBox(width: AppSpacing.md),
-                      const Expanded(
+                      Expanded(
                         child: StatTile(
                           icon: Icons.star_border_rounded,
                           value: '6',
-                          label: 'New words',
+                          label: 'resultsNewWords'.tr(),
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: AppSpacing.xl),
-                  const ScoreRow(
-                    label: 'Pronunciation',
+                  ScoreRow(
+                    label: 'resultsPronunciation'.tr(),
                     value: 0.86,
                     color: AppColor.primary,
                   ),
                   const SizedBox(height: AppSpacing.lg),
-                  const ScoreRow(
-                    label: 'Grammar',
+                  ScoreRow(
+                    label: 'resultsGrammar'.tr(),
                     value: 0.74,
                     color: AppColor.mintDark,
                   ),
                   const SizedBox(height: AppSpacing.lg),
-                  const ScoreRow(
-                    label: 'Fluency',
+                  ScoreRow(
+                    label: 'resultsFluency'.tr(),
                     value: 0.68,
                     color: AppColor.yellowDark,
                   ),
@@ -125,12 +126,12 @@ class ResultsScreen extends StatelessWidget {
               child: Column(
                 children: [
                   PrimaryButton(
-                    label: 'Continue',
+                    label: 'commonContinue'.tr(),
                     onPressed: () => _backToRoot(context),
                   ),
                   const SizedBox(height: AppSpacing.md),
                   PrimaryButton(
-                    label: 'Replay conversation',
+                    label: 'resultsReplay'.tr(),
                     icon: Icons.volume_up_outlined,
                     style: AppButtonStyle.outlined,
                     onPressed: () {},

@@ -5,6 +5,7 @@ import 'package:depi_final_project/data/mock/mock_data.dart';
 import 'package:depi_final_project/data/models/scenario.dart';
 import 'package:depi_final_project/ui/home_screen/taps/learn_tap/chat/chat_screen.dart';
 import 'package:depi_final_project/ui/home_screen/taps/learn_tap/scenario_detail/scenario_detail_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'widgets/daily_goal_card.dart';
 import 'widgets/scenario_card.dart';
@@ -56,11 +57,11 @@ class _LearnScreenState extends State<LearnScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Buenos días, ${MockData.userName}',
+                        'learnGreeting'.tr(namedArgs: {'name': MockData.userName},),
                         style: AppTextStyles.bodyMuted,
                       ),
                       const SizedBox(height: 2),
-                      Text('Pick a scenario', style: AppTextStyles.h1),
+                      Text('learnPickScenario'.tr(), style: AppTextStyles.h1),
                     ],
                   ),
                 ),
@@ -69,48 +70,57 @@ class _LearnScreenState extends State<LearnScreen> {
             ),
             const SizedBox(height: AppSpacing.xl),
             SearchField(
-              hint: 'Search a situation…',
+              hint: 'learnSearchHint'.tr(),
               onChanged: (value) => setState(() => _query = value),
             ),
             const SizedBox(height: AppSpacing.xl),
-            const DailyGoalCard(
+            DailyGoalCard(
               progress: MockData.dailyGoalProgress,
-              subtitle: '6 of 10 min spoken today',
+              subtitle: 'learnDailyProgress'.tr(namedArgs: {'done': '6', 'total': '10'}),
             ),
             const SizedBox(height: AppSpacing.lg),
             if (scenarios.isEmpty) ...[
               const SizedBox(height: AppSpacing.xxxl),
-              Icon(Icons.search_off_rounded,
-                  size: 64,
-                  color: Theme.of(context).colorScheme.onSurfaceVariant),
+              Icon(
+                Icons.search_off_rounded,
+                size: 64,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
               const SizedBox(height: AppSpacing.md),
-              Text('No scenarios found',
-                  textAlign: TextAlign.center, style: AppTextStyles.h2),
+              Text(
+                'learnNoScenarios'.tr(),
+                textAlign: TextAlign.center,
+                style: AppTextStyles.h2,
+              ),
               const SizedBox(height: AppSpacing.sm),
               Text(
-                  "We don't have that one yet — but Sofía can role-play it in a free chat.",
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.bodyMuted),
+                'learnNoScenariosHint'.tr(namedArgs: {'tutor':'Sofía'}),
+                textAlign: TextAlign.center,
+                style: AppTextStyles.bodyMuted,
+              ),
               const SizedBox(height: AppSpacing.lg),
               Center(
-                  child: FilledButton(
-                onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-                  builder: (_) => ChatScreen(
-                    scenario: Scenario(
-                      title: _query.trim().isEmpty
-                          ? 'Free conversation'
-                          : _query.trim(),
-                      city: 'Any topic',
-                      minutes: 5,
-                      level: CefrLevel.a1,
-                      icon: Icons.forum_outlined,
-                      iconBg: AppColor.primarySoft,
-                      iconColor: AppColor.primary,
+                child: FilledButton(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => ChatScreen(
+                        scenario: Scenario(
+                          title: _query.trim().isEmpty
+                              ? 'learnFreeConversation'.tr()
+                              : _query.trim(),
+                          city: 'learnAnyTopic'.tr(),
+                          minutes: 5,
+                          level: CefrLevel.a1,
+                          icon: Icons.forum_outlined,
+                          iconBg: AppColor.primarySoft,
+                          iconColor: AppColor.primary,
+                        ),
+                      ),
                     ),
                   ),
-                )),
-                child: const Text('Create with AI'),
-              )),
+                  child: Text('learnCreateWithAi'.tr()),
+                ),
+              ),
             ],
             for (final s in scenarios) ...[
               ScenarioCard(

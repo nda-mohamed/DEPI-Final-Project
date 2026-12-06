@@ -1,6 +1,6 @@
 import 'package:depi_final_project/core/app_color/app_color.dart';
 import 'package:depi_final_project/core/app_images/app_images.dart';
-import 'package:depi_final_project/ui/home_screen/home_navigator.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/widgets/custom_button.dart';
@@ -27,7 +27,7 @@ class SignupScreen extends StatelessWidget {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   backgroundColor: Colors.green,
-                  content: Text('SignUp Success'),
+                  content: Text('authSignupSuccess'.tr()),
                 ),
               );
               Navigator.of(context).pushReplacement(
@@ -62,34 +62,34 @@ class SignupScreen extends StatelessWidget {
                   children: [
                     HeaderAuth(
                       image: AppImages.logo,
-                      title: 'Create acoount',
-                      subTitle: 'Start your first conversation in under a minute',
+                      title: 'authCreateAccount'.tr(),
+                      subTitle: 'authCreateAccountSubtitle'.tr(),
                     ),
 
                     CustomField(
                       controller: cubit.nameSignUpController,
-                      hintText: 'Full Name',
+                      hintText: 'authFullName'.tr(),
                       icon: Icons.person_outline_rounded,
                     ),
 
                     CustomField(
                       controller: cubit.emailSignUpController,
-                      hintText: 'Email',
+                      hintText: 'authEmail'.tr(),
                       icon: Icons.email_outlined,
                     ),
 
                     PasswordField(
-                      hintText: 'Password',
+                      hintText: 'authPassword'.tr(),
                       controller: cubit.passwordSignUpController,
                     ),
 
                     PasswordField(
-                      hintText: 'Confirm Password',
+                      hintText: 'authConfirmPassword'.tr(),
                       controller: cubit.confirmPasswordLogInController,
                     ),
 
                     CustomButton(
-                      text: 'SignUp',
+                      text: 'authSignup'.tr(),
                       isLoading: loadingState,
                       onPressed: () {
                         cubit.signUp();
@@ -102,7 +102,7 @@ class SignupScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'Already have an account?',
+                          'authAlreadyHaveAccount'.tr(),
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w500,
@@ -119,7 +119,7 @@ class SignupScreen extends StatelessWidget {
                             );
                           },
                           child: Text(
-                            'Log in',
+                            'authLogin'.tr(),
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,

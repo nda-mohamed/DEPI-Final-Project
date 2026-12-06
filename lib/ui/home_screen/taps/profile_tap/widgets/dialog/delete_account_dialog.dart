@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../../core/app_color/app_color.dart';
@@ -59,7 +60,7 @@ class _DeleteAccountDialogState extends State<DeleteAccountDialog> {
           side: const BorderSide(color: AppColor.secondary2, width: 1),
         ),
         title: Text(
-          'Delete account',
+          'profileDeleteAccount'.tr(),
           style: GoogleFonts.bricolageGrotesque(
             color: AppColor.red,
             fontWeight: FontWeight.w700,
@@ -69,8 +70,8 @@ class _DeleteAccountDialogState extends State<DeleteAccountDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'This action is permanent and cannot be undone. Enter your password to confirm.',
+            Text(
+              'profileDeleteWarning'.tr(),
               style: TextStyle(
                 color: AppColor.primarytext,
                 fontSize: 13,
@@ -86,7 +87,7 @@ class _DeleteAccountDialogState extends State<DeleteAccountDialog> {
               decoration: InputDecoration(
                 filled: true,
                 fillColor: AppColor.white,
-                hintText: 'Password',
+                hintText: 'authPassword'.tr(),
                 hintStyle: const TextStyle(color: AppColor.gray1),
                 suffixIcon: IconButton(
                   icon: Icon(
@@ -115,8 +116,8 @@ class _DeleteAccountDialogState extends State<DeleteAccountDialog> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text(
-              'Cancel',
+            child: Text(
+              'commonCancel'.tr(),
               style: TextStyle(
                 color: AppColor.gray1,
                 fontWeight: FontWeight.w600,
@@ -136,7 +137,7 @@ class _DeleteAccountDialogState extends State<DeleteAccountDialog> {
               if (pass.isEmpty) return;
               Navigator.of(context).pop(pass);
             },
-            child: const Text('Delete'),
+            child: Text('commonDelete'.tr()),
           ),
         ],
       ),

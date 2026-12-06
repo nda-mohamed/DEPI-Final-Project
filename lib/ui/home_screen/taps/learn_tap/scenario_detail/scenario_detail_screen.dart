@@ -1,6 +1,7 @@
 import 'package:depi_final_project/core/widgets/primary_button.dart';
 import 'package:depi_final_project/core/widgets/tag_chip.dart';
 import 'package:depi_final_project/data/models/scenario.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import 'package:depi_final_project/core/app_color/app_color.dart';
@@ -43,7 +44,7 @@ class ScenarioDetailScreen extends StatelessWidget {
                         MissionCard(steps: scenario.mission),
                       if (scenario.keyPhrases.isNotEmpty) ...[
                         const SizedBox(height: AppSpacing.xl),
-                        Text('KEY PHRASES', style: AppTextStyles.overline),
+                        Text('scenarioKeyPhrases'.tr(), style: AppTextStyles.overline),
                         const SizedBox(height: AppSpacing.md),
                         Wrap(
                           spacing: AppSpacing.sm,
@@ -66,7 +67,7 @@ class ScenarioDetailScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(
                   AppSpacing.xl, AppSpacing.md, AppSpacing.xl, AppSpacing.md),
               child: PrimaryButton(
-                label: 'Start conversation',
+                label: 'scenarioStartConversation'.tr(),
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (_) => ChatScreen(scenario: scenario),
@@ -102,8 +103,8 @@ class _MetaRow extends StatelessWidget {
       runSpacing: AppSpacing.sm,
       children: [
         item(Icons.location_on_outlined, scenario.city),
-        item(Icons.schedule_rounded, '${scenario.minutes} min'),
-        item(Icons.bolt_rounded, '+${scenario.xp} XP'),
+        item(Icons.schedule_rounded, 'scenarioMinutes'.tr(namedArgs: {'minutes':scenario.minutes.toString()})),
+        item(Icons.bolt_rounded, 'scenarioXp'.tr(namedArgs: {'xp':scenario.xp.toString()})),
       ],
     );
   }

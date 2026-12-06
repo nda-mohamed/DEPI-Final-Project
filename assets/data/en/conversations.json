@@ -1,7 +1,7 @@
 [
   {
     "name": "Emma",
-    "role": "باريستا",
+    "role": "Barista",
     "lastMessage": "See you later! Have a great day.",
     "time": "9:12",
     "icon": "local_cafe",
@@ -10,37 +10,37 @@
   },
   {
     "name": "Oliver",
-    "role": "موظف استقبال",
+    "role": "Receptionist",
     "lastMessage": "Your room is on the third floor.",
-    "time": "أمس",
+    "time": "Yesterday",
     "icon": "bed",
     "iconBg": "mint",
     "iconColor": "mintDark",
     "unread": 2
   },
   {
-    "name": "محادثة حرة",
+    "name": "Free Conversation",
     "role": "",
     "lastMessage": "Tell me about your weekend…",
-    "time": "الإثنين",
+    "time": "Monday",
     "icon": "star",
     "iconBg": "yellow",
     "iconColor": "yellowDark"
   },
   {
     "name": "Grace",
-    "role": "مسؤولة توظيف",
+    "role": "Recruiter",
     "lastMessage": "Why do you want this job?",
-    "time": "الأحد",
+    "time": "Sunday",
     "icon": "work",
     "iconBg": "slate",
     "iconColor": "slateDark"
   },
   {
     "name": "Dr. Smith",
-    "role": "صيدلي",
+    "role": "Pharmacist",
     "lastMessage": "Take one pill every eight hours.",
-    "time": "السبت",
+    "time": "Saturday",
     "icon": "medication",
     "iconBg": "rose",
     "iconColor": "roseDark"
