@@ -7,9 +7,9 @@ import '../../../../core/app_color/app_color.dart';
 import '../../../../data/learning_language.dart';
 import '../../../../data/models/scenario.dart';
 import '../learn_tap/chat/chat_screen.dart';
-import 'chat_card.dart';
-import 'chat_card_model.dart';
-import 'free_conversation_card.dart';
+import 'widgets/chat_card.dart';
+import 'widgets/chat_card_model.dart';
+import 'widgets/free_conversation_card.dart';
 
 class ChatTap extends StatefulWidget {
   final String languageCode;
