@@ -13,8 +13,8 @@ import 'auth/screens/forget_password_screen/forget_password_screen.dart';
 import 'auth/screens/login_screen/login_screen.dart';
 import 'auth/screens/signup_screen/signup_screen.dart';
 import 'core/routes/app_routes.dart';
-import 'data/language_repository.dart';
-import 'data/learning_language_cubit.dart';
+import 'data/learning/language_repository.dart';
+import 'data/learning/learning_language_cubit.dart';
 import 'firebase_options.dart';
 
 void main() async {

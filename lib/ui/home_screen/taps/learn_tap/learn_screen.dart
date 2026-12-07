@@ -7,10 +7,10 @@ import 'package:depi_final_project/ui/home_screen/taps/learn_tap/chat/chat_scree
 import 'package:depi_final_project/ui/home_screen/taps/learn_tap/scenario_detail/scenario_detail_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:depi_final_project/data/language_repository.dart';
-import 'package:depi_final_project/data/learning_language_cubit.dart';
+import 'package:depi_final_project/data/learning/language_repository.dart';
+import 'package:depi_final_project/data/learning/learning_language_cubit.dart';
 import 'package:flutter/material.dart';
-import '../../../../data/learning_language.dart';
+import '../../../../data/learning/learning_language.dart';
 import 'widgets/daily_goal_card.dart';
 import 'widgets/scenario_card.dart';
 import 'widgets/search_field.dart';

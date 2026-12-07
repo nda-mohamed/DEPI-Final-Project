@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../core/app_color/app_color.dart';
-import '../../../data/learning_language_cubit.dart';
+import '../../../data/learning/learning_language_cubit.dart';
 import '../../../data/models/scenario.dart';
 import '../../home_screen/home_navigator.dart';
 import 'language_model.dart';

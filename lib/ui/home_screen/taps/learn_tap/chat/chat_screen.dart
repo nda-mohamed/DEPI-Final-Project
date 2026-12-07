@@ -1,7 +1,7 @@
 import 'package:depi_final_project/core/widgets/tag_chip.dart';
 import 'package:depi_final_project/core/widgets/tutor_avatar.dart';
-import 'package:depi_final_project/data/language_repository.dart';
-import 'package:depi_final_project/data/learning_language_cubit.dart';
+import 'package:depi_final_project/data/learning/language_repository.dart';
+import 'package:depi_final_project/data/learning/learning_language_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:depi_final_project/data/models/chat_message.dart';
 import 'package:depi_final_project/data/models/scenario.dart';
@@ -12,7 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:depi_final_project/core/app_color/app_color.dart';
 import 'package:depi_final_project/core/app_spacing/app_spacing.dart';
 import 'package:depi_final_project/core/theme/app_text_styles.dart';
-import '../../../../../data/learning_language.dart';
+import '../../../../../data/learning/learning_language.dart';
 import 'widgets/chat_input_bar.dart';
 import 'widgets/message_bubble.dart';
 import 'widgets/word_popup.dart';

@@ -2,13 +2,13 @@ import 'package:depi_final_project/core/widgets/tag_chip.dart';
 import 'package:depi_final_project/data/models/scenario.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:depi_final_project/data/learning_language_cubit.dart';
+import 'package:depi_final_project/data/learning/learning_language_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:depi_final_project/core/app_color/app_color.dart';
 import 'package:depi_final_project/core/app_spacing/app_spacing.dart';
 import 'package:depi_final_project/core/widgets/buttons/circle_icon_button.dart';
-import '../../../../../../data/learning_language.dart';
+import '../../../../../../data/learning/learning_language.dart';
 
 /// Top illustration area of the scenario screen.
 /// Replace the gradient with an Image.asset when artwork is available.

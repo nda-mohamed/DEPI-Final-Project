@@ -4,8 +4,8 @@ import 'package:depi_final_project/core/app_color/app_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'models/chat_message.dart';
-import 'models/scenario.dart';
+import '../models/chat_message.dart';
+import '../models/scenario.dart';
 
 /// [languageCode] is the language being LEARNED: es / en / fr.
 class DataRepository {
