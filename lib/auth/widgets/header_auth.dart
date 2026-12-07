@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../app_color/app_color.dart';
+import '../../core/app_color/app_color.dart';
 
 class HeaderAuth extends StatelessWidget {
   const HeaderAuth({

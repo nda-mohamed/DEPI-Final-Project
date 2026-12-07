@@ -1,7 +1,7 @@
 import 'package:depi_final_project/core/app_color/app_color.dart';
 import 'package:depi_final_project/core/app_spacing/app_spacing.dart';
 import 'package:depi_final_project/core/theme/app_text_styles.dart';
-import 'package:depi_final_project/core/widgets/circle_icon_button.dart';
+import 'package:depi_final_project/core/widgets/buttons/circle_icon_button.dart';
 import 'package:flutter/material.dart';
 
 class ChatInputBar extends StatefulWidget {

@@ -3,7 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import '../../../auth/screens/signup_screen/signup_screen.dart';
 import '../../../core/app_color/app_color.dart';
-import '../../../core/widgets/onboarding_action_button.dart';
+import '../../../core/widgets/buttons/onboarding_action_button.dart';
 
 class OnBoardingScreen extends StatefulWidget {
   const OnBoardingScreen({super.key});

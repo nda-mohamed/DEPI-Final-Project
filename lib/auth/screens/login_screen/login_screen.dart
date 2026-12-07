@@ -1,13 +1,13 @@
 import 'package:depi_final_project/core/app_images/app_images.dart';
-import 'package:depi_final_project/core/widgets/custom_field.dart';
+import 'package:depi_final_project/auth/widgets/custom_field.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../core/app_color/app_color.dart';
-import '../../../core/widgets/custom_button.dart';
-import '../../../core/widgets/header_auth.dart';
-import '../../../core/widgets/password_field.dart';
+import '../../widgets/custom_button.dart';
+import '../../widgets/header_auth.dart';
+import '../../widgets/password_field.dart';
 import '../../auth_cubit/auth_cubit.dart';
 import '../../auth_cubit/auth_state.dart';
 import '../forget_password_screen/forget_password_screen.dart';

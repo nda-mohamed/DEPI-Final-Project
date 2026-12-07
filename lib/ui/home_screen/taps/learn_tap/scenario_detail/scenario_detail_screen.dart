@@ -1,4 +1,4 @@
-import 'package:depi_final_project/core/widgets/primary_button.dart';
+import 'package:depi_final_project/core/widgets/buttons/primary_button.dart';
 import 'package:depi_final_project/core/widgets/tag_chip.dart';
 import 'package:depi_final_project/data/models/scenario.dart';
 import 'package:easy_localization/easy_localization.dart';

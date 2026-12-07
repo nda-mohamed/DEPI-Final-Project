@@ -1,4 +1,4 @@
-import 'package:depi_final_project/core/widgets/primary_button.dart';
+import 'package:depi_final_project/core/widgets/buttons/primary_button.dart';
 import 'package:depi_final_project/core/widgets/tag_chip.dart';
 import 'package:depi_final_project/data/models/chat_message.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -10,7 +10,7 @@ import 'package:depi_final_project/data/learning_language_cubit.dart';
 import 'package:depi_final_project/core/app_color/app_color.dart';
 import 'package:depi_final_project/core/app_spacing/app_spacing.dart';
 import 'package:depi_final_project/core/theme/app_text_styles.dart';
-import 'package:depi_final_project/core/widgets/circle_icon_button.dart';
+import 'package:depi_final_project/core/widgets/buttons/circle_icon_button.dart';
 
 import '../../../../../../data/learning_language.dart';
 /// Floating card with word translation + "Save to Vault".

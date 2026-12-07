@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:depi_final_project/core/app_color/app_color.dart';
 import 'package:depi_final_project/core/app_spacing/app_spacing.dart';
-import 'package:depi_final_project/core/widgets/circle_icon_button.dart';
+import 'package:depi_final_project/core/widgets/buttons/circle_icon_button.dart';
 import '../../../../../../data/learning_language.dart';
 
 /// Top illustration area of the scenario screen.
