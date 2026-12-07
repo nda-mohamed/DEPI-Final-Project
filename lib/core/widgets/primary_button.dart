@@ -1,8 +1,6 @@
 import 'package:depi_final_project/core/app_color/app_color.dart';
 import 'package:depi_final_project/core/app_spacing/app_spacing.dart';
 import 'package:flutter/material.dart';
-
-
 import '../../core/theme/app_text_styles.dart';
 
 enum AppButtonStyle { primary, dark, outlined }
@@ -30,8 +28,7 @@ class PrimaryButton extends StatelessWidget {
       AppButtonStyle.dark => AppColor.dark,
       AppButtonStyle.outlined => Colors.transparent,
     };
-    final fg =
-        style == AppButtonStyle.outlined ? AppColor.textPrimary : Colors.white;
+    final fg = style == AppButtonStyle.outlined ? AppColor.textPrimary : Colors.white;
 
     return SizedBox(
       width: double.infinity,

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/app_color/app_color.dart';
+import '../../../../data/learning_language.dart';
 import '../../../../data/models/scenario.dart';
 import '../learn_tap/chat/chat_screen.dart';
 import 'chat_card.dart';
@@ -88,6 +89,7 @@ class _ChatTapState extends State<ChatTap> {
               ),
               const SizedBox(height: 20),
               FreeConversationCard(
+                tutorName: tutorNameFor(widget.languageCode),
                 onTap: () {
                   Navigator.of(context).push(
                     MaterialPageRoute(

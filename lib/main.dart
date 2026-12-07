@@ -13,11 +13,16 @@ import 'auth/screens/forget_password_screen/forget_password_screen.dart';
 import 'auth/screens/login_screen/login_screen.dart';
 import 'auth/screens/signup_screen/signup_screen.dart';
 import 'core/routes/app_routes.dart';
+import 'data/language_repository.dart';
+import 'data/learning_language_cubit.dart';
 import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  final repo = DataRepository('en');
+  debugPrint('Scenarios: ${(await repo.scenarios()).length}');
+  debugPrint('Words: ${(await repo.dictionary()).length}');
   await EasyLocalization.ensureInitialized();
 
   runApp(
@@ -25,7 +30,6 @@ void main() async {
       supportedLocales: [Locale('en'), Locale('ar')],
       path: 'assets/translations',
       fallbackLocale: Locale('en'),
-      startLocale: Locale('en'),
       child: MyApp(),
     ),
   );
@@ -36,26 +40,29 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => AuthCubit(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => AuthCubit()),
+        BlocProvider(create: (_) => LearningLanguageCubit()..load()),
+      ],
       child: MaterialApp(
         title: 'AI_Longo',
         localizationsDelegates: context.localizationDelegates,
         supportedLocales: context.supportedLocales,
         locale: context.locale,
         debugShowCheckedModeBanner: false,
-        home: HomeNavigator(),
-        // initialRoute: AppRoutes.SplashScreen.name,
-        // routes: {
-        //   AppRoutes.SplashScreen.name: (context) =>  SplashScreen(),
-        //   AppRoutes.OnBoardingScreen.name: (context) =>  OnBoardingScreen(),
-        //   AppRoutes.LoginScreen.name: (context) =>  LoginScreen(),
-        //   AppRoutes.SignupScreen.name: (context) =>  SignupScreen(),
-        //   AppRoutes.ForgetPasswordScreen.name: (context) =>  ForgetPasswordScreen(),
-        //   AppRoutes.VerifyScreen.name: (context) =>  VerifyScreen(),
-        //   AppRoutes.VerifyScreen.name: (context) =>  LanguageScreen(),
-        //   AppRoutes.HomeNavigator.name: (context) =>  HomeNavigator(),
-        // }
+        //home: LanguageScreen(),
+        initialRoute: AppRoutes.SplashScreen.name,
+        routes: {
+          AppRoutes.SplashScreen.name: (context) =>  SplashScreen(),
+          AppRoutes.OnBoardingScreen.name: (context) =>  OnBoardingScreen(),
+          AppRoutes.LoginScreen.name: (context) =>  LoginScreen(),
+          AppRoutes.SignupScreen.name: (context) =>  SignupScreen(),
+          AppRoutes.ForgetPasswordScreen.name: (context) =>  ForgetPasswordScreen(),
+          AppRoutes.VerifyScreen.name: (context) =>  VerifyScreen(),
+          AppRoutes.VerifyScreen.name: (context) =>  LanguageScreen(),
+          AppRoutes.HomeNavigator.name: (context) =>  HomeNavigator(),
+        }
       ),
     );
   }

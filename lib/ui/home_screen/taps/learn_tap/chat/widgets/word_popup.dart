@@ -4,11 +4,15 @@ import 'package:depi_final_project/data/models/chat_message.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:depi_final_project/data/learning_language_cubit.dart';
 
 import 'package:depi_final_project/core/app_color/app_color.dart';
 import 'package:depi_final_project/core/app_spacing/app_spacing.dart';
 import 'package:depi_final_project/core/theme/app_text_styles.dart';
 import 'package:depi_final_project/core/widgets/circle_icon_button.dart';
+
+import '../../../../../../data/learning_language.dart';
 /// Floating card with word translation + "Save to Vault".
 class WordPopup extends StatefulWidget {
   const WordPopup({
@@ -36,7 +40,7 @@ class _WordPopupState extends State<WordPopup> {
   }
 
   Future<void> _speak() async {
-    await _tts.setLanguage('es-ES');
+    await _tts.setLanguage(ttsLocale(context.read<LearningLanguageCubit>().state));
     await _tts.speak(widget.definition.word);
   }
 

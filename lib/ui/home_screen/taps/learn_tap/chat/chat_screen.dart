@@ -1,6 +1,8 @@
 import 'package:depi_final_project/core/widgets/tag_chip.dart';
 import 'package:depi_final_project/core/widgets/tutor_avatar.dart';
-import 'package:depi_final_project/data/mock/mock_data.dart';
+import 'package:depi_final_project/data/language_repository.dart';
+import 'package:depi_final_project/data/learning_language_cubit.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:depi_final_project/data/models/chat_message.dart';
 import 'package:depi_final_project/data/models/scenario.dart';
 import 'package:depi_final_project/data/saved_words.dart';
@@ -10,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:depi_final_project/core/app_color/app_color.dart';
 import 'package:depi_final_project/core/app_spacing/app_spacing.dart';
 import 'package:depi_final_project/core/theme/app_text_styles.dart';
+import '../../../../../data/learning_language.dart';
 import 'widgets/chat_input_bar.dart';
 import 'widgets/message_bubble.dart';
 import 'widgets/word_popup.dart';
@@ -26,9 +29,29 @@ class ChatScreen extends StatefulWidget {
 class _ChatScreenState extends State<ChatScreen> {
   WordDefinition? _selected;
   final _scrollController = ScrollController();
-  late final List<ChatMessage> _messages = List<ChatMessage>.of(
-    MockData.cafeChat,
-  );
+  List<ChatMessage> _messages = [];
+  Map<String, WordDefinition> _dictionary = {};
+  late final String _lang;
+  bool _loading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _lang = context.read<LearningLanguageCubit>().state;
+    _load();
+  }
+
+  Future<void> _load() async {
+    final repo = DataRepository(_lang);
+    final chat = await repo.cafeChat();
+    final dict = await repo.dictionary();
+    if (!mounted) return;
+    setState(() {
+      _messages = List<ChatMessage>.of(chat);
+      _dictionary = dict;
+      _loading = false;
+    });
+  }
 
   void _sendMessage(String text) {
     setState(() {
@@ -56,22 +79,36 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   String _replyTo(String text) {
-    final normalized = text.toLowerCase();
-    if (normalized.contains('hola') || normalized.contains('hello')) {
-      return '¡Hola! Me alegra practicar contigo. ¿Qué te gustaría hacer hoy?';
-    }
-    if (normalized.contains('gracias') || normalized.contains('thank')) {
-      return '¡De nada! You can also say “muchas gracias” for extra warmth.';
-    }
-    return '¡Muy bien! ¿Puedes contarme un poco más? Try using a complete sentence in Spanish.';
+    final t = text.toLowerCase();
+    const hello = {
+      'es': '¡Hola! Me alegra practicar contigo. ¿Qué te gustaría hacer hoy?',
+      'en': "Hello! I'm glad to practice with you. What would you like to do today?",
+      'fr': "Bonjour ! Je suis ravie de pratiquer avec toi. Que voudrais-tu faire aujourd'hui ?",
+    };
+    const thanks = {
+      'es': '¡De nada! También puedes decir “muchas gracias”.',
+      'en': "You're welcome! You can also say “thank you so much”.",
+      'fr': 'De rien ! Tu peux aussi dire « merci beaucoup ».',
+    };
+    const generic = {
+      'es': '¡Muy bien! ¿Puedes contarme un poco más?',
+      'en': 'Very good! Can you tell me a little more?',
+      'fr': "Très bien ! Peux-tu m'en dire un peu plus ?",
+    };
+    if (['hola', 'hello', 'hi', 'bonjour'].any(t.contains)) return hello[_lang]!;
+    if (['gracias', 'thank', 'merci'].any(t.contains)) return thanks[_lang]!;
+    return generic[_lang]!;
   }
 
   void _onWordTap(String raw) {
-    final key =
-        raw.toLowerCase().replaceAll(RegExp(r'[^\p{L}]', unicode: true), '');
+    // Keep apostrophes so words like I'd / j'ai / aujourd'hui are found.
+    final key = raw
+        .toLowerCase()
+        .replaceAll(RegExp(r"[^\p{L}']", unicode: true), '')
+        .replaceAll(RegExp(r"^'+|'+$"), '');
     if (key.isEmpty) return;
     setState(() {
-      _selected = MockData.dictionary[key] ??
+      _selected = _dictionary[key] ??
           WordDefinition(
             word: key,
             pronunciation: '',
@@ -83,12 +120,20 @@ class _ChatScreenState extends State<ChatScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (_loading) {
+      return const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
     return Scaffold(
       backgroundColor: AppColor.background,
       body: SafeArea(
         child: Column(
           children: [
-            _Header(scenario: widget.scenario),
+            _Header(
+              scenario: widget.scenario,
+              tutorName: tutorNameFor(_lang),
+            ),
             const Divider(),
             Expanded(
               child: Stack(
@@ -142,7 +187,7 @@ class _ChatScreenState extends State<ChatScreen> {
               ),
             ),
             ChatInputBar(
-              hint: 'chatReplyIn'.tr(namedArgs: {'language': 'languageSpanish'.tr()}),
+              hint: 'chatReplyIn'.tr(namedArgs: {'language': languageNameKey(_lang).tr()}),
               onMic: () => Navigator.of(context).push(
                 MaterialPageRoute(
                   builder: (_) => VoiceCallScreen(scenario: widget.scenario),
@@ -158,9 +203,10 @@ class _ChatScreenState extends State<ChatScreen> {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.scenario});
+  const _Header({required this.scenario, required this.tutorName});
 
   final Scenario scenario;
+  final String tutorName;
 
   @override
   Widget build(BuildContext context) {
@@ -178,7 +224,7 @@ class _Header extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Sofía · Barista', style: AppTextStyles.title),
+              Text(tutorName, style: AppTextStyles.title),
               const SizedBox(height: 2),
               Row(
                 children: [

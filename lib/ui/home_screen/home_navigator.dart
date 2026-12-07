@@ -28,7 +28,7 @@ class _HomeNavigatorState extends State<HomeNavigator> {
     super.initState();
     scenario = Scenario(
       title: 'chatsFreeConversation'.tr(),
-      city: 'Madrid',
+      city: 'learnAnyTopic'.tr(),
       minutes: 10,
       level: CefrLevel.b1,
       icon: Icons.chat_bubble_outline_rounded,

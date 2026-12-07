@@ -1,7 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../core/app_color/app_color.dart';
+import '../../../data/learning_language_cubit.dart';
 import '../../../data/models/scenario.dart';
 import '../../home_screen/home_navigator.dart';
 import 'language_model.dart';
@@ -36,7 +38,6 @@ class _LanguageScreenState extends State<LanguageScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 12),
-
               GestureDetector(
                 onTap: () => Navigator.maybePop(context),
                 child: Container(
@@ -66,7 +67,6 @@ class _LanguageScreenState extends State<LanguageScreen> {
                 style: TextStyle(fontSize: 15, height: 1.4, color: AppColor.gray1),
               ),
               const SizedBox(height: 20),
-
               Expanded(
                 child: GridView.builder(
                   padding: const EdgeInsets.only(bottom: 12),
@@ -87,7 +87,6 @@ class _LanguageScreenState extends State<LanguageScreen> {
                   },
                 ),
               ),
-
               Padding(
                 padding: const EdgeInsets.only(bottom: 16, top: 8),
                 child: SizedBox(
@@ -97,6 +96,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
                     onPressed: _selected == null
                         ? null
                         : () {
+                      context.read<LearningLanguageCubit>().select(_selected!.code.toLowerCase());
                       Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(

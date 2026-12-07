@@ -4,7 +4,12 @@ import 'package:depi_final_project/core/app_color/app_color.dart';
 
 class FreeConversationCard extends StatelessWidget {
   final VoidCallback onTap;
-  const FreeConversationCard({super.key, required this.onTap});
+  final String tutorName;
+  const FreeConversationCard({
+    super.key,
+    required this.onTap,
+    required this.tutorName,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +55,7 @@ class FreeConversationCard extends StatelessWidget {
                     ),
                     SizedBox(height: 2),
                     Text(
-                      'chatsTalkAboutAnything'.tr(namedArgs: {'tutor': 'Sofía'}),
+                      'chatsTalkAboutAnything'.tr(namedArgs: {'tutor': tutorName}),
                       style: TextStyle(
                         fontSize: 13,
                         height: 1.3,
