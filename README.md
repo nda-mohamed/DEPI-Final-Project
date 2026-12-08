@@ -17,7 +17,6 @@ AI-Lingo is a cross-platform language-learning mobile application built with Flu
 - [Installation and Execution Guide](#installation-and-execution-guide)
 - [Data Persistence and Assets](#data-persistence-and-assets)
 - [Testing and Known Issues](#testing-and-known-issues)
-- [Documentation](#documentation)
 
 ---
 
@@ -185,7 +184,3 @@ flutter test
 4. **Starter Widget Test (`test/widget_test.dart`):** Still contains the default Flutter counter smoke test and should be replaced with unit and widget tests for `AuthCubit`, `LearningLanguageCubit`, `DataRepository`, and `SavedWords`.
 
 ---
-
-## Documentation
-
-- **Project Planning, Literature Review, and Requirements:** See [DEPI-Document-1.pdf](DEPI-Document-1.pdf) in the repository root.
