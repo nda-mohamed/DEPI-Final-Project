@@ -2,8 +2,6 @@
 
 **Digital Egypt Pioneers Initiative (DEPI)**  
 **Track:** Cross Platform Mobile Development  
-**Branch:** `dev/merge_all`  
-**Repository:** https://github.com/nda-mohamed/DEPI-Final-Project/tree/dev/merge_all
 
 AI-Lingo is a cross-platform language-learning mobile application built with Flutter and Dart. It enables learners to select a target language, explore categorized real-life scenarios, practice interactive text and voice conversations, and save useful vocabulary locally in a persistent Vocabulary Vault.
 
@@ -19,7 +17,6 @@ AI-Lingo is a cross-platform language-learning mobile application built with Flu
 - [Installation and Execution Guide](#installation-and-execution-guide)
 - [Data Persistence and Assets](#data-persistence-and-assets)
 - [Testing and Known Issues](#testing-and-known-issues)
-- [Project Team](#project-team)
 - [Documentation](#documentation)
 
 ---
