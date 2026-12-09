@@ -2,13 +2,13 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../core/app_color/app_color.dart';
-import '../../../core/app_images/app_images.dart';
-import '../../widgets/custom_button.dart';
-import '../../widgets/header_auth.dart';
-import '../../../ui/intro/select_language/language_screen.dart';
-import '../../auth_cubit/auth_cubit.dart';
-import '../../auth_cubit/auth_state.dart';
+import '../../core/app_color/app_color.dart';
+import '../../core/app_images/app_images.dart';
+import '../widgets/custom_button.dart';
+import '../widgets/header_auth.dart';
+import '../../ui/intro/select_language/language_screen.dart';
+import '../auth_cubit/auth_cubit.dart';
+import '../auth_cubit/auth_state.dart';
 
 class VerifyScreen extends StatelessWidget {
   VerifyScreen({super.key});

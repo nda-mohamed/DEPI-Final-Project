@@ -1,4 +1,4 @@
-import 'package:depi_final_project/auth/screens/login_screen/login_screen.dart';
+import 'package:depi_final_project/auth/screens/login_screen.dart';
 import 'package:depi_final_project/ui/home_screen/taps/profile_tap/widgets/language_toggle_card.dart';
 import 'package:depi_final_project/ui/home_screen/taps/profile_tap/widgets/profile_field.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../auth/auth_cubit/auth_cubit.dart';
 import '../../../../../auth/auth_cubit/auth_state.dart';
-import '../../../../../auth/screens/change_password_screen/change_password_screen.dart';
+import '../../../../../auth/screens/change_password_screen.dart';
 import '../../../../../core/app_color/app_color.dart';
 import 'dialog/delete_account_dialog.dart';
 import 'dialog/edit_profile_dialog.dart';

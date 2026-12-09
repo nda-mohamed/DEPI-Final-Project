@@ -2,16 +2,16 @@ import 'package:depi_final_project/core/app_images/app_images.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../core/app_color/app_color.dart';
-import '../../widgets/custom_button.dart';
-import '../../widgets/custom_field.dart';
-import '../../widgets/header_auth.dart';
-import '../../auth_cubit/auth_cubit.dart';
-import '../../auth_cubit/auth_state.dart';
-import '../login_screen/login_screen.dart';
+import '../../core/app_color/app_color.dart';
+import '../widgets/custom_button.dart';
+import '../widgets/custom_field.dart';
+import '../widgets/header_auth.dart';
+import '../auth_cubit/auth_cubit.dart';
+import '../auth_cubit/auth_state.dart';
+import 'login_screen.dart';
 
-class ForgetPasswordScreen extends StatelessWidget {
-  const ForgetPasswordScreen({super.key});
+class ChangePasswordScreen extends StatelessWidget {
+  const ChangePasswordScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +60,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                 children: [
                   HeaderAuth(
                     image: AppImages.forgetPass,
-                    title: 'authForgotPassword'.tr(),
+                    title: 'authChangePassword'.tr(),
                     subTitle: 'authForgotSubtitle'.tr(),
                   ),
 
@@ -75,38 +75,6 @@ class ForgetPasswordScreen extends StatelessWidget {
                     onPressed: () {
                       cubit.forgetPassword();
                     },
-                  ),
-
-                  const Spacer(),
-
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        'authRememberedIt'.tr(),
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
-                          color: AppColor.gray1,
-                        ),
-                      ),
-                      SizedBox(width: 5),
-                      GestureDetector(
-                        onTap: () {
-                          Navigator.of(context).pushReplacement(
-                            MaterialPageRoute(builder: (context) => const LoginScreen()),
-                          );
-                        },
-                        child: Text(
-                          'authBackToLogin'.tr(),
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: AppColor.primary,
-                          ),
-                        ),
-                      ),
-                    ],
                   ),
                 ],
               ),

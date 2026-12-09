@@ -3,13 +3,13 @@ import 'package:depi_final_project/core/app_images/app_images.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../widgets/custom_button.dart';
-import '../../widgets/custom_field.dart';
-import '../../widgets/header_auth.dart';
-import '../../widgets/password_field.dart';
-import '../../auth_cubit/auth_cubit.dart';
-import '../../auth_cubit/auth_state.dart';
-import '../login_screen/login_screen.dart';
+import '../widgets/custom_button.dart';
+import '../widgets/custom_field.dart';
+import '../widgets/header_auth.dart';
+import '../widgets/password_field.dart';
+import '../auth_cubit/auth_cubit.dart';
+import '../auth_cubit/auth_state.dart';
+import 'login_screen.dart';
 
 class SignupScreen extends StatelessWidget {
   const SignupScreen({super.key});
