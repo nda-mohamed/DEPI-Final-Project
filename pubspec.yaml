@@ -44,6 +44,8 @@ dependencies:
   go_router: ^18.1.4
   animated_notch_bottom_bar: ^1.0.4
   easy_localization: ^3.0.8
+  firebase_ai: ^5.2.0
+  firebase_app_check: ^0.5.2
 
 dev_dependencies:
   flutter_test:

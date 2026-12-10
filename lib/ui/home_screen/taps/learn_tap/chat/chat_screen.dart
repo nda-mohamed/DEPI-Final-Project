@@ -1,7 +1,5 @@
 import 'package:depi_final_project/core/widgets/tag_chip.dart';
 import 'package:depi_final_project/core/widgets/tutor_avatar.dart';
-import 'package:depi_final_project/data/learning/language_repository.dart';
-import 'package:depi_final_project/data/learning/learning_language_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:depi_final_project/data/models/chat_message.dart';
 import 'package:depi_final_project/data/models/scenario.dart';
@@ -12,7 +10,10 @@ import 'package:flutter/material.dart';
 import 'package:depi_final_project/core/app_color/app_color.dart';
 import 'package:depi_final_project/core/app_spacing/app_spacing.dart';
 import 'package:depi_final_project/core/theme/app_text_styles.dart';
+import '../../../../../data/firebase_ai/ai_tutor_service.dart';
+import '../../../../../data/learning/language_repository.dart';
 import '../../../../../data/learning/learning_language.dart';
+import '../../../../../data/learning/learning_language_cubit.dart';
 import 'widgets/chat_input_bar.dart';
 import 'widgets/message_bubble.dart';
 import 'widgets/word_popup.dart';
@@ -33,6 +34,8 @@ class _ChatScreenState extends State<ChatScreen> {
   Map<String, WordDefinition> _dictionary = {};
   late final String _lang;
   bool _loading = true;
+  AiTutorService? _tutor;
+  bool _busy = false;
 
   @override
   void initState() {
@@ -46,6 +49,17 @@ class _ChatScreenState extends State<ChatScreen> {
     final chat = await repo.cafeChat();
     final dict = await repo.dictionary();
     if (!mounted) return;
+    try {
+      _tutor = AiTutorService(
+        languageName: languageNameKey(_lang).replaceFirst('language', ''),
+        uiLanguageName: context.locale.languageCode == 'ar' ? 'Arabic' : 'English',
+        tutorName: tutorNameFor(_lang),
+        scenario: widget.scenario,
+        openingMessages: chat,
+      );
+    } catch (_) {
+      _tutor = null; // scripted replies are used instead
+    }
     setState(() {
       _messages = List<ChatMessage>.of(chat);
       _dictionary = dict;
@@ -53,14 +67,7 @@ class _ChatScreenState extends State<ChatScreen> {
     });
   }
 
-  void _sendMessage(String text) {
-    setState(() {
-      _messages.add(ChatMessage(type: MessageType.user, text: text));
-      _messages.add(ChatMessage(
-        type: MessageType.tutor,
-        text: _replyTo(text),
-      ));
-    });
+  void _scrollDown() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_scrollController.hasClients) {
         _scrollController.animateTo(
@@ -72,10 +79,34 @@ class _ChatScreenState extends State<ChatScreen> {
     });
   }
 
-  @override
-  void dispose() {
-    _scrollController.dispose();
-    super.dispose();
+  Future<void> _sendMessage(String text) async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _messages.add(ChatMessage(type: MessageType.user, text: text));
+      _messages.add(const ChatMessage(type: MessageType.tutor, text: '…'));
+    });
+    _scrollDown();
+    final index = _messages.length - 1;
+
+    TutorReply reply;
+    try {
+      if (_tutor == null) throw StateError('AI tutor not available');
+      reply = await _tutor!.send(text);
+    } catch (_) {
+      // No internet, quota reached or AI not enabled: keep the app usable.
+      reply = TutorReply(reply: _replyTo(text));
+    }
+    if (!mounted) return;
+    setState(() {
+      _messages[index] = ChatMessage(type: MessageType.tutor, text: reply.reply);
+      final tip = reply.correction;
+      if (tip != null && tip.isNotEmpty) {
+        _messages.insert(index, ChatMessage(type: MessageType.correction, text: tip));
+      }
+      _busy = false;
+    });
+    _scrollDown();
   }
 
   String _replyTo(String text) {
