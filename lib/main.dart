@@ -59,7 +59,7 @@ class MyApp extends StatelessWidget {
         supportedLocales: context.supportedLocales,
         locale: context.locale,
         debugShowCheckedModeBanner: false,
-        initialRoute: AppRoutes.LanguageScreen.name, // للتجربة، ارجعه SplashScreen
+        initialRoute: AppRoutes.HomeNavigator.name,
         routes: {
           AppRoutes.SplashScreen.name: (context) => SplashScreen(),
           AppRoutes.OnBoardingScreen.name: (context) => OnBoardingScreen(),

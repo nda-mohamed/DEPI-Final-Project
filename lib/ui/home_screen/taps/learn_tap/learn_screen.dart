@@ -11,10 +11,8 @@ import 'package:depi_final_project/data/learning/language_repository.dart';
 import 'package:depi_final_project/data/learning/learning_language_cubit.dart';
 import 'package:flutter/material.dart';
 import '../../../../data/learning/learning_language.dart';
-import 'widgets/daily_goal_card.dart';
 import 'widgets/scenario_card.dart';
 import 'widgets/search_field.dart';
-import 'widgets/streak_pill.dart';
 
 class LearnScreen extends StatefulWidget {
   const LearnScreen({super.key});
@@ -90,7 +88,6 @@ class _LearnScreenState extends State<LearnScreen> {
                     ],
                   ),
                 ),
-                const StreakPill(days: MockData.streak),
               ],
             ),
             const SizedBox(height: AppSpacing.xl),
@@ -99,11 +96,6 @@ class _LearnScreenState extends State<LearnScreen> {
               onChanged: (value) => setState(() => _query = value),
             ),
             const SizedBox(height: AppSpacing.xl),
-            DailyGoalCard(
-              progress: MockData.dailyGoalProgress,
-              subtitle: 'learnDailyProgress'.tr(namedArgs: {'done': '6', 'total': '10'}),
-            ),
-            const SizedBox(height: AppSpacing.lg),
             if (scenarios.isEmpty) ...[
               const SizedBox(height: AppSpacing.xxxl),
               Icon(
