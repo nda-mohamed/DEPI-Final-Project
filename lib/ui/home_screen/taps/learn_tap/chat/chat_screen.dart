@@ -393,7 +393,9 @@ class _ChatScreenState extends State<ChatScreen> {
                         loading: _translating,
                         onClose: () => setState(() => _selected = null),
                         onSave: () {
-                          SavedWords.save(_selected!);
+                          // Remember the language, so the Vault can show
+                          // each language's words on their own.
+                          SavedWords.save(_selected!.withLanguage(_lang));
                           setState(() => _selected = null);
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(

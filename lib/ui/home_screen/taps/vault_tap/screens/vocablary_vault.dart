@@ -19,7 +19,11 @@ class VocablaryVault extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(create: (_) => VaultCubit(), child: const _VaultView());
+    // Home rebuilds this tab when the learning language changes.
+    return BlocProvider(
+      create: (_) => VaultCubit(context.read<LearningLanguageCubit>().state),
+      child: const _VaultView(),
+    );
   }
 }
 
@@ -28,9 +32,7 @@ class _VaultView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<VaultCubit>()
-      // Pronounce words in the language being learned.
-      ..languageCode = context.watch<LearningLanguageCubit>().state;
+    final cubit = context.read<VaultCubit>();
     return Scaffold(
       backgroundColor: AppColor.background,
       body: SafeArea(

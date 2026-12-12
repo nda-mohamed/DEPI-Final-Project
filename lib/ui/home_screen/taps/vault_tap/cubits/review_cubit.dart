@@ -16,7 +16,7 @@ class ReviewCubit extends Cubit<ReviewState> {
 
   void rate(Rating rating) {
     // save the progress of the current word
-    WordProgressStore.rate(state.current.word, rating);
+    WordProgressStore.rate(state.current, rating);
 
     emit(state.copyWith(
       index: state.index + 1,

@@ -4,6 +4,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:depi_final_project/data/models/chat_message.dart';
+
 enum Rating { again, hard, easy }
 
 class WordProgress {
@@ -78,21 +80,23 @@ class WordProgress {
       );
 }
 
-/// Saves progress per word (key = lowercase word).
+/// Review progress of every saved word, kept on the phone.
+/// Key: "language|word" (just "word" for words saved before the Vault was
+/// split by language), so the same word in two languages is two entries.
 abstract final class WordProgressStore {
   static final ValueNotifier<Map<String, WordProgress>> progress =
       ValueNotifier<Map<String, WordProgress>>({});
   static const _key = 'vault.progress';
-  static bool _loaded = false;
 
-  static String _id(String word) => word.toLowerCase();
+  static String keyOf(WordDefinition w) {
+    final word = w.word.toLowerCase();
+    return w.language.isEmpty ? word : '${w.language}|$word';
+  }
 
-  static WordProgress of(String word) =>
-      progress.value[_id(word)] ?? WordProgress.fresh();
+  static WordProgress of(WordDefinition w) =>
+      progress.value[keyOf(w)] ?? WordProgress.fresh();
 
   static Future<void> load() async {
-    if (_loaded) return;
-    _loaded = true;
     final prefs = await SharedPreferences.getInstance();
     final stored = prefs.getString(_key);
     if (stored == null) return;
@@ -113,14 +117,14 @@ abstract final class WordProgressStore {
     );
   }
 
-  static void rate(String word, Rating rating) {
-    final updated = of(word).after(rating);
-    progress.value = {...progress.value, _id(word): updated};
+  static void rate(WordDefinition w, Rating rating) {
+    final updated = of(w).after(rating);
+    progress.value = {...progress.value, keyOf(w): updated};
     _persist();
   }
 
-  static void remove(String word) {
-    progress.value = {...progress.value}..remove(_id(word));
+  static void remove(WordDefinition w) {
+    progress.value = {...progress.value}..remove(keyOf(w));
     _persist();
   }
 }

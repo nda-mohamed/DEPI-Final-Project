@@ -12,6 +12,8 @@
   "commonNext": "Next",
   "commonSkip": "Skip",
   "commonDone": "Done",
+  "commonComingSoon": "Coming soon",
+  "languageComingSoonMessage": "Lessons for this language are coming soon. You can learn Spanish, English or French now.",
   "commonClose": "Close",
   "commonRetry": "Retry",
   "commonLoading": "Loading…",

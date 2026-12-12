@@ -24,7 +24,7 @@ class VaultState extends Equatable {
   });
 
   WordProgress progressOf(WordDefinition w) =>
-      progress[w.word.toLowerCase()] ?? WordProgress.fresh();
+      progress[WordProgressStore.keyOf(w)] ?? WordProgress.fresh();
 
   int get total => words.length;
 

@@ -17,6 +17,7 @@ import 'core/routes/app_routes.dart';
 import 'data/learning/learning_language_cubit.dart';
 import 'data/progress/progress_store.dart';
 import 'data/saved_words.dart';
+import 'ui/home_screen/taps/vault_tap/data/word_progress.dart';
 import 'auth/firebase_options.dart';
 
 void main() async {
@@ -25,6 +26,7 @@ void main() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await SavedWords.load();
   await ProgressStore.load();
+  await WordProgressStore.load();
 
   try {
     await FirebaseAppCheck.instance.activate(

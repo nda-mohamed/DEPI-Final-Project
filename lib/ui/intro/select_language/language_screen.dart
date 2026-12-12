@@ -82,7 +82,17 @@ class _LanguageScreenState extends State<LanguageScreen> {
                     return LanguageOption(
                       language: lang,
                       selected: _selected?.code == lang.code,
-                      onTap: () => setState(() => _selected = lang),
+                      onTap: () {
+                        if (!lang.isAvailable) {
+                          ScaffoldMessenger.of(context)
+                            ..hideCurrentSnackBar()
+                            ..showSnackBar(SnackBar(
+                              content: Text('languageComingSoonMessage'.tr()),
+                            ));
+                          return;
+                        }
+                        setState(() => _selected = lang);
+                      },
                     );
                   },
                 ),

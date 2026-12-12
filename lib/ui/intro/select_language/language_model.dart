@@ -3,6 +3,12 @@ class Language {
   final String name;
 
   const Language({required this.code, required this.name});
+
+  /// Languages that have lessons (assets/data/es, en, fr). The others are
+  /// shown as "Coming soon" and can't be picked yet.
+  static const _available = {'ES', 'EN', 'FR'};
+
+  bool get isAvailable => _available.contains(code);
 }
 
 const allLanguages = <Language>[

@@ -21,6 +21,7 @@ class WordDefinition {
     required this.translation,
     required this.partOfSpeech,
     this.translationAr = '',
+    this.language = '',
   });
 
   final String word;
@@ -34,4 +35,35 @@ class WordDefinition {
   /// Empty when [translation] is already Arabic.
   final String translationAr;
   final String partOfSpeech;
+
+  /// Language of [word] (es / en / fr). Empty for words saved before the
+  /// Vault was split by language: those show in every language.
+  final String language;
+
+  WordDefinition withLanguage(String code) => WordDefinition(
+        word: word,
+        pronunciation: pronunciation,
+        translation: translation,
+        translationAr: translationAr,
+        partOfSpeech: partOfSpeech,
+        language: code,
+      );
+
+  Map<String, dynamic> toJson() => {
+        'word': word,
+        'pronunciation': pronunciation,
+        'translation': translation,
+        'translationAr': translationAr,
+        'partOfSpeech': partOfSpeech,
+        'language': language,
+      };
+
+  factory WordDefinition.fromJson(Map<String, dynamic> j) => WordDefinition(
+        word: j['word'] as String,
+        pronunciation: j['pronunciation'] as String? ?? '',
+        translation: j['translation'] as String? ?? '',
+        translationAr: j['translationAr'] as String? ?? '',
+        partOfSpeech: j['partOfSpeech'] as String? ?? '',
+        language: j['language'] as String? ?? '',
+      );
 }

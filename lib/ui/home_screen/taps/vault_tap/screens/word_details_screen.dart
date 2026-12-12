@@ -40,7 +40,7 @@ class WordDetailsScreen extends StatelessWidget {
                   icon: Icons.delete_outline,
                   onTap: () {
                     SavedWords.remove(word);
-                    WordProgressStore.remove(word.word);
+                    WordProgressStore.remove(word);
                     Navigator.pop(context);
                   },
                 ),

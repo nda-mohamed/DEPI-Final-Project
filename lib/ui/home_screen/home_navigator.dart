@@ -63,7 +63,7 @@ class _HomeNavigatorState extends State<HomeNavigator> {
     final screens = [
       LearnScreen(key: ValueKey('learn-$lang')),
       ChatTap(key: ValueKey('chats-$lang'), scenario: scenario, languageCode: lang),
-      const VocablaryVault(),
+      VocablaryVault(key: ValueKey('vault-$lang')),
       const ProfileTap(),
     ];
 

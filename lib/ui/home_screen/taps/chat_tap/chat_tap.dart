@@ -96,24 +96,6 @@ class _ChatTapState extends State<ChatTap> {
                       color: AppColor.primarytext,
                     ),
                   ),
-                  InkWell(
-                    onTap: () {},
-                    customBorder: const CircleBorder(),
-                    child: Container(
-                      width: 44,
-                      height: 44,
-                      decoration: BoxDecoration(
-                        color: AppColor.white,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: AppColor.secondary2),
-                      ),
-                      child: const Icon(
-                        Icons.search,
-                        size: 22,
-                        color: AppColor.primarytext,
-                      ),
-                    ),
-                  ),
                 ],
               ),
               const SizedBox(height: 20),
