@@ -33,7 +33,7 @@ class VaultStateCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'vaultStartConversation'.tr(),
+                      'vaultWordsSaved'.tr(),
                       style: TextStyle(
                         fontSize: 12,
                         color: AppColor.textOnDarkMuted,

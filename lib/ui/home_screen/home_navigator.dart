@@ -15,6 +15,10 @@ import '../../data/models/scenario.dart';
 class HomeNavigator extends StatefulWidget {
   const HomeNavigator({super.key});
 
+  /// The selected tab. Any screen can switch tabs with
+  /// `HomeNavigator.tabIndex.value = 0` (0 Learn, 1 Chats, 2 Vault, 3 Profile).
+  static final ValueNotifier<int> tabIndex = ValueNotifier<int>(0);
+
   @override
   State<HomeNavigator> createState() => _HomeNavigatorState();
 }
@@ -37,10 +41,22 @@ class _HomeNavigatorState extends State<HomeNavigator> {
       iconBg: Scenario.defaultBg,
       iconColor: AppColor.primary,
     );
+    HomeNavigator.tabIndex.value = 0; // a new Home always opens on Learn
+    HomeNavigator.tabIndex.addListener(_onTabChanged);
+  }
+
+  /// Another screen asked for a tab (e.g. the Vault's "start a conversation").
+  void _onTabChanged() {
+    final index = HomeNavigator.tabIndex.value;
+    if (index == currentIndex) return;
+    setState(() => currentIndex = index);
+    _controller.jumpTo(index);
+    _pageController.jumpToPage(index);
   }
 
   @override
   void dispose() {
+    HomeNavigator.tabIndex.removeListener(_onTabChanged);
     _pageController.dispose();
     _controller.dispose();
     super.dispose();
@@ -123,6 +139,7 @@ class _HomeNavigatorState extends State<HomeNavigator> {
           setState(() {
             currentIndex = index;
           });
+          HomeNavigator.tabIndex.value = index;
           _pageController.jumpToPage(index);
         },
         kIconSize: 24.0,
