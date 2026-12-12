@@ -21,6 +21,8 @@ abstract final class SavedWords {
             word: item['word'] as String,
             pronunciation: item['pronunciation'] as String,
             translation: item['translation'] as String,
+            // Words saved before the Arabic field existed don't have it.
+            translationAr: item['translationAr'] as String? ?? '',
             partOfSpeech: item['partOfSpeech'] as String,
           )));
     } on FormatException {
@@ -39,6 +41,7 @@ abstract final class SavedWords {
                   'word': item.word,
                   'pronunciation': item.pronunciation,
                   'translation': item.translation,
+                  'translationAr': item.translationAr,
                   'partOfSpeech': item.partOfSpeech,
                 })
             .toList()));

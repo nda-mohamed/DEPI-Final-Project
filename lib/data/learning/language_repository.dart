@@ -24,6 +24,7 @@ class DataRepository {
     return data.map((e) {
       final j = e as Map<String, dynamic>;
       return Scenario(
+        id: j['id'] as String?,
         title: j['title'] as String,
         city: j['city'] as String,
         minutes: j['minutes'] as int,
@@ -40,7 +41,11 @@ class DataRepository {
     }).toList();
   }
 
-  Future<List<ChatMessage>> cafeChat() async {
+  /// Ready-made opening messages for a scenario. Only the café scenario has
+  /// them (chat_cafe.json); every other scenario starts empty and the AI
+  /// tutor opens the conversation itself.
+  Future<List<ChatMessage>> openingChat(String? scenarioId) async {
+    if (scenarioId != 'cafe') return <ChatMessage>[];
     final data = await _load('chat_cafe');
     return data.map((e) {
       final j = e as Map<String, dynamic>;
@@ -60,6 +65,7 @@ class DataRepository {
           word: e['word'] as String,
           pronunciation: e['pronunciation'] as String,
           translation: e['translation'] as String,
+          translationAr: e['translationAr'] as String? ?? '',
           partOfSpeech: e['partOfSpeech'] as String,
         ),
     };

@@ -24,6 +24,18 @@ final class LogInFailure extends AuthState {
   LogInFailure(this.msg);
 }
 
+//////////////google/////////////////////////
+
+final class GoogleSignInLoading extends AuthState {}
+
+/// Google accounts are already verified, so this goes straight to Home.
+final class GoogleSignInSuccess extends AuthState {}
+
+final class GoogleSignInFailure extends AuthState {
+  final String msg;
+  GoogleSignInFailure(this.msg);
+}
+
 //////////////mail/////////////////////////
 
 final class EmailNotVerified extends AuthState {}

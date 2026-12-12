@@ -57,7 +57,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
       messages: widget.messages,
       scenario: widget.scenario,
       languageName: languageNameKey(_lang).replaceFirst('language', ''),
-      uiLanguageName: _t('Arabic', 'English'),
+      uiLanguageName: _t('Modern Standard Arabic (الفصحى, no dialect)', 'English'),
     );
   }
 

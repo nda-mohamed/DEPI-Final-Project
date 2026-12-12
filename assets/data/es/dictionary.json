@@ -3,918 +3,1071 @@
     "word": "hola",
     "pronunciation": "/OH-lah/",
     "translation": "hello",
+    "translationAr": "مرحبًا",
     "partOfSpeech": "interjection"
   },
   {
     "word": "bienvenida",
     "pronunciation": "/byen-veh-NEE-dah/",
     "translation": "welcome",
+    "translationAr": "أهلًا بكِ، مرحبًا",
     "partOfSpeech": "adjective · feminine"
   },
   {
     "word": "al",
     "pronunciation": "/al/",
     "translation": "to the, at the",
+    "translationAr": "إلى الـ، في الـ",
     "partOfSpeech": "contraction"
   },
   {
     "word": "a",
     "pronunciation": "/ah/",
     "translation": "to, at",
+    "translationAr": "إلى، في",
     "partOfSpeech": "preposition"
   },
   {
     "word": "café",
     "pronunciation": "/kah-FEH/",
     "translation": "coffee, café",
+    "translationAr": "قهوة، مقهى",
     "partOfSpeech": "noun · masculine"
   },
   {
     "word": "sol",
     "pronunciation": "/sol/",
     "translation": "sun",
+    "translationAr": "شمس",
     "partOfSpeech": "noun · masculine"
   },
   {
     "word": "qué",
     "pronunciation": "/keh/",
     "translation": "what",
+    "translationAr": "ماذا، ما",
     "partOfSpeech": "pronoun"
   },
   {
     "word": "que",
     "pronunciation": "/keh/",
     "translation": "that, which",
+    "translationAr": "أنّ، الذي",
     "partOfSpeech": "conjunction"
   },
   {
     "word": "te",
     "pronunciation": "/teh/",
     "translation": "you, to you",
+    "translationAr": "لك، إياك",
     "partOfSpeech": "pronoun"
   },
   {
     "word": "té",
     "pronunciation": "/teh/",
     "translation": "tea",
+    "translationAr": "شاي",
     "partOfSpeech": "noun · masculine"
   },
   {
     "word": "gustaría",
     "pronunciation": "/goos-tah-REE-ah/",
     "translation": "would like",
+    "translationAr": "أودّ، تودّ",
     "partOfSpeech": "verb · conditional"
   },
   {
     "word": "tomar",
     "pronunciation": "/toh-MAR/",
     "translation": "to take, to drink",
+    "translationAr": "يأخذ، يشرب",
     "partOfSpeech": "verb · infinitive"
   },
   {
     "word": "hoy",
     "pronunciation": "/oy/",
     "translation": "today",
+    "translationAr": "اليوم",
     "partOfSpeech": "adverb"
   },
   {
     "word": "quisiera",
     "pronunciation": "/kee-SYEH-rah/",
     "translation": "I would like",
+    "translationAr": "أودّ",
     "partOfSpeech": "verb · subjunctive"
   },
   {
     "word": "un",
     "pronunciation": "/oon/",
     "translation": "a, an",
+    "translationAr": "واحد (أداة نكرة)",
     "partOfSpeech": "article · masculine"
   },
   {
     "word": "una",
     "pronunciation": "/OO-nah/",
     "translation": "a, an",
+    "translationAr": "واحدة (أداة نكرة)",
     "partOfSpeech": "article · feminine"
   },
   {
     "word": "con",
     "pronunciation": "/kon/",
     "translation": "with",
+    "translationAr": "مع، بـ",
     "partOfSpeech": "preposition"
   },
   {
     "word": "leche",
     "pronunciation": "/LEH-cheh/",
     "translation": "milk",
+    "translationAr": "حليب",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "por",
     "pronunciation": "/por/",
     "translation": "for, by",
+    "translationAr": "من أجل، بواسطة",
     "partOfSpeech": "preposition"
   },
   {
     "word": "favor",
     "pronunciation": "/fah-VOR/",
     "translation": "favor",
+    "translationAr": "معروف (por favor = من فضلك)",
     "partOfSpeech": "noun · masculine"
   },
   {
     "word": "perfecto",
     "pronunciation": "/per-FEK-toh/",
     "translation": "perfect",
+    "translationAr": "ممتاز، رائع",
     "partOfSpeech": "adjective"
   },
   {
     "word": "lo",
     "pronunciation": "/loh/",
     "translation": "it, him",
+    "translationAr": "هو، إياه",
     "partOfSpeech": "pronoun"
   },
   {
     "word": "quieres",
     "pronunciation": "/KYEH-res/",
     "translation": "you want",
+    "translationAr": "تريد",
     "partOfSpeech": "verb · present"
   },
   {
     "word": "quiero",
     "pronunciation": "/KYEH-roh/",
     "translation": "I want",
+    "translationAr": "أريد",
     "partOfSpeech": "verb · present"
   },
   {
     "word": "grande",
     "pronunciation": "/GRAN-deh/",
     "translation": "large",
+    "translationAr": "كبير",
     "partOfSpeech": "adjective"
   },
   {
     "word": "pequeño",
     "pronunciation": "/peh-KEH-nyo/",
     "translation": "small",
+    "translationAr": "صغير",
     "partOfSpeech": "adjective · masculine"
   },
   {
     "word": "también",
     "pronunciation": "/tam-BYEN/",
     "translation": "also, too",
+    "translationAr": "أيضًا",
     "partOfSpeech": "adverb"
   },
   {
     "word": "hay",
     "pronunciation": "/eye/",
     "translation": "there is, there are",
+    "translationAr": "يوجد",
     "partOfSpeech": "verb · present"
   },
   {
     "word": "o",
     "pronunciation": "/oh/",
     "translation": "or",
+    "translationAr": "أو",
     "partOfSpeech": "conjunction"
   },
   {
     "word": "y",
     "pronunciation": "/ee/",
     "translation": "and",
+    "translationAr": "و",
     "partOfSpeech": "conjunction"
   },
   {
     "word": "el",
     "pronunciation": "/el/",
     "translation": "the",
+    "translationAr": "الـ (مذكر)",
     "partOfSpeech": "article · masculine"
   },
   {
     "word": "la",
     "pronunciation": "/lah/",
     "translation": "the",
+    "translationAr": "الـ (مؤنث)",
     "partOfSpeech": "article · feminine"
   },
   {
     "word": "los",
     "pronunciation": "/lohs/",
     "translation": "the",
+    "translationAr": "الـ (جمع مذكر)",
     "partOfSpeech": "article · masculine plural"
   },
   {
     "word": "las",
     "pronunciation": "/lahs/",
     "translation": "the",
+    "translationAr": "الـ (جمع مؤنث)",
     "partOfSpeech": "article · feminine plural"
   },
   {
     "word": "de",
     "pronunciation": "/deh/",
     "translation": "of, from",
+    "translationAr": "من، لـ",
     "partOfSpeech": "preposition"
   },
   {
     "word": "en",
     "pronunciation": "/en/",
     "translation": "in, on",
+    "translationAr": "في، على",
     "partOfSpeech": "preposition"
   },
   {
     "word": "es",
     "pronunciation": "/es/",
     "translation": "is",
+    "translationAr": "هو، يكون",
     "partOfSpeech": "verb · present"
   },
   {
     "word": "está",
     "pronunciation": "/es-TAH/",
     "translation": "is (located)",
+    "translationAr": "موجود، يكون",
     "partOfSpeech": "verb · present"
   },
   {
     "word": "no",
     "pronunciation": "/noh/",
     "translation": "no, not",
+    "translationAr": "لا",
     "partOfSpeech": "adverb"
   },
   {
     "word": "sí",
     "pronunciation": "/see/",
     "translation": "yes",
+    "translationAr": "نعم",
     "partOfSpeech": "adverb"
   },
   {
     "word": "me",
     "pronunciation": "/meh/",
     "translation": "me, to me",
+    "translationAr": "لي، إياي",
     "partOfSpeech": "pronoun"
   },
   {
     "word": "mi",
     "pronunciation": "/mee/",
     "translation": "my",
+    "translationAr": "ـي (ملكية)",
     "partOfSpeech": "possessive"
   },
   {
     "word": "mis",
     "pronunciation": "/mees/",
     "translation": "my",
+    "translationAr": "ـي (ملكية للجمع)",
     "partOfSpeech": "possessive · plural"
   },
   {
     "word": "tu",
     "pronunciation": "/too/",
     "translation": "your",
+    "translationAr": "ـك (ملكية)",
     "partOfSpeech": "possessive"
   },
   {
     "word": "su",
     "pronunciation": "/soo/",
     "translation": "his, her, your (formal)",
+    "translationAr": "ـه، ـها، ـك (صيغة الاحترام)",
     "partOfSpeech": "possessive"
   },
   {
     "word": "este",
     "pronunciation": "/ES-teh/",
     "translation": "this",
+    "translationAr": "هذا",
     "partOfSpeech": "pronoun · masculine"
   },
   {
     "word": "esto",
     "pronunciation": "/ES-toh/",
     "translation": "this",
+    "translationAr": "هذا",
     "partOfSpeech": "pronoun"
   },
   {
     "word": "para",
     "pronunciation": "/PAH-rah/",
     "translation": "for, in order to",
+    "translationAr": "لـ، من أجل",
     "partOfSpeech": "preposition"
   },
   {
     "word": "llevar",
     "pronunciation": "/yeh-VAR/",
     "translation": "to carry, to take away",
+    "translationAr": "يحمل، يأخذ معه",
     "partOfSpeech": "verb · infinitive"
   },
   {
     "word": "cuánto",
     "pronunciation": "/KWAN-toh/",
     "translation": "how much",
+    "translationAr": "كم",
     "partOfSpeech": "adverb"
   },
   {
     "word": "cuesta",
     "pronunciation": "/KWES-tah/",
     "translation": "it costs",
+    "translationAr": "يكلّف، سعره",
     "partOfSpeech": "verb · present"
   },
   {
     "word": "cuenta",
     "pronunciation": "/KWEN-tah/",
     "translation": "bill, account",
+    "translationAr": "الحساب، الفاتورة",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "pedir",
     "pronunciation": "/peh-DEER/",
     "translation": "to ask for, to order",
+    "translationAr": "يطلب",
     "partOfSpeech": "verb · infinitive"
   },
   {
     "word": "agua",
     "pronunciation": "/AH-gwah/",
     "translation": "water",
+    "translationAr": "ماء",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "pan",
     "pronunciation": "/pan/",
     "translation": "bread",
+    "translationAr": "خبز",
     "partOfSpeech": "noun · masculine"
   },
   {
     "word": "azúcar",
     "pronunciation": "/ah-SOO-kar/",
     "translation": "sugar",
+    "translationAr": "سكر",
     "partOfSpeech": "noun · masculine"
   },
   {
     "word": "mesa",
     "pronunciation": "/MEH-sah/",
     "translation": "table",
+    "translationAr": "طاولة",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "reservar",
     "pronunciation": "/reh-ser-VAR/",
     "translation": "to reserve, to book",
+    "translationAr": "يحجز",
     "partOfSpeech": "verb · infinitive"
   },
   {
     "word": "desayuno",
     "pronunciation": "/deh-sah-YOO-noh/",
     "translation": "breakfast",
+    "translationAr": "فطور",
     "partOfSpeech": "noun · masculine"
   },
   {
     "word": "bebida",
     "pronunciation": "/beh-BEE-dah/",
     "translation": "drink",
+    "translationAr": "مشروب",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "caliente",
     "pronunciation": "/kah-LYEN-teh/",
     "translation": "hot",
+    "translationAr": "ساخن",
     "partOfSpeech": "adjective"
   },
   {
     "word": "frío",
     "pronunciation": "/FREE-oh/",
     "translation": "cold",
+    "translationAr": "بارد",
     "partOfSpeech": "adjective · masculine"
   },
   {
     "word": "recién",
     "pronunciation": "/reh-SYEN/",
     "translation": "freshly, just",
+    "translationAr": "طازج، حديثًا",
     "partOfSpeech": "adverb"
   },
   {
     "word": "gracias",
     "pronunciation": "/GRAH-syahs/",
     "translation": "thank you",
+    "translationAr": "شكرًا",
     "partOfSpeech": "interjection"
   },
   {
     "word": "muchas",
     "pronunciation": "/MOO-chahs/",
     "translation": "many, a lot of",
+    "translationAr": "كثيرة",
     "partOfSpeech": "adjective · feminine plural"
   },
   {
     "word": "nada",
     "pronunciation": "/NAH-dah/",
     "translation": "nothing",
+    "translationAr": "لا شيء (de nada = عفوًا)",
     "partOfSpeech": "pronoun"
   },
   {
     "word": "muy",
     "pronunciation": "/mwee/",
     "translation": "very",
+    "translationAr": "جدًا",
     "partOfSpeech": "adverb"
   },
   {
     "word": "bien",
     "pronunciation": "/byen/",
     "translation": "well, good",
+    "translationAr": "جيد، بخير",
     "partOfSpeech": "adverb"
   },
   {
     "word": "puedes",
     "pronunciation": "/PWEH-des/",
     "translation": "you can",
+    "translationAr": "تستطيع",
     "partOfSpeech": "verb · present"
   },
   {
     "word": "puedo",
     "pronunciation": "/PWEH-doh/",
     "translation": "I can",
+    "translationAr": "أستطيع",
     "partOfSpeech": "verb · present"
   },
   {
     "word": "contarme",
     "pronunciation": "/kon-TAR-meh/",
     "translation": "to tell me",
+    "translationAr": "أن تخبرني",
     "partOfSpeech": "verb · infinitive"
   },
   {
     "word": "cuéntame",
     "pronunciation": "/KWEN-tah-meh/",
     "translation": "tell me",
+    "translationAr": "أخبرني",
     "partOfSpeech": "verb · imperative"
   },
   {
     "word": "poco",
     "pronunciation": "/POH-koh/",
     "translation": "little, a bit",
+    "translationAr": "قليل",
     "partOfSpeech": "adverb"
   },
   {
     "word": "más",
     "pronunciation": "/mas/",
     "translation": "more",
+    "translationAr": "أكثر",
     "partOfSpeech": "adverb"
   },
   {
     "word": "alegra",
     "pronunciation": "/ah-LEH-grah/",
     "translation": "makes happy",
+    "translationAr": "يُسعد",
     "partOfSpeech": "verb · present"
   },
   {
     "word": "practicar",
     "pronunciation": "/prak-tee-KAR/",
     "translation": "to practice",
+    "translationAr": "يتدرّب، يمارس",
     "partOfSpeech": "verb · infinitive"
   },
   {
     "word": "contigo",
     "pronunciation": "/kon-TEE-goh/",
     "translation": "with you",
+    "translationAr": "معك",
     "partOfSpeech": "pronoun"
   },
   {
     "word": "hacer",
     "pronunciation": "/ah-SER/",
     "translation": "to do, to make",
+    "translationAr": "يفعل، يصنع",
     "partOfSpeech": "verb · infinitive"
   },
   {
     "word": "hasta",
     "pronunciation": "/AS-tah/",
     "translation": "until",
+    "translationAr": "حتى",
     "partOfSpeech": "preposition"
   },
   {
     "word": "luego",
     "pronunciation": "/LWEH-goh/",
     "translation": "later",
+    "translationAr": "لاحقًا",
     "partOfSpeech": "adverb"
   },
   {
     "word": "tengas",
     "pronunciation": "/TEN-gahs/",
     "translation": "you have",
+    "translationAr": "أن يكون لديك",
     "partOfSpeech": "verb · subjunctive"
   },
   {
     "word": "tengo",
     "pronunciation": "/TEN-goh/",
     "translation": "I have",
+    "translationAr": "لديّ",
     "partOfSpeech": "verb · present"
   },
   {
     "word": "tiene",
     "pronunciation": "/TYEH-neh/",
     "translation": "you have, he has",
+    "translationAr": "لديه، لديك",
     "partOfSpeech": "verb · present"
   },
   {
     "word": "buen",
     "pronunciation": "/bwen/",
     "translation": "good",
+    "translationAr": "جيد",
     "partOfSpeech": "adjective · short form"
   },
   {
     "word": "buenos",
     "pronunciation": "/BWEH-nohs/",
     "translation": "good",
+    "translationAr": "جيدون، طيبون",
     "partOfSpeech": "adjective · masculine plural"
   },
   {
     "word": "buenas",
     "pronunciation": "/BWEH-nahs/",
     "translation": "good",
+    "translationAr": "جيدات، طيبات",
     "partOfSpeech": "adjective · feminine plural"
   },
   {
     "word": "día",
     "pronunciation": "/DEE-ah/",
     "translation": "day",
+    "translationAr": "يوم",
     "partOfSpeech": "noun · masculine"
   },
   {
     "word": "días",
     "pronunciation": "/DEE-ahs/",
     "translation": "days",
+    "translationAr": "أيام",
     "partOfSpeech": "noun · masculine plural"
   },
   {
     "word": "tardes",
     "pronunciation": "/TAR-des/",
     "translation": "afternoon",
+    "translationAr": "بعد الظهر، مساء",
     "partOfSpeech": "noun · feminine plural"
   },
   {
     "word": "noche",
     "pronunciation": "/NOH-cheh/",
     "translation": "night",
+    "translationAr": "ليل، ليلة",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "noches",
     "pronunciation": "/NOH-ches/",
     "translation": "nights",
+    "translationAr": "ليالٍ",
     "partOfSpeech": "noun · feminine plural"
   },
   {
     "word": "sobre",
     "pronunciation": "/SOH-breh/",
     "translation": "about, on",
+    "translationAr": "عن، على",
     "partOfSpeech": "preposition"
   },
   {
     "word": "fin",
     "pronunciation": "/feen/",
     "translation": "end",
+    "translationAr": "نهاية",
     "partOfSpeech": "noun · masculine"
   },
   {
     "word": "semana",
     "pronunciation": "/seh-MAH-nah/",
     "translation": "week",
+    "translationAr": "أسبوع",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "aquí",
     "pronunciation": "/ah-KEE/",
     "translation": "here",
+    "translationAr": "هنا",
     "partOfSpeech": "adverb"
   },
   {
     "word": "algo",
     "pronunciation": "/AL-goh/",
     "translation": "something",
+    "translationAr": "شيء ما",
     "partOfSpeech": "pronoun"
   },
   {
     "word": "habitación",
     "pronunciation": "/ah-bee-tah-SYON/",
     "translation": "room",
+    "translationAr": "غرفة",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "llave",
     "pronunciation": "/YAH-veh/",
     "translation": "key",
+    "translationAr": "مفتاح",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "reserva",
     "pronunciation": "/reh-SER-vah/",
     "translation": "reservation",
+    "translationAr": "حجز",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "nombre",
     "pronunciation": "/NOM-breh/",
     "translation": "name",
+    "translationAr": "اسم",
     "partOfSpeech": "noun · masculine"
   },
   {
     "word": "pasaporte",
     "pronunciation": "/pah-sah-POR-teh/",
     "translation": "passport",
+    "translationAr": "جواز سفر",
     "partOfSpeech": "noun · masculine"
   },
   {
     "word": "piso",
     "pronunciation": "/PEE-soh/",
     "translation": "floor",
+    "translationAr": "طابق",
     "partOfSpeech": "noun · masculine"
   },
   {
     "word": "tercer",
     "pronunciation": "/ter-SER/",
     "translation": "third",
+    "translationAr": "الثالث",
     "partOfSpeech": "adjective"
   },
   {
     "word": "ascensor",
     "pronunciation": "/ah-sen-SOR/",
     "translation": "elevator",
+    "translationAr": "مصعد",
     "partOfSpeech": "noun · masculine"
   },
   {
     "word": "equipaje",
     "pronunciation": "/eh-kee-PAH-heh/",
     "translation": "luggage",
+    "translationAr": "أمتعة",
     "partOfSpeech": "noun · masculine"
   },
   {
     "word": "hora",
     "pronunciation": "/OH-rah/",
     "translation": "hour, time",
+    "translationAr": "ساعة، وقت",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "horas",
     "pronunciation": "/OH-rahs/",
     "translation": "hours",
+    "translationAr": "ساعات",
     "partOfSpeech": "noun · feminine plural"
   },
   {
     "word": "dónde",
     "pronunciation": "/DON-deh/",
     "translation": "where",
+    "translationAr": "أين",
     "partOfSpeech": "adverb"
   },
   {
     "word": "calle",
     "pronunciation": "/KAH-yeh/",
     "translation": "street",
+    "translationAr": "شارع",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "derecha",
     "pronunciation": "/deh-REH-chah/",
     "translation": "right",
+    "translationAr": "يمين",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "izquierda",
     "pronunciation": "/ees-KYER-dah/",
     "translation": "left",
+    "translationAr": "يسار",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "recto",
     "pronunciation": "/REK-toh/",
     "translation": "straight",
+    "translationAr": "مستقيم",
     "partOfSpeech": "adjective"
   },
   {
     "word": "todo",
     "pronunciation": "/TOH-doh/",
     "translation": "all, everything",
+    "translationAr": "كل، كل شيء",
     "partOfSpeech": "pronoun"
   },
   {
     "word": "cerca",
     "pronunciation": "/SER-kah/",
     "translation": "near",
+    "translationAr": "قريب",
     "partOfSpeech": "adverb"
   },
   {
     "word": "lejos",
     "pronunciation": "/LEH-hohs/",
     "translation": "far",
+    "translationAr": "بعيد",
     "partOfSpeech": "adverb"
   },
   {
     "word": "esquina",
     "pronunciation": "/es-KEE-nah/",
     "translation": "corner",
+    "translationAr": "زاوية",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "girar",
     "pronunciation": "/hee-RAR/",
     "translation": "to turn",
+    "translationAr": "يدور، ينعطف",
     "partOfSpeech": "verb · infinitive"
   },
   {
     "word": "estación",
     "pronunciation": "/es-tah-SYON/",
     "translation": "station",
+    "translationAr": "محطة",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "plaza",
     "pronunciation": "/PLAH-sah/",
     "translation": "square",
+    "translationAr": "ميدان",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "perdone",
     "pronunciation": "/per-DOH-neh/",
     "translation": "excuse me",
+    "translationAr": "عذرًا، من فضلك",
     "partOfSpeech": "verb · imperative"
   },
   {
     "word": "baño",
     "pronunciation": "/BAH-nyoh/",
     "translation": "bathroom",
+    "translationAr": "حمّام",
     "partOfSpeech": "noun · masculine"
   },
   {
     "word": "trabajo",
     "pronunciation": "/trah-BAH-hoh/",
     "translation": "job, work",
+    "translationAr": "عمل، وظيفة",
     "partOfSpeech": "noun · masculine"
   },
   {
     "word": "trabajar",
     "pronunciation": "/trah-bah-HAR/",
     "translation": "to work",
+    "translationAr": "يعمل",
     "partOfSpeech": "verb · infinitive"
   },
   {
     "word": "experiencia",
     "pronunciation": "/ek-speh-RYEN-syah/",
     "translation": "experience",
+    "translationAr": "خبرة",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "empresa",
     "pronunciation": "/em-PREH-sah/",
     "translation": "company",
+    "translationAr": "شركة",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "entrevista",
     "pronunciation": "/en-treh-VEES-tah/",
     "translation": "interview",
+    "translationAr": "مقابلة",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "equipo",
     "pronunciation": "/eh-KEE-poh/",
     "translation": "team",
+    "translationAr": "فريق",
     "partOfSpeech": "noun · masculine"
   },
   {
     "word": "sueldo",
     "pronunciation": "/SWEL-doh/",
     "translation": "salary",
+    "translationAr": "راتب",
     "partOfSpeech": "noun · masculine"
   },
   {
     "word": "porque",
     "pronunciation": "/POR-keh/",
     "translation": "because",
+    "translationAr": "لأن",
     "partOfSpeech": "conjunction"
   },
   {
     "word": "farmacia",
     "pronunciation": "/far-MAH-syah/",
     "translation": "pharmacy",
+    "translationAr": "صيدلية",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "medicina",
     "pronunciation": "/meh-dee-SEE-nah/",
     "translation": "medicine",
+    "translationAr": "دواء",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "pastilla",
     "pronunciation": "/pas-TEE-yah/",
     "translation": "pill",
+    "translationAr": "قرص دواء",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "dolor",
     "pronunciation": "/doh-LOR/",
     "translation": "pain",
+    "translationAr": "ألم",
     "partOfSpeech": "noun · masculine"
   },
   {
     "word": "duele",
     "pronunciation": "/DWEH-leh/",
     "translation": "it hurts",
+    "translationAr": "يؤلم",
     "partOfSpeech": "verb · present"
   },
   {
     "word": "cabeza",
     "pronunciation": "/kah-BEH-sah/",
     "translation": "head",
+    "translationAr": "رأس",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "receta",
     "pronunciation": "/reh-SEH-tah/",
     "translation": "prescription",
+    "translationAr": "وصفة طبية",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "cada",
     "pronunciation": "/KAH-dah/",
     "translation": "each, every",
+    "translationAr": "كل",
     "partOfSpeech": "adjective"
   },
   {
     "word": "ocho",
     "pronunciation": "/OH-choh/",
     "translation": "eight",
+    "translationAr": "ثمانية",
     "partOfSpeech": "number"
   },
   {
     "word": "tome",
     "pronunciation": "/TOH-meh/",
     "translation": "take",
+    "translationAr": "خُذ",
     "partOfSpeech": "verb · imperative"
   },
   {
     "word": "fiebre",
     "pronunciation": "/FYEH-breh/",
     "translation": "fever",
+    "translationAr": "حُمّى",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "tos",
     "pronunciation": "/tos/",
     "translation": "cough",
+    "translationAr": "سعال",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "ropa",
     "pronunciation": "/ROH-pah/",
     "translation": "clothes",
+    "translationAr": "ملابس",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "camiseta",
     "pronunciation": "/kah-mee-SEH-tah/",
     "translation": "t-shirt",
+    "translationAr": "قميص قطني",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "pantalones",
     "pronunciation": "/pan-tah-LOH-nes/",
     "translation": "trousers",
+    "translationAr": "سروال، بنطال",
     "partOfSpeech": "noun · masculine plural"
   },
   {
     "word": "talla",
     "pronunciation": "/TAH-yah/",
     "translation": "size",
+    "translationAr": "مقاس، قياس",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "probarme",
     "pronunciation": "/proh-BAR-meh/",
     "translation": "to try on",
+    "translationAr": "أن أجرّب (الملابس)",
     "partOfSpeech": "verb · infinitive"
   },
   {
     "word": "barato",
     "pronunciation": "/bah-RAH-toh/",
     "translation": "cheap",
+    "translationAr": "رخيص",
     "partOfSpeech": "adjective · masculine"
   },
   {
     "word": "caro",
     "pronunciation": "/KAH-roh/",
     "translation": "expensive",
+    "translationAr": "غالٍ",
     "partOfSpeech": "adjective · masculine"
   },
   {
     "word": "precio",
     "pronunciation": "/PREH-syoh/",
     "translation": "price",
+    "translationAr": "سعر",
     "partOfSpeech": "noun · masculine"
   },
   {
     "word": "tienda",
     "pronunciation": "/TYEN-dah/",
     "translation": "shop",
+    "translationAr": "متجر",
     "partOfSpeech": "noun · feminine"
   },
   {
     "word": "comprar",
     "pronunciation": "/kom-PRAR/",
     "translation": "to buy",
+    "translationAr": "يشتري",
     "partOfSpeech": "verb · infinitive"
   },
   {
     "word": "zapatos",
     "pronunciation": "/sah-PAH-tohs/",
     "translation": "shoes",
+    "translationAr": "حذاء",
     "partOfSpeech": "noun · masculine plural"
   },
   {
     "word": "color",
     "pronunciation": "/koh-LOR/",
     "translation": "color",
+    "translationAr": "لون",
     "partOfSpeech": "noun · masculine"
   }
 ]

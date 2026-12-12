@@ -20,10 +20,18 @@ class WordDefinition {
     required this.pronunciation,
     required this.translation,
     required this.partOfSpeech,
+    this.translationAr = '',
   });
 
   final String word;
   final String pronunciation;
+
+  /// Main translation: English for Spanish/French words,
+  /// Arabic for English words.
   final String translation;
+
+  /// Arabic translation shown under the English one (Spanish/French words).
+  /// Empty when [translation] is already Arabic.
+  final String translationAr;
   final String partOfSpeech;
 }

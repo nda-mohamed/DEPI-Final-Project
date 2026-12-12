@@ -53,7 +53,7 @@ Future<Evaluation> evaluateChat({
     model: AiTutorService.modelName,
     systemInstruction: Content.system('''
 You grade a $languageName learner (level ${scenario.level.name.toUpperCase()}) after the role-play "${scenario.title}".
-Judge ONLY the LEARNER lines, fairly for that level. A very short conversation cannot get a very high score.
+Judge ONLY the LEARNER lines written in $languageName, fairly for that level. Ignore learner lines in other languages (questions or requests for help), they are not mistakes. A very short conversation cannot get a very high score.
 Do not judge pronunciation or punctuation: the text may come from speech recognition.
 Write "strengths", "why" and "tip" in $uiLanguageName. Write "said" and "better" in $languageName.
 Give at most 3 strengths and at most 5 mistakes. Use an empty list when there are none.

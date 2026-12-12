@@ -1,5 +1,6 @@
 [
   {
+    "id": "cafe",
     "title": "Ordering at a café",
     "city": "Madrid",
     "minutes": 5,
@@ -23,6 +24,7 @@
     ]
   },
   {
+    "id": "hotel",
     "title": "Checking into a hotel",
     "city": "Barcelona",
     "minutes": 7,
@@ -46,6 +48,7 @@
     ]
   },
   {
+    "id": "directions",
     "title": "Asking for directions",
     "city": "Sevilla",
     "minutes": 6,
@@ -68,6 +71,7 @@
     ]
   },
   {
+    "id": "interview",
     "title": "Job interview",
     "city": "Mexico City",
     "minutes": 12,
@@ -90,6 +94,7 @@
     ]
   },
   {
+    "id": "pharmacy",
     "title": "At the pharmacy",
     "city": "Bogotá",
     "minutes": 8,
@@ -112,6 +117,7 @@
     ]
   },
   {
+    "id": "shopping",
     "title": "Shopping for clothes",
     "city": "Madrid",
     "minutes": 8,

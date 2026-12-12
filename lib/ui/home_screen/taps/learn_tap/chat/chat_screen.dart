@@ -3,6 +3,7 @@ import 'package:depi_final_project/core/widgets/tutor_avatar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:depi_final_project/data/models/chat_message.dart';
 import 'package:depi_final_project/data/models/scenario.dart';
+import 'package:depi_final_project/data/progress/progress_store.dart';
 import 'package:depi_final_project/data/saved_words.dart';
 import 'package:depi_final_project/ui/home_screen/taps/learn_tap/results/results_screen.dart';
 import 'package:depi_final_project/ui/home_screen/taps/learn_tap/voice_call/voice_call_screen.dart';
@@ -13,6 +14,7 @@ import 'package:depi_final_project/core/app_spacing/app_spacing.dart';
 import 'package:depi_final_project/core/theme/app_text_styles.dart';
 import '../../../../../data/models/chat_history.dart';
 import '../../../../../data/firebase_ai/ai_tutor_service.dart';
+import '../../../../../data/firebase_ai/word_translator.dart';
 import '../../../../../data/learning/language_repository.dart';
 import '../../../../../data/learning/learning_language.dart';
 import '../../../../../data/learning/learning_language_cubit.dart';
@@ -34,6 +36,12 @@ class ChatScreen extends StatefulWidget {
 
 class _ChatScreenState extends State<ChatScreen> {
   WordDefinition? _selected;
+  bool _translating = false; // the AI is translating the selected word
+  // For the practice history: the chat counts once the learner says
+  // something new (written here or spoken in a call opened from here).
+  final DateTime _startedAt = DateTime.now();
+  int _userMessagesAtStart = 0;
+  int _wordRequest = 0; // ignores late answers for a word no longer shown
   final _scrollController = ScrollController();
   List<ChatMessage> _messages = [];
   Map<String, WordDefinition> _dictionary = {};
@@ -60,15 +68,20 @@ class _ChatScreenState extends State<ChatScreen> {
   @override
   void dispose() {
     ChatHistory.changes.removeListener(_refresh);
+    _recordPractice();
     _scrollController.dispose();
     super.dispose();
   }
 
   Future<void> _load() async {
     final repo = DataRepository(_lang);
+    final chat = await repo.openingChat(widget.scenario.id);
     final dict = await repo.dictionary();
     if (!mounted) return;
-    final saved = List<ChatMessage>.of(widget.record?.messages ?? const []);
+    // A saved chat continues where it stopped; a new one starts with the
+    // scenario's scripted opening (café) or a greeting from the tutor.
+    final saved = List<ChatMessage>.of(widget.record?.messages ?? chat);
+    _userMessagesAtStart = _userMessageCount(saved);
     _createTutor(saved);
     setState(() {
       _messages = saved;
@@ -76,13 +89,62 @@ class _ChatScreenState extends State<ChatScreen> {
       _loading = false;
     });
     _scrollDown();
+    if (_messages.isEmpty) await _tutorOpens();
+  }
+
+  int _userMessageCount(List<ChatMessage> list) =>
+      list.where((m) => m.type == MessageType.user).length;
+
+  /// The tutor says the first line of a new chat.
+  Future<void> _tutorOpens() async {
+    setState(() {
+      _busy = true;
+      _messages.add(const ChatMessage(type: MessageType.tutor, text: '…'));
+    });
+    String text;
+    try {
+      if (_tutor == null) throw StateError('AI tutor not available');
+      text = (await _tutor!.start()).reply;
+    } catch (_) {
+      text = _fallbackGreeting[_lang] ?? _fallbackGreeting['es']!;
+    }
+    _messages[_messages.length - 1] =
+        ChatMessage(type: MessageType.tutor, text: text);
+    _busy = false;
+    if (mounted) {
+      setState(() {});
+      _scrollDown();
+    }
+  }
+
+  static const _fallbackGreeting = {
+    'es': '¡Hola! ¿Qué te gustaría hacer hoy?',
+    'en': 'Hello! What would you like to do today?',
+    'fr': "Bonjour ! Que voudrais-tu faire aujourd'hui ?",
+  };
+
+  /// Saves this chat to the practice history (XP, streak, weekly chart)
+  /// if the learner said something new in it.
+  void _recordPractice() {
+    if (_userMessageCount(_messages) <= _userMessagesAtStart) return;
+    ProgressStore.record(PracticeSession(
+      date: DateTime.now(),
+      language: _lang,
+      scenarioId: widget.scenario.id,
+      scenarioTitle: widget.scenario.title,
+      xp: widget.scenario.xp,
+      seconds: DateTime.now().difference(_startedAt).inSeconds,
+    ));
   }
 
   void _createTutor(List<ChatMessage> history) {
     try {
       _tutor = AiTutorService(
         languageName: languageNameKey(_lang).replaceFirst('language', ''),
-        uiLanguageName: context.locale.languageCode == 'ar' ? 'Arabic' : 'English',
+        // Tips in Fusha, not a dialect, when the app is in Arabic.
+        uiLanguageName: context.locale.languageCode == 'ar'
+            ? 'Modern Standard Arabic (الفصحى, no dialect)'
+            : 'English',
         tutorName: tutorNameFor(_lang),
         scenario: widget.scenario,
         openingMessages: history,
@@ -194,21 +256,76 @@ class _ChatScreenState extends State<ChatScreen> {
     return generic[_lang]!;
   }
 
-  void _onWordTap(String raw) {
+  /// Arabic letters: a dictionary entry written in Arabic can be shown as is.
+  static final _arabic = RegExp(r'[؀-ۿ]');
+
+  Future<void> _onWordTap(String raw, String sentence) async {
     // Keep apostrophes so words like I'd / j'ai / aujourd'hui are found.
     final key = raw
         .toLowerCase()
         .replaceAll(RegExp(r"[^\p{L}']", unicode: true), '')
         .replaceAll(RegExp(r"^'+|'+$"), '');
-    if (key.isEmpty) return;
+    // Arabic words (the tutor's explanations) need no translation.
+    if (key.isEmpty || _arabic.hasMatch(key)) return;
+
+    final local = _dictionary[key];
+    // The local dictionary already has the Arabic meaning (English words are
+    // translated straight to Arabic; Spanish/French have translationAr):
+    // no AI needed.
+    if (local != null &&
+        (local.translationAr.isNotEmpty || _arabic.hasMatch(local.translation))) {
+      setState(() {
+        _selected = local;
+        _translating = false;
+      });
+      return;
+    }
+
+    // Otherwise ask the AI (English + Arabic for Spanish/French words).
+    final request = ++_wordRequest;
     setState(() {
-      _selected = _dictionary[key] ??
+      _selected = WordDefinition(
+        word: key,
+        pronunciation: local?.pronunciation ?? '',
+        translation: '',
+        partOfSpeech: '',
+      );
+      _translating = true;
+    });
+
+    WordDefinition result;
+    try {
+      result = await WordTranslator.instance.translate(
+        word: key,
+        sentence: sentence,
+        languageCode: _lang,
+        languageName: languageNameKey(_lang).replaceFirst('language', ''),
+      );
+      if (result.pronunciation.isEmpty && local != null) {
+        result = WordDefinition(
+          word: result.word,
+          pronunciation: local.pronunciation,
+          translation: result.translation,
+          translationAr: result.translationAr,
+          partOfSpeech: result.partOfSpeech,
+        );
+      }
+    } catch (_) {
+      // Offline or AI unavailable: show what the local dictionary has.
+      result = local ??
           WordDefinition(
             word: key,
             pronunciation: '',
             translation: 'chatNoTranslation'.tr(),
-            partOfSpeech: 'word',
+            partOfSpeech: '',
           );
+    }
+
+    // Ignore the answer if the user closed the card or tapped another word.
+    if (!mounted || request != _wordRequest || _selected == null) return;
+    setState(() {
+      _selected = result;
+      _translating = false;
     });
   }
 
@@ -257,7 +374,10 @@ class _ChatScreenState extends State<ChatScreen> {
                         ),
                         const SizedBox(height: AppSpacing.lg),
                         for (final m in _messages) ...[
-                          MessageBubble(message: m, onWordTap: _onWordTap),
+                          MessageBubble(
+                            message: m,
+                            onWordTap: (w) => _onWordTap(w, m.text),
+                          ),
                           const SizedBox(height: AppSpacing.md),
                         ],
                       ],
@@ -270,6 +390,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       bottom: AppSpacing.sm,
                       child: WordPopup(
                         definition: _selected!,
+                        loading: _translating,
                         onClose: () => setState(() => _selected = null),
                         onSave: () {
                           SavedWords.save(_selected!);

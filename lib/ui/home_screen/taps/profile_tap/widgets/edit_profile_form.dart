@@ -5,10 +5,14 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../../../../../auth/auth_cubit/auth_cubit.dart';
 import '../../../../../auth/auth_cubit/auth_state.dart';
 import '../../../../../auth/screens/change_password_screen.dart';
 import '../../../../../core/app_color/app_color.dart';
+import '../../../../../data/learning/learning_language.dart';
+import '../../../../../data/learning/learning_language_cubit.dart';
+import 'profile_header.dart';
 import 'dialog/delete_account_dialog.dart';
 import 'dialog/edit_profile_dialog.dart';
 import 'dialog/language_picker_dialog.dart';
@@ -21,45 +25,88 @@ class EditProfileForm extends StatefulWidget {
 }
 
 class _EditProfileFormState extends State<EditProfileForm> {
-  /////////////////////////////////////////////////////////////////
-  String _nativeLanguage = 'English';
-  String _learningLanguage = 'Spanish · B1';
+  /// Languages that have lessons in assets/data (es / en / fr).
+  static const List<String> _learningCodes = ['es', 'en', 'fr'];
 
-  static const List<String> _nativeLanguages = [
-    'Arabic',
-    'English',
-    'Spanish',
-    'French',
-    'German',
-    'Italian',
-  ];
+  /// Saves the new learning language. Learn, Chats and the Vault reload
+  /// with it (HomeNavigator listens to LearningLanguageCubit).
+  Future<void> _pickLearningLanguage(String currentCode) async {
+    // The dialog works with names, so map each name back to its code.
+    final byName = {
+      for (final code in _learningCodes) languageNameKey(code).tr(): code,
+    };
+    final currentName = languageNameKey(currentCode).tr();
 
-  static const List<String> _learningLanguages = [
-    'Spanish · A1',
-    'Spanish · B1',
-    'English · B1',
-    'English · B2',
-    'French · A2',
-    'German · A1',
-  ];
-
-  Future<void> _pickLanguage({
-    required String title,
-    required String currentValue,
-    required List<String> options,
-    required ValueChanged<String> onSelected,
-  }) async {
     final selected = await showLanguagePickerDialog(
       context: context,
-      title: title,
-      currentValue: currentValue,
-      languages: options,
+      title: 'profileLearning'.tr(),
+      currentValue: currentName,
+      languages: byName.keys.toList(),
     );
 
-    if (!mounted || selected == null || selected == currentValue) return;
-    setState(() => onSelected(selected));
+    if (!mounted || selected == null || selected == currentName) return;
+    final code = byName[selected];
+    if (code != null) await context.read<LearningLanguageCubit>().select(code);
   }
-  ///////////////////////////////////////////////////////////////////
+
+  /// Asks first, then signs out and opens Login with nothing behind it.
+  Future<void> _confirmLogout(BuildContext context, AuthCubit cubit) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      // Same look as the app's other dialogs.
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: AppColor.background,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(25),
+          side: const BorderSide(color: AppColor.secondary2, width: 1),
+        ),
+        title: Text(
+          'commonLogout'.tr(),
+          style: GoogleFonts.bricolageGrotesque(
+            color: AppColor.primarytext,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        content: Text(
+          'profileLogoutConfirm'.tr(),
+          style: const TextStyle(color: AppColor.gray1, fontSize: 15),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(
+              'commonCancel'.tr(),
+              style: const TextStyle(
+                color: AppColor.gray1,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColor.primary,
+              foregroundColor: AppColor.white,
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
+            ),
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text('commonLogout'.tr()),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+
+    await cubit.logOut();
+    if (!context.mounted) return;
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (_) => const LoginScreen()),
+      (route) => false,
+    );
+  }
 
   void _showSnack(
     BuildContext context,
@@ -145,16 +192,8 @@ class _EditProfileFormState extends State<EditProfileForm> {
             builder: (context, snapshot) {
               final user = snapshot.data ?? FirebaseAuth.instance.currentUser;
 
-              final displayName =
-                  (user?.displayName != null &&
-                      user!.displayName!.trim().isNotEmpty)
-                  ? user.displayName!.trim()
-                  : 'Lucía Romero';
-
-              final displayEmail =
-                  (user?.email != null && user!.email!.trim().isNotEmpty)
-                  ? user.email!.trim()
-                  : 'lucia@mail.com';
+              final displayName = profileDisplayName(user);
+              final displayEmail = user?.email?.trim() ?? '';
 
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -190,32 +229,13 @@ class _EditProfileFormState extends State<EditProfileForm> {
                     ),
                   ),
                   const SizedBox(height: 10),
-                  ////////////////////////////////////////////////
-                  ProfileField(
-                    icon: Icons.language,
-                    label: 'profileNativeLanguage'.tr(),
-                    value: _nativeLanguage,
-                    hasArrow: true,
-                    onTap: () => _pickLanguage(
-                      title: 'profileNativeLanguage'.tr(),
-                      currentValue: _nativeLanguage,
-                      options: _nativeLanguages,
-                      onSelected: (val) => _nativeLanguage = val,
-                    ),
-                  ),
-                  ////////////////////////////////////////////////
-                  const SizedBox(height: 10),
-                  ////////////////////////////////////////////////
-                  ProfileField(
-                    icon: Icons.translate,
-                    label: 'profileLearning'.tr(),
-                    value: _learningLanguage,
-                    hasArrow: true,
-                    onTap: () => _pickLanguage(
-                      title: 'profileLearning'.tr(),
-                      currentValue: _learningLanguage,
-                      options: _learningLanguages,
-                      onSelected: (val) => _learningLanguage = val,
+                  BlocBuilder<LearningLanguageCubit, String>(
+                    builder: (context, learningCode) => ProfileField(
+                      icon: Icons.translate,
+                      label: 'profileLearning'.tr(),
+                      value: languageNameKey(learningCode).tr(),
+                      hasArrow: true,
+                      onTap: () => _pickLearningLanguage(learningCode),
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -246,6 +266,18 @@ class _EditProfileFormState extends State<EditProfileForm> {
                       icon: Icons.lock_outline,
                       label: '',
                       value: 'profileChangePassword'.tr(),
+                      hasArrow: true,
+                      compact: true,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  // Log out: signs out of Firebase and Google, back to Login.
+                  GestureDetector(
+                    onTap: isUpdating ? null : () => _confirmLogout(context, cubit),
+                    child: ProfileField(
+                      icon: Icons.logout_rounded,
+                      label: '',
+                      value: 'commonLogout'.tr(),
                       hasArrow: true,
                       compact: true,
                     ),

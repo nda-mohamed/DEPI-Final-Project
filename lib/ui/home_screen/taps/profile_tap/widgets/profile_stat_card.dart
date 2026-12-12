@@ -50,22 +50,65 @@ class AchievementBadge extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.color,
+    this.earned = true,
+    this.onTap,
   });
   final IconData icon;
   final String label;
   final Color color;
 
+  /// Not earned yet: shown in gray with a small lock.
+  final bool earned;
+  final VoidCallback? onTap;
+
   @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      Container(
-        width: 52,
-        height: 52,
-        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-        child: Icon(icon, color: AppColor.green3),
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: onTap,
+    behavior: HitTestBehavior.opaque,
+    child: SizedBox(
+      width: 72,
+      child: Column(
+        children: [
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Container(
+                width: 52,
+                height: 52,
+                decoration: BoxDecoration(
+                  color: earned ? color : AppColor.secondary2,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  icon,
+                  color: earned ? AppColor.green3 : AppColor.gray1,
+                ),
+              ),
+              if (!earned)
+                const PositionedDirectional(
+                  end: -2,
+                  bottom: -2,
+                  child: CircleAvatar(
+                    radius: 10,
+                    backgroundColor: AppColor.white,
+                    child: Icon(Icons.lock_rounded, size: 12, color: AppColor.gray1),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            style: TextStyle(
+              fontSize: 11,
+              color: earned ? AppColor.primarytext : AppColor.gray1,
+              fontWeight: earned ? FontWeight.w700 : FontWeight.w400,
+            ),
+          ),
+        ],
       ),
-      const SizedBox(height: 6),
-      Text(label, style: const TextStyle(fontSize: 11, color: AppColor.gray1)),
-    ],
+    ),
   );
 }

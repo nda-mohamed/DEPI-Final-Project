@@ -5,10 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../widgets/custom_button.dart';
 import '../widgets/custom_field.dart';
+import '../widgets/google_button.dart';
 import '../widgets/header_auth.dart';
 import '../widgets/password_field.dart';
 import '../auth_cubit/auth_cubit.dart';
 import '../auth_cubit/auth_state.dart';
+import '../auth_navigation.dart';
 import 'login_screen.dart';
 
 class SignupScreen extends StatelessWidget {
@@ -30,13 +32,17 @@ class SignupScreen extends StatelessWidget {
                   content: Text('authSignupSuccess'.tr()),
                 ),
               );
-              Navigator.of(context).pushReplacement(
-                MaterialPageRoute(
-                  builder: (_) => BlocProvider.value(
-                    value: BlocProvider.of<AuthCubit>(context),
-                    child:  LoginScreen(),
-                  ),
-                ),
+              // The verification email was just sent: go straight to Verify
+              // (no Login in between). Verify then opens Home.
+              goToVerify(context, replace: true);
+            }
+            // Google accounts are already verified: no Verify screen.
+            if (state is GoogleSignInSuccess) {
+              goToHome(context);
+            }
+            if (state is GoogleSignInFailure) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(backgroundColor: Colors.red, content: Text(state.msg)),
               );
             }
             if (state is SignUpFailure) {
@@ -94,6 +100,11 @@ class SignupScreen extends StatelessWidget {
                       onPressed: () {
                         cubit.signUp();
                       },
+                    ),
+
+                    GoogleButton(
+                      isLoading: state is GoogleSignInLoading,
+                      onPressed: cubit.signInWithGoogle,
                     ),
 
                     SizedBox(height: 5),

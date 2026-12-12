@@ -6,13 +6,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/app_color/app_color.dart';
 import '../widgets/custom_button.dart';
+import '../widgets/google_button.dart';
 import '../widgets/header_auth.dart';
 import '../widgets/password_field.dart';
 import '../auth_cubit/auth_cubit.dart';
 import '../auth_cubit/auth_state.dart';
 import 'forget_password_screen.dart';
 import 'signup_screen.dart';
-import 'verify_screen.dart';
+import '../auth_navigation.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -33,12 +34,23 @@ class _LoginScreenState extends State<LoginScreen> {
         appBar: AppBar(backgroundColor: AppColor.background),
         body: BlocConsumer<AuthCubit, AuthState>(
           listener: (context, state) {
+            // Email already verified: straight to Home.
             if (state is LogInSuccess) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   backgroundColor: Colors.green,
                   content: Text('authLoginSuccess'.tr()),
                 ),
+              );
+              goToHome(context);
+            }
+            // Google accounts are already verified: no Verify screen.
+            if (state is GoogleSignInSuccess) {
+              goToHome(context);
+            }
+            if (state is GoogleSignInFailure) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(backgroundColor: Colors.red, content: Text(state.msg)),
               );
             }
             if (state is LogInFailure) {
@@ -49,6 +61,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               );
             }
+            // Email not verified yet: Verify first, then Verify opens Home.
             if (state is EmailNotVerified) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
@@ -56,15 +69,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   content: Text('authEmailNotVerified'.tr()),
                 ),
               );
-              Duration(seconds: 3);
-              Navigator.of(context).push(
-                ////////////////////////////////////////////////////////
-                MaterialPageRoute(builder: (_) => BlocProvider.value(
-                  value: BlocProvider.of<AuthCubit>(context),
-                  child: VerifyScreen(),
-                )),
-                ////////////////////////////////////////////////////////
-              );
+              goToVerify(context);
             }
           },
           builder: (context, state) {
@@ -159,9 +164,15 @@ class _LoginScreenState extends State<LoginScreen> {
               
                     CustomButton(
                       text: 'authLogin'.tr(),
+                      isLoading: loadingState,
                       onPressed: () {
-                        cubit.logIn();
+                        if (!loadingState) cubit.logIn();
                       },
+                    ),
+
+                    GoogleButton(
+                      isLoading: state is GoogleSignInLoading,
+                      onPressed: cubit.signInWithGoogle,
                     ),
               
                     SizedBox(height: 5),

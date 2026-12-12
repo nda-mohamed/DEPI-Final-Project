@@ -1,5 +1,6 @@
 [
   {
+    "id": "cafe",
     "title": "Ordering a Drink at a Café",
     "city": "London",
     "minutes": 5,
@@ -23,6 +24,7 @@
     ]
   },
   {
+    "id": "hotel",
     "title": "Checking In at a Hotel",
     "city": "New York",
     "minutes": 7,
@@ -46,6 +48,7 @@
     ]
   },
   {
+    "id": "directions",
     "title": "Asking for Directions",
     "city": "Edinburgh",
     "minutes": 6,
@@ -68,6 +71,7 @@
     ]
   },
   {
+    "id": "interview",
     "title": "Job Interview",
     "city": "Toronto",
     "minutes": 12,
@@ -90,6 +94,7 @@
     ]
   },
   {
+    "id": "pharmacy",
     "title": "At the Pharmacy",
     "city": "Sydney",
     "minutes": 8,
@@ -112,6 +117,7 @@
     ]
   },
   {
+    "id": "shopping",
     "title": "Shopping for Clothes",
     "city": "Dublin",
     "minutes": 8,

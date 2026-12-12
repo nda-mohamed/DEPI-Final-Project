@@ -6,9 +6,10 @@ import '../../core/app_color/app_color.dart';
 import '../../core/app_images/app_images.dart';
 import '../widgets/custom_button.dart';
 import '../widgets/header_auth.dart';
-import '../../ui/intro/select_language/language_screen.dart';
 import '../auth_cubit/auth_cubit.dart';
 import '../auth_cubit/auth_state.dart';
+import '../auth_navigation.dart';
+import 'login_screen.dart';
 
 class VerifyScreen extends StatelessWidget {
   VerifyScreen({super.key});
@@ -32,7 +33,18 @@ class VerifyScreen extends StatelessWidget {
             child: IconButton(
               icon: const Icon(Icons.arrow_back_ios_new, size: 16),
               color: AppColor.primary,
-              onPressed: () => Navigator.pop(context),
+              // Coming from Sign up there is no screen behind Verify:
+              // go to Login instead of leaving an empty screen.
+              onPressed: () {
+                final navigator = Navigator.of(context);
+                if (navigator.canPop()) {
+                  navigator.pop();
+                } else {
+                  navigator.pushReplacement(
+                    MaterialPageRoute(builder: (_) => const LoginScreen()),
+                  );
+                }
+              },
             ),
           ),
         ),
@@ -40,9 +52,7 @@ class VerifyScreen extends StatelessWidget {
       body: BlocConsumer<AuthCubit, AuthState>(
         listener: (BuildContext context, state) {
           if (state is EmailSuccessVerification) {
-            Navigator.of(context).pushReplacement(
-              MaterialPageRoute(builder: (context) => LanguageScreen()),
-            );
+            goToHome(context);
           }
           if (state is ResendEmailSuccessVerification) {
             ScaffoldMessenger.of(context).showSnackBar(
@@ -90,12 +100,12 @@ class VerifyScreen extends StatelessWidget {
                 CustomButton(
                   text: loadingState ? 'authChecking'.tr() : 'authVerifiedContinue'.tr(),
                   onPressed: () {
-                    cubit.verifyEmail();
+                    if (!loadingState) cubit.checkEmailVerified();
                   },
                 ),
 
                 TextButton(
-                  onPressed: loadingState ? null : () {cubit.verifyEmail();},
+                  onPressed: loadingState ? null : cubit.resendVerificationEmail,
                   child: Text(
                     'authResendVerification'.tr(),
                     style: TextStyle(

@@ -5,12 +5,15 @@ import 'package:depi_final_project/ui/home_screen/taps/profile_tap/profile_tap.d
 import 'package:depi_final_project/ui/home_screen/taps/vault_tap/screens/vocablary_vault.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/app_color/app_color.dart';
+import '../../data/learning/learning_language_cubit.dart';
 import '../../data/models/scenario.dart';
 
+/// The language being learned comes from LearningLanguageCubit (not a
+/// parameter), so every tab follows it when it changes in Edit Profile.
 class HomeNavigator extends StatefulWidget {
-  final String languageCode;
-  const HomeNavigator({super.key, this.languageCode = 'es'});
+  const HomeNavigator({super.key});
 
   @override
   State<HomeNavigator> createState() => _HomeNavigatorState();
@@ -19,7 +22,6 @@ class HomeNavigator extends StatefulWidget {
 class _HomeNavigatorState extends State<HomeNavigator> {
   int currentIndex = 0;
   late final Scenario scenario;
-  late final List<Widget> screens;
   final PageController _pageController = PageController(initialPage: 0);
   final NotchBottomBarController _controller = NotchBottomBarController(index: 0);
 
@@ -35,13 +37,6 @@ class _HomeNavigatorState extends State<HomeNavigator> {
       iconBg: Scenario.defaultBg,
       iconColor: AppColor.primary,
     );
-
-    screens = [
-      const LearnScreen(),
-      ChatTap(scenario: scenario, languageCode: widget.languageCode),
-      const VocablaryVault(),
-      const ProfileTap(),
-    ];
   }
 
   @override
@@ -53,6 +48,16 @@ class _HomeNavigatorState extends State<HomeNavigator> {
 
   @override
   Widget build(BuildContext context) {
+    final lang = context.watch<LearningLanguageCubit>().state;
+    // A new key per language rebuilds Learn and Chats from scratch, so they
+    // load the scenarios / conversations of the new language.
+    final screens = [
+      LearnScreen(key: ValueKey('learn-$lang')),
+      ChatTap(key: ValueKey('chats-$lang'), scenario: scenario, languageCode: lang),
+      const VocablaryVault(),
+      const ProfileTap(),
+    ];
+
     return Scaffold(
       body: PageView(
         controller: _pageController,

@@ -1,3 +1,5 @@
+import 'dart:ui' as ui; // TextDirection (easy_localization's intl has one too)
+
 import 'package:depi_final_project/core/widgets/buttons/primary_button.dart';
 import 'package:depi_final_project/core/widgets/tag_chip.dart';
 import 'package:depi_final_project/data/models/chat_message.dart';
@@ -20,9 +22,13 @@ class WordPopup extends StatefulWidget {
     required this.definition,
     required this.onClose,
     required this.onSave,
+    this.loading = false,
   });
 
   final WordDefinition definition;
+
+  /// True while the translation is still coming from the AI.
+  final bool loading;
   final VoidCallback onClose;
   final VoidCallback onSave;
 
@@ -89,29 +95,54 @@ class _WordPopupState extends State<WordPopup> {
           if (definition.pronunciation.isNotEmpty)
             Text(definition.pronunciation, style: AppTextStyles.bodyMuted),
           const SizedBox(height: AppSpacing.md),
-          Row(
-            children: [
-              Flexible(
-                child: Text(
-                  definition.translation,
-                  style: AppTextStyles.h2,
+          if (widget.loading)
+            Row(
+              children: [
+                const SizedBox(
+                  width: 18,
+                  height: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
                 ),
-              ),
-              const SizedBox(width: AppSpacing.sm),
-              TagChip(
-                label: definition.partOfSpeech,
-                background: AppColor.surfaceMuted,
-                foreground: AppColor.textSecondary,
-              ),
-            ],
-          ),
+                const SizedBox(width: AppSpacing.sm),
+                Text('commonLoading'.tr(), style: AppTextStyles.bodyMuted),
+              ],
+            )
+          else
+            Row(
+              children: [
+                Flexible(
+                  child: Text(
+                    definition.translation,
+                    style: AppTextStyles.h2,
+                  ),
+                ),
+                if (definition.partOfSpeech.isNotEmpty) ...[
+                  const SizedBox(width: AppSpacing.sm),
+                  TagChip(
+                    label: definition.partOfSpeech,
+                    background: AppColor.surfaceMuted,
+                    foreground: AppColor.textSecondary,
+                  ),
+                ],
+              ],
+            ),
+          // Arabic meaning under the English one (Spanish/French words).
+          if (!widget.loading && definition.translationAr.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              definition.translationAr,
+              textDirection: ui.TextDirection.rtl,
+              style: AppTextStyles.h2.copyWith(color: AppColor.primary),
+            ),
+          ],
           const SizedBox(height: AppSpacing.lg),
           PrimaryButton(
             label: 'chatSaveToVault'.tr(),
             icon: Icons.bookmark_add_outlined,
             style: AppButtonStyle.dark,
             height: 54,
-            onPressed: widget.onSave,
+            // Can't save a word before its translation has arrived.
+            onPressed: widget.loading ? null : widget.onSave,
           ),
         ],
       ),

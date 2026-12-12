@@ -7,6 +7,7 @@ import 'package:depi_final_project/data/learning/learning_language_cubit.dart';
 import 'package:depi_final_project/data/models/chat_history.dart';
 import 'package:depi_final_project/data/models/chat_message.dart';
 import 'package:depi_final_project/data/models/scenario.dart';
+import 'package:depi_final_project/data/progress/progress_store.dart';
 import 'package:depi_final_project/ui/home_screen/taps/learn_tap/chat/chat_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -47,6 +48,10 @@ class _VoiceCallScreenState extends State<VoiceCallScreen> {
   bool _available = false;
   bool _listening = false;
   bool _thinking = true;
+
+  // For the practice history.
+  final DateTime _startedAt = DateTime.now();
+  int _turns = 0; // times the learner answered
   String _transcript = '';
   String _reply = '';
   String? _tip;
@@ -80,8 +85,10 @@ class _VoiceCallScreenState extends State<VoiceCallScreen> {
     try {
       _tutor = AiTutorService(
         languageName: languageNameKey(_lang).replaceFirst('language', ''),
-        uiLanguageName:
-        context.locale.languageCode == 'ar' ? 'Arabic' : 'English',
+        // Tips in Fusha, not a dialect, when the app is in Arabic.
+        uiLanguageName: context.locale.languageCode == 'ar'
+            ? 'Modern Standard Arabic (الفصحى, no dialect)'
+            : 'English',
         tutorName: tutorNameFor(_lang),
         scenario: widget.scenario,
         openingMessages: _messages,
@@ -140,8 +147,15 @@ class _VoiceCallScreenState extends State<VoiceCallScreen> {
   }
 
   Future<void> _speak(String text) async {
+    // When the tutor explains in Arabic, the voice of the language being
+    // learned can't read it: speak only the parts in that language.
+    final spoken = text
+        .replaceAll(RegExp(r'[؀-ۿ][؀-ۿ\s،؟:«»"0-9]*'), ' ')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+    if (spoken.isEmpty) return;
     await _tts.setLanguage(ttsLocale(_lang));
-    await _tts.speak(text);
+    await _tts.speak(spoken);
   }
 
   /// Sends what the learner said to the tutor and speaks the answer.
@@ -176,6 +190,7 @@ class _VoiceCallScreenState extends State<VoiceCallScreen> {
     setState(() {
       _reply = r.reply;
       _tip = r.correction;
+      _turns++;
       _thinking = false;
     });
     await _speak(r.reply);
@@ -223,6 +238,7 @@ class _VoiceCallScreenState extends State<VoiceCallScreen> {
         if (result.finalResult) _finishListening();
       },
     );
+    if (mounted) setState(() => _listening = true);
   }
 
   Future<void> _typeMessage() async {
@@ -242,13 +258,30 @@ class _VoiceCallScreenState extends State<VoiceCallScreen> {
     _speech.stop();
     _tts.stop();
 
-    // Opened from a chat: just go back to it.
+    // Closed without answering once: nothing to save or show.
+    if (_turns == 0) {
+      Navigator.of(context).pop();
+      return;
+    }
+
+    // Opened from a chat: go back to it. The chat saves the practice
+    // (call included) when it is closed, so it is not counted twice.
     if (widget.chatId != null) {
       Navigator.of(context).pop();
       return;
     }
 
-    // Opened from somewhere else: show this call as a chat.
+    // Opened on its own: save it to the practice history (XP, streak,
+    // weekly chart), then show the call as a chat.
+    ProgressStore.record(PracticeSession(
+      date: DateTime.now(),
+      language: _lang,
+      scenarioId: widget.scenario.id,
+      scenarioTitle: widget.scenario.title,
+      xp: widget.scenario.xp,
+      seconds: DateTime.now().difference(_startedAt).inSeconds,
+    ));
+
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
         builder: (_) => ChatScreen(

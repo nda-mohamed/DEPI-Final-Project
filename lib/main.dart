@@ -15,12 +15,16 @@ import 'auth/screens/login_screen.dart';
 import 'auth/screens/signup_screen.dart';
 import 'core/routes/app_routes.dart';
 import 'data/learning/learning_language_cubit.dart';
+import 'data/progress/progress_store.dart';
+import 'data/saved_words.dart';
 import 'auth/firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await SavedWords.load();
+  await ProgressStore.load();
 
   try {
     await FirebaseAppCheck.instance.activate(

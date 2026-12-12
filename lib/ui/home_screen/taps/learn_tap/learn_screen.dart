@@ -1,11 +1,11 @@
 import 'package:depi_final_project/core/app_color/app_color.dart';
 import 'package:depi_final_project/core/app_spacing/app_spacing.dart';
 import 'package:depi_final_project/core/theme/app_text_styles.dart';
-import 'package:depi_final_project/data/mock/mock_data.dart';
 import 'package:depi_final_project/data/models/scenario.dart';
 import 'package:depi_final_project/ui/home_screen/taps/learn_tap/chat/chat_screen.dart';
 import 'package:depi_final_project/ui/home_screen/taps/learn_tap/scenario_detail/scenario_detail_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:depi_final_project/data/learning/language_repository.dart';
 import 'package:depi_final_project/data/learning/learning_language_cubit.dart';
@@ -38,6 +38,12 @@ class _LearnScreenState extends State<LearnScreen> {
         _loading = false;
       });
     });
+  }
+
+  String _displayName(User? user) {
+    final name = user?.displayName?.trim() ?? '';
+    if (name.isNotEmpty) return name;
+    return user?.email?.split('@').first ?? '';
   }
 
   @override
@@ -79,9 +85,16 @@ class _LearnScreenState extends State<LearnScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'learnGreeting'.tr(namedArgs: {'name': MockData.userName},),
-                        style: AppTextStyles.bodyMuted,
+                      // Name of the signed-in user; updates when they edit it in Profile.
+                      StreamBuilder<User?>(
+                        stream: FirebaseAuth.instance.userChanges(),
+                        initialData: FirebaseAuth.instance.currentUser,
+                        builder: (context, snapshot) => Text(
+                          'learnGreeting'.tr(
+                            namedArgs: {'name': _displayName(snapshot.data)},
+                          ),
+                          style: AppTextStyles.bodyMuted,
+                        ),
                       ),
                       const SizedBox(height: 2),
                       Text('learnPickScenario'.tr(), style: AppTextStyles.h1),

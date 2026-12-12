@@ -58,7 +58,10 @@ class WordTile extends StatelessWidget {
                   ),
                   SizedBox(height: 2),
                   Text(
-                    word.translation,
+                    // English · Arabic for Spanish/French words.
+                    word.translationAr.isEmpty
+                        ? word.translation
+                        : '${word.translation} · ${word.translationAr}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: 12, color: AppColor.gray1),

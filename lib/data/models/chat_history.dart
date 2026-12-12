@@ -32,6 +32,7 @@ class ChatRecord {
     'languageCode': languageCode,
     'updatedAt': updatedAt.toIso8601String(),
     'scenario': {
+      'id': scenario.id,
       'title': scenario.title,
       'city': scenario.city,
       'minutes': scenario.minutes,
@@ -57,6 +58,7 @@ class ChatRecord {
       languageCode: j['languageCode'] as String,
       updatedAt: DateTime.parse(j['updatedAt'] as String),
       scenario: Scenario(
+        id: s['id'] as String?,
         title: s['title'] as String,
         city: s['city'] as String,
         minutes: s['minutes'] as int,

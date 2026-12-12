@@ -100,9 +100,8 @@ class _LanguageScreenState extends State<LanguageScreen> {
                       Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => HomeNavigator(
-                            languageCode: _selected!.code.toLowerCase(),
-                          ),
+                          // Home reads the language from LearningLanguageCubit.
+                          builder: (_) => const HomeNavigator(),
                         ),
                       );
                     },

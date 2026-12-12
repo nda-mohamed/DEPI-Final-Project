@@ -10,6 +10,7 @@ extension CefrLevelX on CefrLevel {
 
 class Scenario {
   const Scenario({
+    this.id,
     required this.title,
     required this.city,
     required this.minutes,
@@ -24,6 +25,8 @@ class Scenario {
     this.keyPhrases = const [],
   });
 
+  /// Stable key from scenarios.json (cafe, hotel, ...). Null for free chats.
+  final String? id;
   final String title;
   final String city;
   final int minutes;
