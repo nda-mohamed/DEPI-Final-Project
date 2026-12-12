@@ -22,6 +22,7 @@ class ReviewDoneScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColor.background,
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
@@ -62,7 +63,7 @@ class ReviewDoneScreen extends StatelessWidget {
               ),
               SizedBox(height: 8),
               Text(
-                'vaultReviewedCount'.tr(namedArgs: {'n': '$reviewed'}),
+                'vaultReviewedCount'.plural(reviewed),
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 14, color: AppColor.gray1),
               ),

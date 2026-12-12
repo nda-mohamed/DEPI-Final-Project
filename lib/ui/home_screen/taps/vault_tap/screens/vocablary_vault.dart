@@ -64,10 +64,8 @@ class _VaultView extends StatelessWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (_) => ReviewScreen(
-                          words: queue,
-                          onSpeak: cubit.speak,
-                        ),
+                        builder: (_) =>
+                            ReviewScreen(words: queue, onSpeak: cubit.speak),
                       ),
                     );
                   },
@@ -82,46 +80,133 @@ class _VaultView extends StatelessWidget {
                   FilterTabs(
                     selected: state.filiter,
                     onChanged: cubit.changeFilter,
+                    counts: {
+                      VaultFilter.all: state.total,
+                      VaultFilter.learning: state.total - state.mastered,
+                      VaultFilter.mastered: state.mastered,
+                    },
                   ),
+                  const SizedBox(height: 10),
+                  // What the selected tab shows and how a word moves to Mastered.
+                  _FilterHint(filter: state.filiter),
                   const SizedBox(height: 16),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: AppColor.surface,
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: AppColor.border),
-                    ),
-                    child: Column(
-                      children: [
-                        for (var i = 0; i < state.visible.length; i++) ...[
-                          if (i > 0)
-                            const Divider(height: 1, color: AppColor.divider),
-                          WordTile(
-                            word: state.visible[i],
-                            strength:
-                                state.progressOf(state.visible[i]).strength,
-                            onSpeak: () => cubit.speak(state.visible[i].word),
-                            onTap: () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => WordDetailsScreen(
-                                  word: state.visible[i],
-                                  progress:
-                                      state.progressOf(state.visible[i]),
-                                  onSpeak: () =>
-                                      cubit.speak(state.visible[i].word),
+                  if (state.visible.isEmpty)
+                    _EmptyFilter(filter: state.filiter)
+                  else
+                    Container(
+                      decoration: BoxDecoration(
+                        color: AppColor.surface,
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: AppColor.border),
+                      ),
+                      child: Column(
+                        children: [
+                          for (var i = 0; i < state.visible.length; i++) ...[
+                            if (i > 0)
+                              const Divider(height: 1, color: AppColor.divider),
+                            WordTile(
+                              word: state.visible[i],
+                              strength: state
+                                  .progressOf(state.visible[i])
+                                  .strength,
+                              onSpeak: () => cubit.speak(state.visible[i].word),
+                              onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => WordDetailsScreen(
+                                    word: state.visible[i],
+                                    progress: state.progressOf(
+                                      state.visible[i],
+                                    ),
+                                    onSpeak: () =>
+                                        cubit.speak(state.visible[i].word),
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
+                          ],
                         ],
-                      ],
+                      ),
                     ),
-                  ),
                 ],
               ],
             );
           },
         ),
+      ),
+    );
+  }
+}
+
+/// One line under the tabs explaining what the selected tab contains.
+class _FilterHint extends StatelessWidget {
+  const _FilterHint({required this.filter});
+
+  final VaultFilter filter;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = switch (filter) {
+      VaultFilter.all => 'vaultHintAll'.tr(),
+      VaultFilter.learning => 'vaultHintLearning'.tr(),
+      VaultFilter.mastered => 'vaultHintMastered'.tr(),
+    };
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Icon(Icons.info_outline_rounded, size: 16, color: AppColor.gray1),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Text(
+            text,
+            style: const TextStyle(
+              fontSize: 12,
+              height: 1.4,
+              color: AppColor.gray1,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Shown when the selected tab has no words yet.
+class _EmptyFilter extends StatelessWidget {
+  const _EmptyFilter({required this.filter});
+
+  final VaultFilter filter;
+
+  @override
+  Widget build(BuildContext context) {
+    final mastered = filter == VaultFilter.mastered;
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: AppColor.surface,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColor.border),
+      ),
+      child: Column(
+        children: [
+          Icon(
+            mastered
+                ? Icons.workspace_premium_outlined
+                : Icons.celebration_outlined,
+            size: 36,
+            color: AppColor.primary,
+          ),
+          const SizedBox(height: 10),
+          Text(
+            mastered ? 'vaultNoMastered'.tr() : 'vaultNoLearning'.tr(),
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontSize: 13,
+              height: 1.4,
+              color: AppColor.gray1,
+            ),
+          ),
+        ],
       ),
     );
   }

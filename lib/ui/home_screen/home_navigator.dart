@@ -10,13 +10,9 @@ import '../../core/app_color/app_color.dart';
 import '../../data/learning/learning_language_cubit.dart';
 import '../../data/models/scenario.dart';
 
-/// The language being learned comes from LearningLanguageCubit (not a
-/// parameter), so every tab follows it when it changes in Edit Profile.
 class HomeNavigator extends StatefulWidget {
   const HomeNavigator({super.key});
 
-  /// The selected tab. Any screen can switch tabs with
-  /// `HomeNavigator.tabIndex.value = 0` (0 Learn, 1 Chats, 2 Vault, 3 Profile).
   static final ValueNotifier<int> tabIndex = ValueNotifier<int>(0);
 
   @override
@@ -41,11 +37,10 @@ class _HomeNavigatorState extends State<HomeNavigator> {
       iconBg: Scenario.defaultBg,
       iconColor: AppColor.primary,
     );
-    HomeNavigator.tabIndex.value = 0; // a new Home always opens on Learn
+    HomeNavigator.tabIndex.value = 0;
     HomeNavigator.tabIndex.addListener(_onTabChanged);
   }
 
-  /// Another screen asked for a tab (e.g. the Vault's "start a conversation").
   void _onTabChanged() {
     final index = HomeNavigator.tabIndex.value;
     if (index == currentIndex) return;
@@ -65,8 +60,6 @@ class _HomeNavigatorState extends State<HomeNavigator> {
   @override
   Widget build(BuildContext context) {
     final lang = context.watch<LearningLanguageCubit>().state;
-    // A new key per language rebuilds Learn and Chats from scratch, so they
-    // load the scenarios / conversations of the new language.
     final screens = [
       LearnScreen(key: ValueKey('learn-$lang')),
       ChatTap(key: ValueKey('chats-$lang'), scenario: scenario, languageCode: lang),
