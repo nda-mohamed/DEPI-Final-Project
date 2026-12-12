@@ -21,8 +21,7 @@ class StreakPill extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.local_fire_department_outlined,
-              size: 18, color: AppColor.primary),
+          const Icon(Icons.local_fire_department_outlined, size: 18, color: AppColor.primary),
           const SizedBox(width: 4),
           Text('$days', style: AppTextStyles.title.copyWith(fontSize: 15)),
         ],
