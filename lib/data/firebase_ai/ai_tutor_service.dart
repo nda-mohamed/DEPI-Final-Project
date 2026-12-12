@@ -31,8 +31,9 @@ class AiTutorService {
       systemInstruction: Content.system(_systemPrompt()),
       generationConfig: GenerationConfig(
         temperature: 0.8,
-        maxOutputTokens: 400,
+        maxOutputTokens: 2048,
         responseMimeType: 'application/json',
+        thinkingConfig: ThinkingConfig.withThinkingLevel(ThinkingLevel.low),
       ),
     );
     _chat = model.startChat(history: _historyFrom(openingMessages));
@@ -40,7 +41,7 @@ class AiTutorService {
 
   /// Gemini models are retired from time to time. Keep the name in ONE place
   /// and check the supported models list in the Firebase AI Logic docs.
-  static const modelName = 'gemini-3.8-flash';
+  static const modelName = 'gemini-3.5-flash-lite';
 
   final String languageName; // e.g. Spanish (the language being learned)
   final String uiLanguageName; // e.g. Arabic (language of the tips)
@@ -78,37 +79,42 @@ Return ONLY valid JSON, exactly: {"reply": "...", "correction": "..." or null}
 
   /// The chat history must start with a user turn and alternate roles.
   List<Content> _historyFrom(List<ChatMessage> opening) {
-    if (opening.isEmpty) return <Content>[];
-    final history = <Content>[Content.text('Start the role-play.')];
-    var lastWasModel = false;
+    final history = <Content>[];
+    var expectUser = true;
     for (final m in opening) {
-      if (m.type == MessageType.tutor && !lastWasModel) {
-        history.add(Content.model([TextPart(m.text)]));
-        lastWasModel = true;
-      } else if (m.type == MessageType.user && lastWasModel) {
-        history.add(Content.text(m.text));
-        lastWasModel = false;
+      if (m.type == MessageType.correction) continue;
+      final isUser = m.type == MessageType.user;
+      if (history.isEmpty && !isUser) {
+        history.add(Content.text('Start the role-play.'));
+        expectUser = false;
       }
+      if (isUser != expectUser) continue;
+      history.add(isUser ? Content.text(m.text) : Content.model([TextPart(m.text)]));
+      expectUser = !isUser;
     }
-    // A user turn must not be the last one (the next message adds it).
-    if (!lastWasModel && history.length > 1) history.removeLast();
+    // A user turn must not be the last one.
+    if (!expectUser && history.isNotEmpty) history.removeLast();
     return history;
   }
-
   /// Lets the tutor open the conversation (used by the voice call).
   Future<TutorReply> start() => send(
     'Start the role-play now: greet me in $languageName and ask the first simple question.',
   );
 
   Future<TutorReply> send(String text) async {
-    final response = await _chat
-        .sendMessage(Content.text(text))
-        .timeout(const Duration(seconds: 20));
-    final raw = response.text;
-    if (raw == null || raw.trim().isEmpty) {
-      throw StateError('Empty reply from the model');
+    try {
+      final response = await _chat
+          .sendMessage(Content.text(text))
+          .timeout(const Duration(seconds: 60));
+      final raw = response.text;
+      if (raw == null || raw.trim().isEmpty) {
+        throw StateError('Empty reply from the model');
+      }
+      return _parse(raw);
+    } catch (e, st) {
+      print('AI ERROR: $e\n$st');
+      rethrow;
     }
-    return _parse(raw);
   }
 
   TutorReply _parse(String raw) {

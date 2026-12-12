@@ -4,8 +4,10 @@ import 'package:depi_final_project/core/theme/app_text_styles.dart';
 import 'package:depi_final_project/core/widgets/buttons/circle_icon_button.dart';
 import 'package:depi_final_project/data/learning/learning_language.dart';
 import 'package:depi_final_project/data/learning/learning_language_cubit.dart';
+import 'package:depi_final_project/data/models/chat_history.dart';
+import 'package:depi_final_project/data/models/chat_message.dart';
 import 'package:depi_final_project/data/models/scenario.dart';
-import 'package:depi_final_project/ui/home_screen/taps/learn_tap/results/results_screen.dart';
+import 'package:depi_final_project/ui/home_screen/taps/learn_tap/chat/chat_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -15,9 +17,20 @@ import '../../../../../data/firebase_ai/ai_tutor_service.dart';
 import 'widgets/pulsing_avatar.dart';
 
 class VoiceCallScreen extends StatefulWidget {
-  const VoiceCallScreen({super.key, required this.scenario});
+  const VoiceCallScreen({
+    super.key,
+    required this.scenario,
+    this.chatId,
+    this.messages,
+  });
 
   final Scenario scenario;
+
+  /// The chat this call belongs to (null starts a new one).
+  final String? chatId;
+
+  /// The chat's messages. The call adds to this same list.
+  final List<ChatMessage>? messages;
 
   @override
   State<VoiceCallScreen> createState() => _VoiceCallScreenState();
@@ -28,6 +41,8 @@ class _VoiceCallScreenState extends State<VoiceCallScreen> {
   final _tts = FlutterTts();
   late final String _lang;
   AiTutorService? _tutor;
+  late final String _chatId;
+  late final List<ChatMessage> _messages;
 
   bool _available = false;
   bool _listening = false;
@@ -52,6 +67,9 @@ class _VoiceCallScreenState extends State<VoiceCallScreen> {
   void initState() {
     super.initState();
     _lang = context.read<LearningLanguageCubit>().state;
+    _chatId = widget.chatId ??
+        DateTime.now().microsecondsSinceEpoch.toString();
+    _messages = widget.messages ?? [];
     _initializeSpeech();
     // context.locale can't be read in initState, so start after the first frame.
     WidgetsBinding.instance.addPostFrameCallback((_) => _boot());
@@ -66,10 +84,20 @@ class _VoiceCallScreenState extends State<VoiceCallScreen> {
         context.locale.languageCode == 'ar' ? 'Arabic' : 'English',
         tutorName: tutorNameFor(_lang),
         scenario: widget.scenario,
-        openingMessages: const [],
+        openingMessages: _messages,
       );
     } catch (_) {
       _tutor = null;
+    }
+    // Continuing a chat: show its last line instead of greeting again.
+    final last = _messages.where((m) => m.type == MessageType.tutor);
+    if (last.isNotEmpty) {
+      setState(() {
+        _reply = last.last.text;
+        _thinking = false;
+      });
+      await _speak(_reply);
+      return;
     }
     TutorReply r;
     try {
@@ -78,6 +106,7 @@ class _VoiceCallScreenState extends State<VoiceCallScreen> {
     } catch (_) {
       r = TutorReply(reply: _fallbackOpen[_lang] ?? _fallbackOpen['es']!);
     }
+    _messages.add(ChatMessage(type: MessageType.tutor, text: r.reply));
     if (!mounted) return;
     setState(() {
       _reply = r.reply;
@@ -88,17 +117,26 @@ class _VoiceCallScreenState extends State<VoiceCallScreen> {
   }
 
   Future<void> _initializeSpeech() async {
-    _available = await _speech.initialize(
-      onStatus: (status) {
-        if (status == 'notListening' && mounted) {
-          setState(() => _listening = false);
-        }
-      },
-      onError: (_) {
-        if (mounted) setState(() => _listening = false);
-      },
-    );
+    _available = await _speech.initialize();
+    // SpeechToText is shared by the whole app and ignores new callbacks after
+    // the first initialize, so set them for this screen every time.
+    _speech.statusListener = _onSpeechStatus;
+    _speech.errorListener = (error) {
+      debugPrint('SPEECH ERROR: ${error.errorMsg}');
+      _finishListening();
+    };
     if (mounted) setState(() {});
+  }
+
+  Future<void> _onSpeechStatus(String status) async {
+    debugPrint('SPEECH STATUS: $status');
+    if (status == 'done') {
+      await _finishListening();
+    } else if (status == 'notListening') {
+      // Some phones never send 'done': wait for the last words, then send.
+      await Future.delayed(const Duration(seconds: 2));
+      if (!_speech.isListening) await _finishListening();
+    }
   }
 
   Future<void> _speak(String text) async {
@@ -119,6 +157,21 @@ class _VoiceCallScreenState extends State<VoiceCallScreen> {
     } catch (_) {
       r = TutorReply(reply: _fallbackReply[_lang] ?? _fallbackReply['es']!);
     }
+    _messages.add(ChatMessage(type: MessageType.user, text: text));
+    final tip = r.correction;
+    if (tip != null && tip.isNotEmpty) {
+      _messages.add(ChatMessage(type: MessageType.correction, text: tip));
+    }
+    _messages.add(ChatMessage(type: MessageType.tutor, text: r.reply));
+    await ChatHistory.save(
+      ChatRecord(
+        id: _chatId,
+        languageCode: _lang,
+        scenario: widget.scenario,
+        messages: List.of(_messages),
+        updatedAt: DateTime.now(),
+      ),
+    );
     if (!mounted) return;
     setState(() {
       _reply = r.reply;
@@ -128,12 +181,17 @@ class _VoiceCallScreenState extends State<VoiceCallScreen> {
     await _speak(r.reply);
   }
 
+  /// Sends what was heard, once.
+  Future<void> _finishListening() async {
+    if (!mounted || !_listening) return;
+    setState(() => _listening = false);
+    final heard = _transcript.trim();
+    if (heard.isNotEmpty) await _respond(heard);
+  }
+
   Future<void> _toggleListening() async {
     if (_listening) {
-      await _speech.stop();
-      setState(() => _listening = false);
-      final heard = _transcript.trim();
-      if (heard.isNotEmpty) await _respond(heard);
+      await _speech.stop(); // _finishListening runs on 'done'
       return;
     }
     if (_thinking) return;
@@ -150,58 +208,59 @@ class _VoiceCallScreenState extends State<VoiceCallScreen> {
     }
     await _tts.stop();
     _transcript = '';
+    setState(() => _listening = true);
     await _speech.listen(
       listenOptions: stt.SpeechListenOptions(
         localeId: sttLocale(_lang),
         listenFor: const Duration(seconds: 30),
+        pauseFor: const Duration(seconds: 3),
         listenMode: stt.ListenMode.dictation,
       ),
       onResult: (result) {
-        if (mounted) setState(() => _transcript = result.recognizedWords);
+        debugPrint('SPEECH HEARD: ${result.recognizedWords}');
+        if (!mounted) return;
+        setState(() => _transcript = result.recognizedWords);
+        if (result.finalResult) _finishListening();
       },
     );
-    if (mounted) setState(() => _listening = true);
   }
 
   Future<void> _typeMessage() async {
     if (_thinking) return;
-    final controller = TextEditingController();
     final text = await showDialog<String>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text('chatTypeReply'.tr()),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          decoration: InputDecoration(
-            hintText: 'chatWriteIn'
-                .tr(namedArgs: {'language': languageNameKey(_lang).tr()}),
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text('commonCancel'.tr()),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, controller.text.trim()),
-            child: Text('commonSend'.tr()),
-          ),
-        ],
-      ),
+      builder: (_) => _TypeReplyDialog(languageCode: _lang),
     );
-    controller.dispose();
+    if (!mounted) return;
     if (text == null || text.isEmpty) return;
     setState(() => _transcript = text);
     await _respond(text);
   }
 
   void _finish(BuildContext context) {
+    _listening = false; // don't send anything after leaving
     _speech.stop();
     _tts.stop();
+
+    // Opened from a chat: just go back to it.
+    if (widget.chatId != null) {
+      Navigator.of(context).pop();
+      return;
+    }
+
+    // Opened from somewhere else: show this call as a chat.
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
-        builder: (_) => ResultsScreen(scenario: widget.scenario),
+        builder: (_) => ChatScreen(
+          scenario: widget.scenario,
+          record: ChatRecord(
+            id: _chatId,
+            languageCode: _lang,
+            scenario: widget.scenario,
+            messages: _messages,
+            updatedAt: DateTime.now(),
+          ),
+        ),
       ),
     );
   }
@@ -226,123 +285,178 @@ class _VoiceCallScreenState extends State<VoiceCallScreen> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
-          child: Column(
-            children: [
-              const SizedBox(height: AppSpacing.md),
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      'scenarioVoicePractice'
-                          .tr(namedArgs: {'scenario': widget.scenario.title}),
-                      style: AppTextStyles.bodyMuted
-                          .copyWith(color: AppColor.textOnDarkMuted),
-                    ),
-                  ),
-                  CircleIconButton(
-                    icon: Icons.close_rounded,
-                    onTap: () => _finish(context),
-                    size: 48,
-                    background: AppColor.darkSurface,
-                    color: Colors.white,
-                    bordered: false,
-                  ),
-                ],
-              ),
-              const Spacer(flex: 2),
-              const PulsingAvatar(size: 190),
-              const SizedBox(height: AppSpacing.xxxl),
-              Text(
-                status,
-                style: AppTextStyles.h2
-                    .copyWith(color: Colors.white, fontSize: 24),
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              Text(
-                _reply.isEmpty ? '' : '"$_reply"',
-                textAlign: TextAlign.center,
-                style: AppTextStyles.bodyMuted.copyWith(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w400,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              Text(
-                _transcript.isEmpty
-                    ? 'chatTapMic'.tr(
-                    namedArgs: {'language': languageNameKey(_lang).tr()})
-                    : _transcript,
-                textAlign: TextAlign.center,
-                style: AppTextStyles.bodyMuted
-                    .copyWith(color: AppColor.textOnDarkMuted),
-              ),
-              if (_tip != null) ...[
-                const SizedBox(height: AppSpacing.md),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Icons.auto_awesome_rounded,
-                        color: AppColor.mint, size: 18),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        _tip!,
+          child: LayoutBuilder(
+            builder: (context, constraints) => SingleChildScrollView(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: IntrinsicHeight(
+                  child: Column(
+                    children: [
+                      const SizedBox(height: AppSpacing.md),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              'scenarioVoicePractice'
+                                  .tr(namedArgs: {'scenario': widget.scenario.title}),
+                              style: AppTextStyles.bodyMuted
+                                  .copyWith(color: AppColor.textOnDarkMuted),
+                            ),
+                          ),
+                          CircleIconButton(
+                            icon: Icons.close_rounded,
+                            onTap: () => _finish(context),
+                            size: 48,
+                            background: AppColor.darkSurface,
+                            color: Colors.white,
+                            bordered: false,
+                          ),
+                        ],
+                      ),
+                      const Spacer(flex: 2),
+                      const PulsingAvatar(size: 190),
+                      const SizedBox(height: AppSpacing.xxxl),
+                      Text(
+                        status,
+                        style: AppTextStyles.h2
+                            .copyWith(color: Colors.white, fontSize: 24),
+                      ),
+                      const SizedBox(height: AppSpacing.lg),
+                      Text(
+                        _reply.isEmpty ? '' : '"$_reply"',
+                        textAlign: TextAlign.center,
+                        style: AppTextStyles.bodyMuted.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      Text(
+                        _transcript.isEmpty
+                            ? 'chatTapMic'.tr(
+                            namedArgs: {'language': languageNameKey(_lang).tr()})
+                            : _transcript,
                         textAlign: TextAlign.center,
                         style: AppTextStyles.bodyMuted
-                            .copyWith(color: AppColor.mint),
+                            .copyWith(color: AppColor.textOnDarkMuted),
                       ),
-                    ),
-                  ],
+                      if (_tip != null) ...[
+                        const SizedBox(height: AppSpacing.md),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Icon(Icons.auto_awesome_rounded,
+                                color: AppColor.mint, size: 18),
+                            const SizedBox(width: 8),
+                            Flexible(
+                              child: Text(
+                                _tip!,
+                                textAlign: TextAlign.center,
+                                style: AppTextStyles.bodyMuted
+                                    .copyWith(color: AppColor.mint),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                      const Spacer(flex: 3),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          CircleIconButton(
+                            icon: Icons.keyboard_alt_outlined,
+                            onTap: _typeMessage,
+                            size: 64,
+                            background: AppColor.darkSurface,
+                            color: Colors.white,
+                            bordered: false,
+                          ),
+                          const SizedBox(width: 28),
+                          GestureDetector(
+                            onTap: _toggleListening,
+                            child: Container(
+                              width: 92,
+                              height: 92,
+                              decoration: BoxDecoration(
+                                color:
+                                _listening ? AppColor.mintDark : AppColor.primary,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                _listening
+                                    ? Icons.stop_rounded
+                                    : Icons.graphic_eq_rounded,
+                                color: Colors.white,
+                                size: 42,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 28),
+                          CircleIconButton(
+                            icon: Icons.volume_up_outlined,
+                            onTap: () => _speak(_reply),
+                            size: 64,
+                            background: AppColor.darkSurface,
+                            color: Colors.white,
+                            bordered: false,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: AppSpacing.xxl),
+                    ],
+                  ),
                 ),
-              ],
-              const Spacer(flex: 3),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  CircleIconButton(
-                    icon: Icons.keyboard_alt_outlined,
-                    onTap: _typeMessage,
-                    size: 64,
-                    background: AppColor.darkSurface,
-                    color: Colors.white,
-                    bordered: false,
-                  ),
-                  const SizedBox(width: 28),
-                  GestureDetector(
-                    onTap: _toggleListening,
-                    child: Container(
-                      width: 92,
-                      height: 92,
-                      decoration: BoxDecoration(
-                        color:
-                        _listening ? AppColor.mintDark : AppColor.primary,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(
-                        _listening
-                            ? Icons.stop_rounded
-                            : Icons.graphic_eq_rounded,
-                        color: Colors.white,
-                        size: 42,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 28),
-                  CircleIconButton(
-                    icon: Icons.volume_up_outlined,
-                    onTap: () => _speak(_reply),
-                    size: 64,
-                    background: AppColor.darkSurface,
-                    color: Colors.white,
-                    bordered: false,
-                  ),
-                ],
               ),
-              const SizedBox(height: AppSpacing.xxl),
-            ],
+            ),
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Keeps the TextEditingController alive until the dialog is really gone.
+class _TypeReplyDialog extends StatefulWidget {
+  const _TypeReplyDialog({required this.languageCode});
+
+  final String languageCode;
+
+  @override
+  State<_TypeReplyDialog> createState() => _TypeReplyDialogState();
+}
+
+class _TypeReplyDialogState extends State<_TypeReplyDialog> {
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text('chatTypeReply'.tr()),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        decoration: InputDecoration(
+          hintText: 'chatWriteIn'.tr(
+            namedArgs: {'language': languageNameKey(widget.languageCode).tr()},
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text('commonCancel'.tr()),
+        ),
+        TextButton(
+          onPressed: () => Navigator.pop(context, _controller.text.trim()),
+          child: Text('commonSend'.tr()),
+        ),
+      ],
     );
   }
 }

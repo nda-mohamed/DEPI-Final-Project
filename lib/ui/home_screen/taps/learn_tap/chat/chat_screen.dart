@@ -4,12 +4,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:depi_final_project/data/models/chat_message.dart';
 import 'package:depi_final_project/data/models/scenario.dart';
 import 'package:depi_final_project/data/saved_words.dart';
+import 'package:depi_final_project/ui/home_screen/taps/learn_tap/results/results_screen.dart';
 import 'package:depi_final_project/ui/home_screen/taps/learn_tap/voice_call/voice_call_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:depi_final_project/core/app_color/app_color.dart';
 import 'package:depi_final_project/core/app_spacing/app_spacing.dart';
 import 'package:depi_final_project/core/theme/app_text_styles.dart';
+import '../../../../../data/models/chat_history.dart';
 import '../../../../../data/firebase_ai/ai_tutor_service.dart';
 import '../../../../../data/learning/language_repository.dart';
 import '../../../../../data/learning/learning_language.dart';
@@ -19,9 +21,12 @@ import 'widgets/message_bubble.dart';
 import 'widgets/word_popup.dart';
 
 class ChatScreen extends StatefulWidget {
-  const ChatScreen({super.key, required this.scenario});
+  const ChatScreen({super.key, required this.scenario, this.record});
 
   final Scenario scenario;
+
+  /// A saved chat to continue, or null to start a new one.
+  final ChatRecord? record;
 
   @override
   State<ChatScreen> createState() => _ChatScreenState();
@@ -36,35 +41,83 @@ class _ChatScreenState extends State<ChatScreen> {
   bool _loading = true;
   AiTutorService? _tutor;
   bool _busy = false;
+  late final String _chatId;
 
   @override
   void initState() {
     super.initState();
     _lang = context.read<LearningLanguageCubit>().state;
+    _chatId = widget.record?.id ??
+        DateTime.now().microsecondsSinceEpoch.toString();
+    ChatHistory.changes.addListener(_refresh);
     _load();
+  }
+
+  void _refresh() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    ChatHistory.changes.removeListener(_refresh);
+    _scrollController.dispose();
+    super.dispose();
   }
 
   Future<void> _load() async {
     final repo = DataRepository(_lang);
-    final chat = await repo.cafeChat();
     final dict = await repo.dictionary();
     if (!mounted) return;
+    final saved = List<ChatMessage>.of(widget.record?.messages ?? const []);
+    _createTutor(saved);
+    setState(() {
+      _messages = saved;
+      _dictionary = dict;
+      _loading = false;
+    });
+    _scrollDown();
+  }
+
+  void _createTutor(List<ChatMessage> history) {
     try {
       _tutor = AiTutorService(
         languageName: languageNameKey(_lang).replaceFirst('language', ''),
         uiLanguageName: context.locale.languageCode == 'ar' ? 'Arabic' : 'English',
         tutorName: tutorNameFor(_lang),
         scenario: widget.scenario,
-        openingMessages: chat,
+        openingMessages: history,
       );
-    } catch (_) {
+    } catch (e) {
+      debugPrint('AI INIT ERROR: $e');
       _tutor = null; // scripted replies are used instead
     }
-    setState(() {
-      _messages = List<ChatMessage>.of(chat);
-      _dictionary = dict;
-      _loading = false;
-    });
+  }
+
+  Future<void> _openVoiceCall() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => VoiceCallScreen(
+          scenario: widget.scenario,
+          chatId: _chatId,
+          messages: _messages,
+        ),
+      ),
+    );
+    if (!mounted) return;
+    // Show what was said in the call, and let the tutor remember it.
+    setState(() => _createTutor(_messages));
+    _scrollDown();
+  }
+
+  void _finishChat() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => ResultsScreen(
+          scenario: widget.scenario,
+          messages: List.of(_messages),
+        ),
+      ),
+    );
   }
 
   void _scrollDown() {
@@ -97,16 +150,26 @@ class _ChatScreenState extends State<ChatScreen> {
       // No internet, quota reached or AI not enabled: keep the app usable.
       reply = TutorReply(reply: _replyTo(text));
     }
-    if (!mounted) return;
-    setState(() {
-      _messages[index] = ChatMessage(type: MessageType.tutor, text: reply.reply);
-      final tip = reply.correction;
-      if (tip != null && tip.isNotEmpty) {
-        _messages.insert(index, ChatMessage(type: MessageType.correction, text: tip));
-      }
-      _busy = false;
-    });
-    _scrollDown();
+    // Update the list first, so the chat is saved even if the screen was closed.
+    _messages[index] = ChatMessage(type: MessageType.tutor, text: reply.reply);
+    final tip = reply.correction;
+    if (tip != null && tip.isNotEmpty) {
+      _messages.insert(index, ChatMessage(type: MessageType.correction, text: tip));
+    }
+    _busy = false;
+    if (mounted) {
+      setState(() {});
+      _scrollDown();
+    }
+    await ChatHistory.save(
+      ChatRecord(
+        id: _chatId,
+        languageCode: _lang,
+        scenario: widget.scenario,
+        messages: List.of(_messages),
+        updatedAt: DateTime.now(),
+      ),
+    );
   }
 
   String _replyTo(String text) {
@@ -164,6 +227,10 @@ class _ChatScreenState extends State<ChatScreen> {
             _Header(
               scenario: widget.scenario,
               tutorName: tutorNameFor(_lang),
+              // Shown once the learner has said something.
+              onFinish: !_busy && _messages.any((m) => m.type == MessageType.user)
+                  ? _finishChat
+                  : null,
             ),
             const Divider(),
             Expanded(
@@ -219,11 +286,7 @@ class _ChatScreenState extends State<ChatScreen> {
             ),
             ChatInputBar(
               hint: 'chatReplyIn'.tr(namedArgs: {'language': languageNameKey(_lang).tr()}),
-              onMic: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => VoiceCallScreen(scenario: widget.scenario),
-                ),
-              ),
+              onMic: _openVoiceCall,
               onSend: _sendMessage,
             ),
           ],
@@ -234,7 +297,13 @@ class _ChatScreenState extends State<ChatScreen> {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.scenario, required this.tutorName});
+  const _Header({
+    required this.scenario,
+    required this.tutorName,
+    this.onFinish,
+  });
+
+  final VoidCallback? onFinish;
 
   final Scenario scenario;
   final String tutorName;
@@ -252,30 +321,43 @@ class _Header extends StatelessWidget {
           ),
           const TutorAvatar(size: 48),
           const SizedBox(width: AppSpacing.md),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(tutorName, style: AppTextStyles.title),
-              const SizedBox(height: 2),
-              Row(
-                children: [
-                  Container(
-                    width: 8,
-                    height: 8,
-                    decoration: const BoxDecoration(
-                      color: AppColor.mintDark,
-                      shape: BoxShape.circle,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(tutorName, style: AppTextStyles.title),
+                const SizedBox(height: 2),
+                Row(
+                  children: [
+                    Container(
+                      width: 8,
+                      height: 8,
+                      decoration: const BoxDecoration(
+                        color: AppColor.mintDark,
+                        shape: BoxShape.circle,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    '${scenario.title} · ${scenario.level.label}',
-                    style: AppTextStyles.caption,
-                  ),
-                ],
-              ),
-            ],
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        '${scenario.title} · ${scenario.level.label}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.caption,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
+          if (onFinish != null)
+            TextButton(
+              onPressed: onFinish,
+              child: Text(
+                context.locale.languageCode == 'ar' ? 'إنهاء' : 'Finish',
+              ),
+            ),
         ],
       ),
     );
