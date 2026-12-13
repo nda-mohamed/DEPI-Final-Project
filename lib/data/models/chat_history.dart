@@ -15,6 +15,7 @@ class ChatRecord {
     required this.scenario,
     required this.messages,
     required this.updatedAt,
+    this.pinned = false,
   });
 
   final String id;
@@ -22,6 +23,19 @@ class ChatRecord {
   final Scenario scenario;
   final List<ChatMessage> messages;
   final DateTime updatedAt;
+
+  /// Shown at the top of the chat list. Stored apart from the chat itself,
+  /// so saving the chat again keeps it pinned.
+  final bool pinned;
+
+  ChatRecord withPinned(bool value) => ChatRecord(
+    id: id,
+    languageCode: languageCode,
+    scenario: scenario,
+    messages: messages,
+    updatedAt: updatedAt,
+    pinned: value,
+  );
 
   /// Last thing said in the chat (correction tips are skipped).
   String get lastMessage =>
@@ -102,6 +116,7 @@ class ChatRecord {
 /// Saves conversations on the device.
 abstract final class ChatHistory {
   static const _key = 'chat_history';
+  static const _pinKey = 'chat_pinned';
 
   /// Changes after every save, so open screens can refresh.
   static final ValueNotifier<int> changes = ValueNotifier(0);
@@ -115,12 +130,17 @@ abstract final class ChatHistory {
     ];
   }
 
-  /// Newest first.
+  /// Pinned chats first, then newest first.
   static Future<List<ChatRecord>> load(String languageCode) async {
-    final list = (await _all())
-        .where((c) => c.languageCode == languageCode)
-        .toList();
-    list.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    final pins = await _pins();
+    final list = [
+      for (final c in await _all())
+        if (c.languageCode == languageCode) c.withPinned(pins.contains(c.id)),
+    ];
+    list.sort((a, b) {
+      if (a.pinned != b.pinned) return a.pinned ? -1 : 1;
+      return b.updatedAt.compareTo(a.updatedAt);
+    });
     return list;
   }
 
@@ -128,11 +148,43 @@ abstract final class ChatHistory {
     final list = await _all();
     list.removeWhere((c) => c.id == record.id);
     list.add(record);
+    await _write(list);
+    changes.value++;
+  }
+
+  static Future<void> _write(List<ChatRecord> list) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList(
       _key,
       [for (final c in list) jsonEncode(c.toJson())],
     );
+  }
+
+  static Future<Set<String>> _pins() async {
+    final prefs = await SharedPreferences.getInstance();
+    return (prefs.getStringList(_pinKey) ?? []).toSet();
+  }
+
+  static Future<void> _writePins(Set<String> pins) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_pinKey, pins.toList());
+  }
+
+  /// Pins the chat, or unpins it if it is already pinned.
+  static Future<void> togglePin(String id) async {
+    final pins = await _pins();
+    if (!pins.remove(id)) pins.add(id);
+    await _writePins(pins);
+    changes.value++;
+  }
+
+  /// Removes the chat and its pin.
+  static Future<void> delete(String id) async {
+    final list = await _all();
+    list.removeWhere((c) => c.id == id);
+    await _write(list);
+    final pins = await _pins();
+    if (pins.remove(id)) await _writePins(pins);
     changes.value++;
   }
 }

@@ -5,12 +5,19 @@ import 'package:depi_final_project/core/app_color/app_color.dart';
 class ChatTile extends StatelessWidget {
   final ChatItem chat;
   final VoidCallback onTap;
-  const ChatTile({super.key, required this.chat, required this.onTap});
+  final VoidCallback? onLongPress;
+  const ChatTile({
+    super.key,
+    required this.chat,
+    required this.onTap,
+    this.onLongPress,
+  });
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
+      onLongPress: onLongPress,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 14),
         child: Row(
@@ -41,6 +48,14 @@ class ChatTile extends StatelessWidget {
                           ),
                         ),
                       ),
+                      if (chat.pinned) ...[
+                        const Icon(
+                          Icons.push_pin_rounded,
+                          size: 14,
+                          color: AppColor.primary,
+                        ),
+                        const SizedBox(width: 4),
+                      ],
                       Text(
                         chat.time,
                         style: const TextStyle(

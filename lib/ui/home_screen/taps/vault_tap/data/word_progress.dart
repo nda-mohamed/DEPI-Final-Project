@@ -123,6 +123,13 @@ abstract final class WordProgressStore {
     _persist();
   }
 
+  /// Puts back a word's progress after Undo. Nothing to do if it had none.
+  static void restore(WordDefinition w, WordProgress? p) {
+    if (p == null) return;
+    progress.value = {...progress.value, keyOf(w): p};
+    _persist();
+  }
+
   static void remove(WordDefinition w) {
     progress.value = {...progress.value}..remove(keyOf(w));
     _persist();

@@ -13,6 +13,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 import '../../../../../data/firebase_ai/ai_tutor_service.dart';
 import 'widgets/pulsing_avatar.dart';
@@ -469,27 +470,89 @@ class _TypeReplyDialogState extends State<_TypeReplyDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
-      title: Text('chatTypeReply'.tr()),
-      content: TextField(
-        controller: _controller,
-        autofocus: true,
-        decoration: InputDecoration(
-          hintText: 'chatWriteIn'.tr(
-            namedArgs: {'language': languageNameKey(widget.languageCode).tr()},
-          ),
+    final baseTheme = Theme.of(context);
+    final hint = 'chatWriteIn'.tr(
+      namedArgs: {'language': languageNameKey(widget.languageCode).tr()},
+    );
+
+    return Theme(
+      data: baseTheme.copyWith(
+        colorScheme: baseTheme.colorScheme.copyWith(
+          primary: AppColor.primary,
+          onPrimary: AppColor.white,
+          surface: AppColor.background,
+          onSurface: AppColor.primarytext,
+        ),
+        textSelectionTheme: TextSelectionThemeData(
+          cursorColor: AppColor.primary,
+          selectionColor: AppColor.primary.withValues(alpha: 0.25),
+          selectionHandleColor: AppColor.primary,
         ),
       ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: Text('commonCancel'.tr()),
+      child: AlertDialog(
+        backgroundColor: AppColor.background,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(25),
+          side: const BorderSide(color: AppColor.secondary2, width: 1),
         ),
-        TextButton(
-          onPressed: () => Navigator.pop(context, _controller.text.trim()),
-          child: Text('commonSend'.tr()),
+        title: Text(
+          'chatTypeReply'.tr(),
+          style: GoogleFonts.bricolageGrotesque(
+            color: AppColor.primarytext,
+            fontWeight: FontWeight.w600,
+          ),
         ),
-      ],
+        content: TextField(
+          controller: _controller,
+          autofocus: true,
+          cursorColor: AppColor.primary,
+          textInputAction: TextInputAction.send,
+          onSubmitted: (v) => Navigator.pop(context, v.trim()),
+          style: const TextStyle(color: AppColor.primarytext),
+          decoration: InputDecoration(
+            filled: true,
+            fillColor: AppColor.white,
+            hintText: hint,
+            hintStyle: const TextStyle(color: AppColor.gray1),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(20),
+              borderSide: const BorderSide(color: AppColor.secondary2, width: 1),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(20),
+              borderSide: const BorderSide(color: AppColor.primary, width: 1.5),
+            ),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(20),
+              borderSide: const BorderSide(color: AppColor.secondary2, width: 1),
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(
+              'commonCancel'.tr(),
+              style: const TextStyle(
+                color: AppColor.gray1,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColor.primary,
+              foregroundColor: AppColor.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
+            ),
+            onPressed: () => Navigator.pop(context, _controller.text.trim()),
+            child: Text('commonSend'.tr()),
+          ),
+        ],
+      ),
     );
   }
 }

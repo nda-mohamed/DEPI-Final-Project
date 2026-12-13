@@ -10,6 +10,7 @@ class ChatItem {
   final Color bgColor;
   final Color iconColor;
   final int unread;
+  final bool pinned;
 
   const ChatItem({
     required this.name,
@@ -19,6 +20,7 @@ class ChatItem {
     required this.bgColor,
     required this.iconColor,
     this.unread = 0,
+    this.pinned = false,
   });
 
 

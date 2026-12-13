@@ -51,6 +51,15 @@ abstract final class SavedWords {
     _persist();
   }
 
+  /// Puts a removed word back where it was (used by Undo).
+  static void restore(WordDefinition definition, int index) {
+    if (contains(definition)) return;
+    final list = [...words.value];
+    list.insert(index.clamp(0, list.length), definition);
+    words.value = List.unmodifiable(list);
+    _persist();
+  }
+
   static void remove(WordDefinition definition) {
     words.value = List.unmodifiable(
         words.value.where((saved) => !_same(saved, definition)));
