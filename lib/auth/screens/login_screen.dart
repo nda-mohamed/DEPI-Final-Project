@@ -42,11 +42,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   content: Text('authLoginSuccess'.tr()),
                 ),
               );
-              goToHome(context);
+              goToLanguage(context);
             }
             // Google accounts are already verified: no Verify screen.
             if (state is GoogleSignInSuccess) {
-              goToHome(context);
+              goToLanguage(context);
             }
             if (state is GoogleSignInFailure) {
               ScaffoldMessenger.of(context).showSnackBar(

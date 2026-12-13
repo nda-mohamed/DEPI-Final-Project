@@ -38,7 +38,7 @@ class SignupScreen extends StatelessWidget {
             }
             // Google accounts are already verified: no Verify screen.
             if (state is GoogleSignInSuccess) {
-              goToHome(context);
+              goToLanguage(context);
             }
             if (state is GoogleSignInFailure) {
               ScaffoldMessenger.of(context).showSnackBar(

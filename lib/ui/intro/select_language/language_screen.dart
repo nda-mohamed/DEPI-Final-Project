@@ -38,6 +38,8 @@ class _LanguageScreenState extends State<LanguageScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 12),
+              // No back button right after login / sign-up (nothing to go back to).
+              if (Navigator.of(context).canPop())
               GestureDetector(
                 onTap: () => Navigator.maybePop(context),
                 child: Container(

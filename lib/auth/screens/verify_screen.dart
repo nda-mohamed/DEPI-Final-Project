@@ -52,7 +52,7 @@ class VerifyScreen extends StatelessWidget {
       body: BlocConsumer<AuthCubit, AuthState>(
         listener: (BuildContext context, state) {
           if (state is EmailSuccessVerification) {
-            goToHome(context);
+            goToLanguage(context);
           }
           if (state is ResendEmailSuccessVerification) {
             ScaffoldMessenger.of(context).showSnackBar(
