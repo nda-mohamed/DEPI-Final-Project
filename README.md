@@ -3,13 +3,14 @@
 **Digital Egypt Pioneers Initiative (DEPI)**  
 **Track:** Cross Platform Mobile Development  
 
-AI-Lingo is a cross-platform language-learning mobile application built with Flutter and Dart. It enables learners to select a target language, explore categorized real-life scenarios, practice interactive text and voice conversations, and save useful vocabulary locally in a persistent Vocabulary Vault.
+AI-Lingo is a cross-platform language-learning app built with Flutter and Firebase. Learners pick a language, choose a real-life scenario (a café, a hotel, a job interview…) and hold the conversation with an AI tutor, by text or by voice. The tutor corrects mistakes as they go, grades each conversation, and every word the learner saves comes back for review in a spaced-repetition Vocabulary Vault.
 
 ---
 
 ## Table of Contents
 
 - [Core Features](#core-features)
+- [App Flow](#app-flow)
 - [Architecture and Project Structure](#architecture-and-project-structure)
 - [Technology Stack](#technology-stack)
 - [System Requirements](#system-requirements)
@@ -23,60 +24,92 @@ AI-Lingo is a cross-platform language-learning mobile application built with Flu
 ## Core Features
 
 1. **Splash, Onboarding, and Authentication**
-   - Branded native splash screen (`flutter_native_splash`) and multi-page onboarding flow.
-   - Email/password registration, login, email verification, password reset, profile updates, and account deletion powered by Firebase Authentication (`AuthCubit`).
-2. **Learning Personalization and Localization**
-   - Target learning language selection (`en` English, `es` Spanish, `fr` French) persisted via `LearningLanguageCubit`.
-   - Bilingual application UI localization (`en` and `ar`) powered by `easy_localization`.
+   - Animated splash screen with greetings in several languages, then a three-page onboarding flow.
+   - Email/password sign-up with email verification, login, password reset, **Google Sign-In**, profile updates, and account deletion, all through Firebase Authentication (`AuthCubit`).
+2. **Learning Language and App Language**
+   - Learn **Spanish, English or French** (`LearningLanguageCubit`). Twelve more languages are shown as *Coming soon* and cannot be picked yet.
+   - The whole interface switches between **English and Arabic** (right-to-left) with `easy_localization`. All Arabic text is Modern Standard Arabic.
+   - Each learning language keeps its own scenarios, chat history and saved words.
 3. **Scenario-Based Learning**
-   - Categorized scenarios loaded per target language with CEFR levels (`A1`, `A2`, `B1`, `B2`), estimated duration, XP rewards, missions, and key phrases.
-4. **Interactive Chat and Voice Practice**
-   - Scenario-linked chat screen (`ChatScreen`) with tappable words that open a `WordPopup` showing translation, pronunciation, part of speech, and one-tap saving.
-   - Voice conversation screen (`VoiceCallScreen`) using `speech_to_text` for dictation and `flutter_tts` for spoken replies.
-5. **Vocabulary Vault**
-   - Dedicated Vocabulary Vault (`VocablaryVault` and `VaultCubit`) with category filtering, audio pronunciation playback (`flutter_tts`), and local persistence across app restarts (`SavedWords`).
-6. **Profile and Settings**
-   - User profile management, UI language switcher (`en`/`ar`), account editing dialogs, and logout.
+   - Six scenarios per language from CEFR `A1` to `B1`: café, hotel, directions, shopping, pharmacy and job interview.
+   - Each scenario shows its city, duration, XP reward, a three-step mission and key phrases, plus search on the home screen.
+4. **AI Tutor Chat** (`ChatScreen`, `AiTutorService`)
+   - Powered by Google Gemini through **Firebase AI Logic**, protected by **Firebase App Check**.
+   - One prompt with three modes:
+     - **Role-play:** the tutor plays a character (e.g. Emma the barista) and keeps the dialogue going, adding one short tip under each learner message that has a mistake.
+     - **Helper:** when the learner writes in Arabic (or another language), the tutor answers in that language to explain or translate.
+     - **Quiz:** "test me" / "اختبرني" starts short translation tasks, each marked right or wrong with an explanation.
+   - Falls back to scripted replies when there is no internet.
+   - A **Free conversation** mode lets learners talk about anything outside the scenarios.
+5. **Tap-to-Translate Words** (`WordTranslator`)
+   - Every word in a tutor message can be tapped to show its meaning (English and Arabic), pronunciation and part of speech, hear it, and save it to the Vault.
+   - The bundled dictionary answers first; other words are translated by the AI using the sentence they came from, and results are cached.
+6. **Voice Practice** (`VoiceCallScreen`)
+   - Speak instead of typing with `speech_to_text`; the tutor answers aloud with `flutter_tts` in the accent of the learning language.
+   - A keyboard button opens a "Type a reply" dialog. A finished call is saved as a chat that can be read and continued.
+7. **Conversation Results** (`ResultsScreen`, `ChatEvaluator`)
+   - After a conversation, the AI grades only the learner's lines: a score out of 100, vocabulary, grammar and fluency marks, strengths, mistakes to work on, and XP earned.
+8. **Chat History**
+   - Every conversation is saved and listed under **Recent** in the Chats tab.
+   - Long-press a chat to **pin** it to the top of the list (with a pin icon) or **delete** it after a confirmation.
+9. **Vocabulary Vault** (`VocablaryVault`, `VaultCubit`, `ReviewCubit`)
+   - One Vault per learning language, with *All*, *Learning* and *Mastered* filters and word counts.
+   - **Smart review** flashcards with spaced repetition: *Again* (back in 1 minute, strength −1), *Hard* (tomorrow), *Easy* (in 4 days, strength +1). A word at strength 5/5 is mastered.
+   - Word details screen with strength and next review date.
+   - **Swipe a word to the left** to remove it, with **Undo** for a few seconds.
+10. **Profile and Progress** (`ProfileTap`, `ProgressStore`)
+    - Real day streak, total XP, saved words, and a weekly chart of minutes practised.
+    - Achievements that stay locked until earned: first chat, 7-day streak, 10 saved words, all 6 scenarios.
+    - Edit profile, change the learning language and the app language, change password, log out, and delete the account.
+
+---
+
+## App Flow
+
+```text
+Splash → Onboarding → Sign up / Log in (email or Google) → Verify email
+       → Choose a language → Home: pick a scenario → Chat or voice call with the tutor
+       → Results → Saved words reviewed in the Vault → Progress on the Profile
+```
 
 ---
 
 ## Architecture and Project Structure
 
-AI-Lingo separates presentation widgets, Cubit/BLoC state management, and data repositories:
+AI-Lingo separates presentation widgets, Cubit state management, and data/services:
 
 ```text
 DEPI-Final-Project/
 ├── assets/
 │   ├── data/
-│   │   ├── en/                  # English scenarios, chat_cafe, dictionary JSON
-│   │   ├── es/                  # Spanish scenarios, chat_cafe, dictionary JSON
-│   │   ├── fr/                  # French scenarios, chat_cafe, dictionary JSON
-│   │   └── user.json            # Sample learner profile metrics
-│   ├── images/                  # Auth, onboarding, splash, and avatar assets
-│   └── translations/            # UI localization files (ar.json, en.json)
+│   │   ├── en/ es/ fr/          # Per-language scenarios, conversations, chat_cafe and dictionary JSON
+│   │   └── user.json            # Sample learner profile
+│   ├── images/                  # Auth, onboarding, splash, tutor and scenario images
+│   └── translations/            # UI strings (en.json, ar.json)
 ├── lib/
-│   ├── auth/                    # AuthCubit, AuthState, auth screens, and form widgets
-│   ├── core/
-│   │   ├── app_color/           # AppColor palette tokens
-│   │   ├── app_images/          # Asset path constants
-│   │   ├── app_spacing/         # Layout spacing constants
-│   │   ├── routes/              # AppRoutes enum
-│   │   ├── theme/               # AppTheme and AppTextStyles (Plus Jakarta Sans)
-│   │   └── widgets/             # Shared reusable buttons, badges, and chips
+│   ├── auth/                    # AuthCubit, auth screens/widgets, firebase_options.dart
+│   ├── core/                    # Colors, images, spacing, routes, theme, shared widgets
 │   ├── data/
-│   │   ├── learning/            # DataRepository, LearningLanguageCubit, options
-│   │   ├── mock/                # Mock helper data
-│   │   ├── models/              # Scenario, ChatMessage, WordDefinition, Conversation
-│   │   └── saved_words.dart     # ValueNotifier + SharedPreferences vault persistence
+│   │   ├── firebase_ai/         # AiTutorService, ChatEvaluator, WordTranslator (Gemini)
+│   │   ├── learning/            # DataRepository, LearningLanguageCubit, language helpers
+│   │   ├── models/              # Scenario, ChatMessage, WordDefinition, ChatRecord + ChatHistory
+│   │   ├── progress/            # ProgressStore: practice log, streak, XP, weekly minutes
+│   │   └── saved_words.dart     # Saved words (ValueNotifier + SharedPreferences)
 │   ├── ui/
 │   │   ├── intro/               # SplashScreen, OnBoardingScreen, LanguageScreen
-│   │   └── home_screen/         # HomeNavigator + Learn, Chat, Vault, and Profile tabs
-│   ├── firebase_options.dart    # Generated FlutterFire configuration (Android/iOS)
-│   └── main.dart                # Firebase init, EasyLocalization, MultiBlocProvider
+│   │   └── home_screen/
+│   │       ├── home_navigator.dart
+│   │       └── taps/
+│   │           ├── learn_tap/   # Scenarios, scenario details, chat, voice call, results
+│   │           ├── chat_tap/    # Free conversation + recent chats (pin / delete)
+│   │           ├── vault_tap/   # Vault, review, word details, spaced-repetition store
+│   │           └── profile_tap/ # Profile, progress, achievements, settings
+│   └── main.dart                # Firebase + App Check init, EasyLocalization, BlocProviders
 ├── test/
-│   └── widget_test.dart         # Starter widget test file
-├── DEPI-Document-1.pdf          # Planning, Literature Review, and Requirements document
-└── pubspec.yaml                 # Package dependencies and asset declarations
+│   ├── progress_store_test.dart # Streak, XP and weekly-minutes tests
+│   └── widget_test.dart         # Default Flutter template test
+├── AI-Lingo_DEPI_Project_Documentation.pdf
+└── pubspec.yaml
 ```
 
 ---
@@ -87,11 +120,12 @@ DEPI-Final-Project/
 | :--- | :--- | :--- |
 | Framework & Language | Flutter / Dart SDK | Dart `^3.9.2` |
 | State Management | `flutter_bloc` (Cubit), `equatable` | `^9.1.1`, `^3.0.0` |
-| Authentication | `firebase_core`, `firebase_auth` | `^5.1.0`, `^7.0.1` |
+| Authentication | `firebase_core`, `firebase_auth`, `google_sign_in` | `^5.1.0`, `^7.0.1`, `^7.2.0` |
+| AI | `firebase_ai` (Gemini via Firebase AI Logic), `firebase_app_check` | `^5.2.0`, `^0.5.2` |
 | Local Persistence | `shared_preferences` | `^2.5.6` |
 | Speech & Audio | `flutter_tts`, `speech_to_text` | `^4.2.5`, `^7.5.0` |
 | Localization & Typography | `easy_localization`, `google_fonts` | `^3.0.8`, `^8.1.0` |
-| Navigation & UI | `go_router`, `animated_notch_bottom_bar`, `cupertino_icons` | `^18.1.4`, `^1.0.4`, `^1.0.8` |
+| Navigation & UI | `animated_notch_bottom_bar`, `go_router`, `cupertino_icons` | `^1.0.4`, `^18.1.4`, `^1.0.8` |
 | Utilities & Splash | `share_plus`, `flutter_native_splash` | `^13.3.1`, `^2.4.7` |
 | Linting & Testing | `flutter_lints`, `flutter_test` | `^5.0.0` |
 
@@ -104,36 +138,40 @@ DEPI-Final-Project/
 - **Java / JDK:** Java 11 (required by `android/app/build.gradle.kts` with Android core library desugaring enabled)
 - **Android Build Environment:** Android Studio, Android SDK, and Gradle
 - **iOS Build Environment (macOS only):** Xcode and CocoaPods
-- **Supported Target Platforms:** Android and iOS (`firebase_options.dart` is configured for Android and iOS)
+- **Supported Target Platforms:** Android and iOS
 
 ### Hardware Requirements
-- Development machine with at least 8 GB RAM (16 GB recommended for Android/iOS emulators)
-- Physical Android/iOS device or emulator with network access (for Firebase Authentication) and microphone support (for `speech_to_text` in `VoiceCallScreen`)
+- Development machine with at least 8 GB RAM (16 GB recommended for emulators)
+- Android/iOS device or emulator with internet access (Firebase Authentication and the AI tutor) and a microphone (voice practice)
 
 ---
 
 ## Configuration Instructions
 
-1. **Firebase Configuration**
-   - Android uses `android/app/google-services.json` and the `com.google.gms.google-services` Gradle plugin.
-   - Flutter initialization uses `lib/firebase_options.dart` (`DefaultFirebaseOptions.currentPlatform`).
-   - If connecting your own Firebase project, enable **Email/Password** sign-in in the Firebase Console and regenerate `lib/firebase_options.dart` and `google-services.json` using the FlutterFire CLI:
-     ```bash
-     flutterfire configure
-     ```
+1. **Firebase**
+   - Android uses `android/app/google-services.json`; Flutter uses `lib/auth/firebase_options.dart` (`DefaultFirebaseOptions.currentPlatform`).
+   - To connect your own Firebase project:
+     - enable **Email/Password** and **Google** sign-in in Authentication;
+     - enable **Firebase AI Logic** (Gemini Developer API);
+     - register the app in **App Check** (debug provider for local builds);
+     - regenerate the config files with the FlutterFire CLI:
+       ```bash
+       flutterfire configure
+       ```
+   - The Gemini model name is set in `AiTutorService.modelName`. No API key is stored in the app.
 2. **Android Permissions**
-   - Ensure microphone/audio recording permissions are granted on the test device when prompted by `speech_to_text`.
-3. **Localization Assets**
-   - UI strings are stored in `assets/translations/en.json` and `assets/translations/ar.json`.
-   - Target language content is stored in `assets/data/en/`, `assets/data/es/`, and `assets/data/fr/`.
+   - Allow microphone access when the voice call asks for it.
+3. **Localization and Content**
+   - UI strings: `assets/translations/en.json` and `assets/translations/ar.json` (Arabic in Modern Standard Arabic).
+   - Learning content: `assets/data/en/`, `assets/data/es/` and `assets/data/fr/`.
 
 ---
 
 ## Installation and Execution Guide
 
-1. **Clone the repository (`dev/merge_all` branch):**
+1. **Clone the repository:**
    ```bash
-   git clone -b dev/merge_all https://github.com/nda-mohamed/DEPI-Final-Project.git
+   git clone https://github.com/nda-mohamed/DEPI-Final-Project.git
    cd DEPI-Final-Project
    ```
 
@@ -142,7 +180,7 @@ DEPI-Final-Project/
    flutter pub get
    ```
 
-3. **Run the application locally on a connected device or emulator:**
+3. **Run the app on a connected device or emulator:**
    ```bash
    flutter run
    ```
@@ -151,7 +189,7 @@ DEPI-Final-Project/
    ```bash
    flutter build apk --release
    ```
-   The compiled APK will be generated at `build/app/outputs/flutter-apk/app-release.apk`.
+   The APK is generated at `build/app/outputs/flutter-apk/app-release.apk`.
 
 5. **Build for iOS (macOS only):**
    ```bash
@@ -162,10 +200,18 @@ DEPI-Final-Project/
 
 ## Data Persistence and Assets
 
-- **Learning Language Preference:** Stored in `SharedPreferences` under key `learning_language` (`'en'`, `'es'`, or `'fr'`, defaulting to `'es'`).
-- **Saved Vocabulary Vault:** Stored in `SharedPreferences` under key `hablo.saved_words` as a JSON array of `WordDefinition` objects (`word`, `pronunciation`, `translation`, `partOfSpeech`).
-- **Scenario & Dictionary Data:** Loaded from bundled JSON assets via `DataRepository(languageCode)` (`scenarios.json`, `chat_cafe.json`, `dictionary.json`).
-- **Conversation Prototype:** `ChatScreen` and `VoiceCallScreen` currently run against bundled scenario data and local reply rules while preparing the integration contract for external AI API requests.
+All learner data is stored on the device with `SharedPreferences`:
+
+| Data | Key | Content |
+| :--- | :--- | :--- |
+| Learning language | `learning_language` | `'es'`, `'en'` or `'fr'` (default `'es'`) |
+| Saved words | `hablo.saved_words` | JSON list of `WordDefinition` (word, pronunciation, translations, part of speech, language) |
+| Review progress | `vault.progress` | Strength and next review date per word (`language\|word`) |
+| Chat history | `chat_history` | Saved conversations (`ChatRecord`) per language |
+| Pinned chats | `chat_pinned` | IDs of pinned chats |
+| Practice log | `progress.sessions` | One entry per chat, call or review: date, language, scenario, XP, seconds |
+
+Scenario, conversation and dictionary content is loaded from the bundled JSON assets through `DataRepository(languageCode)`.
 
 ---
 
@@ -177,10 +223,12 @@ flutter analyze
 flutter test
 ```
 
-### Current Known Issues (Codebase Audit)
-1. **Duplicate Route Key (`lib/main.dart`):** `AppRoutes.VerifyScreen.name` is registered twice in `MaterialApp.routes`, overwriting `VerifyScreen` with `LanguageScreen` instead of registering `AppRoutes.LanguageScreen.name`.
-2. **Firebase Sign-Up Error Code Comparison (`lib/auth/auth_cubit/auth_cubit.dart`):** `signUp()` compares `e.code` against localized `.tr()` strings rather than raw Firebase codes (`'weak-password'` and `'email-already-in-use'`).
-3. **Hardcoded Speech Locale (`voice_call_screen.dart`, `vault_cubit.dart`):** `FlutterTts` and `SpeechToText` currently use `'es-ES'` rather than mapping dynamically from `LearningLanguageCubit.state`.
-4. **Starter Widget Test (`test/widget_test.dart`):** Still contains the default Flutter counter smoke test and should be replaced with unit and widget tests for `AuthCubit`, `LearningLanguageCubit`, `DataRepository`, and `SavedWords`.
+`test/progress_store_test.dart` covers streaks, XP and weekly minutes.
 
----
+### Current Known Issues
+1. **Start screen:** `initialRoute` in `lib/main.dart` opens `HomeNavigator` directly, so the splash, onboarding and login screens are skipped and the login state is not checked on launch.
+2. **Sign-up error codes (`lib/auth/auth_cubit/auth_cubit.dart`):** `signUp()` compares `e.code` with translated strings instead of the Firebase codes `'weak-password'` and `'email-already-in-use'`.
+3. **Delete account:** asks for the account password, so it does not work for accounts created with Google Sign-In.
+4. **Login screen:** *Remember me* is not used yet, and the "14-day streak" subtitle is fixed text.
+5. **Device-only data:** saved words, chats and progress are not synced to the account, so they do not follow the user to another phone.
+6. **Starter widget test (`test/widget_test.dart`):** still the default Flutter counter test, which fails.
