@@ -3,7 +3,7 @@
 **Digital Egypt Pioneers Initiative (DEPI)**  
 **Track:** Cross Platform Mobile Development  
 
-AI-Lingo is a cross-platform language-learning app built with Flutter and Firebase. Learners pick a language, choose a real-life scenario (a café, a hotel, a job interview…) and hold the conversation with an AI tutor, by text or by voice. The tutor corrects mistakes as they go, grades each conversation, and every word the learner saves comes back for review in a spaced-repetition Vocabulary Vault.
+AI-Lingo is a cross-platform language-learning app built with Flutter and Firebase. Learners pick a language, choose a real-life scenario and hold the conversation with an AI tutor, by text or by voice. The tutor corrects mistakes as they go, grades each conversation, and every word the learner saves comes back for review in a spaced-repetition Vocabulary Vault.
 
 ---
 
