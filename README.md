@@ -7,20 +7,6 @@ AI-Lingo is a cross-platform language-learning app built with Flutter and Fireba
 
 ---
 
-## Table of Contents
-
-- [Core Features](#core-features)
-- [App Flow](#app-flow)
-- [Architecture and Project Structure](#architecture-and-project-structure)
-- [Technology Stack](#technology-stack)
-- [System Requirements](#system-requirements)
-- [Configuration Instructions](#configuration-instructions)
-- [Installation and Execution Guide](#installation-and-execution-guide)
-- [Data Persistence and Assets](#data-persistence-and-assets)
-- [Testing and Known Issues](#testing-and-known-issues)
-
----
-
 ## Core Features
 
 1. **Splash, Onboarding, and Authentication**
